@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head><script type='text/javascript' nonce='iTXICSZJbjYmUoRnoySVZw==' src='https://contribution.usercontent.google.com/ubjolJyvYxqlyjYs-uRwYA5bFPQX_ZPG47INuCJgTszX1kihYCf8kf-_4UZtXQNvhnsV6CgEvCk0tSr2y3_gddwSN172GmcRFWAdQXDkU7qeZbSJqy-ot9jPvsgofiVsuBFwXlBqdgmeF5HumcnhxekhRn3Yp0aQeiQtxjARBRYPW4b0YySAjt-w9w6c8nVvKE8WqmUM8sGOjVyo37GZyem87AmRsAQ5g-Xvcmn3yCjsDtxmdp3iEQrZzqzVePWVapDZ6dEtBRsTr-XteEAzoW8GENBoqkxNreIi43PYIzsNTqRj7pu5Ey7FsYRQSJ6gJLGEQmoAhLsU8HcUo9DgsHi5gGZW42HsdntWvZg0dvV8R11bnxDTtLyENAJgLujOKTFhbB5n3rRGJemaHg7siEOjY1mWxrAtce1A-p_xy0ncPN_MlLSJ5WCbHVTBX_FRMZOqJEvjjXQGkmxZ0gE7R4sKYWdx82eCP2wv-B0nNEkwdEszlA81Y8LZ9dQXUpKFCHEMOIEjkVmkYsYPISgii65Y3JKLsfdVemO-1HyiM7CdO9P-fLdtKGPLtTsft3ccbFHyQruuCOrhjVPmFhOKaCq2JseEBSoznoa2ZNbpwA9QoDjGjDLBEfqJKaLuBIAvKTCNJxGGril8xfymkVIeUF4lw-3XNyajutfwsDmnADVCHd_atmzgz1PFSRTVuPUtV1w0_mmnDbOB_3GX8u_sFplvCN8B75s0u2rYq2BjtPsq'></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>River | Future-Back Telco Strategy</title>
+  <meta name="description" content="River strategic blueprint: agentic shift, generative UI end-state, commercial model, MCP-first architecture, and risk governance." />
+  <style>
+    /* ==========================================================================
+       RIVER DESIGN TOKENS & EMBEDDED TYPOGRAPHY
+       ========================================================================== */
+    @font-face {
+      font-family: 'RiverSans';
+      src: local('Inter'), local('SF Pro Display'), local('Segoe UI'), local('Helvetica Neue'), local('Arial');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'RiverMono';
+      src: local('JetBrains Mono'), local('SFMono-Regular'), local('Menlo'), local('Consolas'), local('Liberation Mono');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --red: #E10A0A;
+      --blue: #0019A5;
+      --magenta: #FF1493;
+      --purple: #6A0DAD;
+      --cyan: #00A8E1;
+
+      --ink: #1A1A1A;
+      --body: #4A4A4A;
+      --muted: #757575;
+      --line: #E5E5E5;
+      --panel: #FAFAFA;
+      --white: #FFFFFF;
+
+      --navy: #0B0F2E;
+      --navy-card: #161B45;
+      --pink-kicker: #FF6FB5;
+      --dark-secondary: #C9CCE0;
+      --dark-line: rgba(255, 255, 255, 0.12);
+
+      --volt: linear-gradient(135deg, #E10A0A 0%, #FF1493 45%, #0019A5 100%);
+      --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+      --ease-pop: cubic-bezier(0.22, 1.25, 0.36, 1);
+
+      --font-sans: 'RiverSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'RiverMono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --topbar-h: 58px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--white);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.5;
+      background: var(--white);
+    }
+
+    /* Desktop Viewport-Locked Presentation Frames */
+    @media (min-width: 880px) and (min-height: 660px) {
+      html {
+        scroll-snap-type: y mandatory;
+      }
+      .stage {
+        height: 100dvh;
+        min-height: 100dvh;
+        max-height: 100dvh;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        overflow: hidden;
+        padding-top: var(--topbar-h);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 879px), (max-height: 659px) {
+      .stage {
+        min-height: auto;
+        padding: calc(var(--topbar-h) + 28px) 0 36px;
+      }
+      .chapter-rail {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       TOP NAVIGATION BAR & VOLT SCROLL PROGRESS
+       ========================================================================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-h);
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(26, 26, 26, 0.08);
+      transition: background 0.35s var(--ease-out), border-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
+    }
+
+    .topbar.is-dark {
+      background: rgba(11, 15, 46, 0.88);
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--volt);
+      transition: width 0.12s linear;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--volt);
+      display: inline-block;
+    }
+
+    .nav-sections {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-sections a {
+      text-decoration: none;
+      color: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      opacity: 0.72;
+      transition: opacity 0.2s, background 0.2s;
+    }
+
+    .nav-sections a:hover,
+    .nav-sections a.active {
+      opacity: 1;
+      background: rgba(225, 10, 10, 0.09);
+    }
+
+    .topbar.is-dark .nav-sections a:hover,
+    .topbar.is-dark .nav-sections a.active {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 650;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--ink);
+    }
+
+    .topbar.is-dark .pill-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: var(--white);
+    }
+
+    .topbar.is-dark .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .pill-btn-primary {
+      background: var(--red) !important;
+      border-color: var(--red) !important;
+      color: var(--white) !important;
+    }
+
+    .pill-btn-primary:hover {
+      box-shadow: 0 6px 18px rgba(225, 10, 10, 0.28);
+    }
+
+    @media (max-width: 960px) {
+      .nav-sections {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .topbar-inner {
+        padding: 0 14px;
+      }
+      .pill-btn {
+        padding: 6px 10px;
+        font-size: 0.72rem;
+      }
+      .hide-xs {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       RIGHT-EDGE CHAPTER RAIL
+       ========================================================================== */
+    .chapter-rail {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 850;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rail-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(26, 26, 26, 0.18);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out);
+    }
+
+    .rail-dot.dark-mode {
+      background: rgba(22, 27, 69, 0.85);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: var(--white);
+    }
+
+    .rail-dot.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+      transform: scale(1.12);
+    }
+
+    /* ==========================================================================
+       STAGE CONTAINERS, THEMES & TYPOGRAPHY
+       ========================================================================== */
+    .stage {
+      position: relative;
+      width: 100%;
+    }
+
+    .stage-light {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .stage-hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAFAFA 42%, #FFE5EA 76%, #E5EAFF 100%);
+      color: var(--ink);
+    }
+
+    .stage-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(225, 10, 10, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(0, 25, 165, 0.08) 0%, transparent 48%);
+      pointer-events: none;
+    }
+
+    .stage-dark {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .stage-dark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 88% 14%, rgba(255, 20, 147, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(0, 25, 165, 0.22) 0%, transparent 48%);
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 18px;
+      }
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-dark .kicker {
+      color: var(--pink-kicker);
+    }
+
+    .volt-word {
+      background: var(--volt);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--red);
+    }
+
+    .volt-badge {
+      background: var(--volt);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    h1.hero-title {
+      font-size: clamp(2.3rem, 4.6vw, 4.1rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      margin-bottom: 16px;
+    }
+
+    h2.sec-title {
+      font-size: clamp(1.65rem, 2.8vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .sec-lead {
+      font-size: clamp(0.92rem, 1.15vw, 1.04rem);
+      color: var(--body);
+      max-width: 64ch;
+      line-height: 1.52;
+    }
+
+    .stage-dark .sec-lead {
+      color: var(--dark-secondary);
+    }
+
+    /* ==========================================================================
+       VIEWPORT ENTRANCE & AMBIENT ANIMATIONS
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+      transition-delay: var(--d, 0s);
+    }
+
+    .stage.in-view .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pop-node {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.55s var(--ease-pop), transform 0.55s var(--ease-pop);
+      transition-delay: var(--d, 0.1s);
+    }
+
+    .stage.in-view .pop-node {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide-step {
+      opacity: 0;
+      transform: translateX(-18px);
+      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+      transition-delay: var(--d, 0.12s);
+    }
+
+    .stage.in-view .slide-step {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .draw-arrow path,
+    .draw-arrow line {
+      stroke-dasharray: 120;
+      stroke-dashoffset: 120;
+      transition: stroke-dashoffset 0.85s var(--ease-out);
+      transition-delay: var(--d, 0.22s);
+    }
+
+    .stage.in-view .draw-arrow path,
+    .stage.in-view .draw-arrow line {
+      stroke-dashoffset: 0;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-14px) scale(1.03); }
+    }
+
+    @keyframes ringSpinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes ringSpinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes waveDrift {
+      0%, 100% { transform: translateX(0px); opacity: 0.45; }
+      50% { transform: translateX(14px); opacity: 0.9; }
+    }
+
+    /* ==========================================================================
+       SCROLL CUE AT BOTTOM OF EACH SECTION
+       ========================================================================== */
+    .scroll-cue {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      padding: 8px 0 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .scroll-cue button {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 999px;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .stage-dark .scroll-cue button {
+      color: var(--dark-secondary);
+    }
+
+    .scroll-cue button:hover {
+      color: var(--red);
+      transform: translateY(2px);
+    }
+
+    .stage-dark .scroll-cue button:hover {
+      color: var(--pink-kicker);
+    }
+
+    /* ==========================================================================
+       00 / HERO STAGE
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.25vw, 1.14rem);
+      color: var(--body);
+      max-width: 54ch;
+      margin-bottom: 24px;
+      line-height: 1.55;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(26, 26, 26, 0.1);
+    }
+
+    .hero-meta-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .hero-meta-item strong {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbital-stage {
+      position: relative;
+      width: 330px;
+      height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(26, 26, 26, 0.16);
+      pointer-events: none;
+    }
+
+    .orbit-ring-1 {
+      width: 320px;
+      height: 320px;
+      animation: ringSpinCW 36s linear infinite;
+    }
+
+    .orbit-ring-2 {
+      width: 236px;
+      height: 236px;
+      border-style: solid;
+      border-color: rgba(225, 10, 10, 0.18);
+      animation: ringSpinCCW 28s linear infinite;
+    }
+
+    .orbit-node {
+      position: absolute;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 22px rgba(11, 15, 46, 0.07);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .volt-orb {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: var(--volt);
+      box-shadow:
+        0 20px 50px rgba(225, 10, 10, 0.28),
+        0 0 0 14px rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-align: center;
+      animation: orbFloat 6s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    .volt-orb strong {
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+
+    .volt-orb span {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .hero-waves {
+      position: absolute;
+      bottom: 8px;
+      width: 260px;
+      height: 36px;
+      animation: waveDrift 4s ease-in-out infinite;
+    }
+
+    @media (max-width: 879px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .hero-meta-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-visual {
+        height: 290px;
+      }
+      .orbital-stage {
+        width: 270px;
+        height: 270px;
+      }
+      .orbit-ring-1 {
+        width: 264px;
+        height: 264px;
+      }
+      .orbit-ring-2 {
+        width: 196px;
+        height: 196px;
+      }
+    }
+
+    /* ==========================================================================
+       SHARED SECTION HEADER & SEGMENTED SWITCHES
+       ========================================================================== */
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .stage-dark .seg-group {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--body);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .stage-dark .seg-btn {
+      color: var(--dark-secondary);
+    }
+
+    .seg-btn.active {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .stage-dark .seg-btn.active {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    /* ==========================================================================
+       01 / THE WHY
+       ========================================================================== */
+    .why-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .why-pillars {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .card-light {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .card-light h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .card-light p {
+      font-size: 0.86rem;
+      color: var(--body);
+      line-height: 1.5;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .micro-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .flow-board {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .flow-lane {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .flow-lane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .flow-track {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr 28px 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 11px;
+    }
+
+    .flow-box strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 750;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .flow-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .flow-box.accent-red {
+      border-color: rgba(225, 10, 10, 0.35);
+      background: rgba(225, 10, 10, 0.03);
+    }
+
+    .flow-box.accent-blue {
+      border-color: rgba(0, 25, 165, 0.35);
+      background: rgba(0, 25, 165, 0.03);
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red);
+    }
+
+    .flow-arrow svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    @media (max-width: 879px) {
+      .why-layout {
+        grid-template-columns: 1fr;
+      }
+      .why-pillars {
+        grid-template-rows: auto;
+      }
+      .flow-track {
+        grid-template-columns: 1fr;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+        height: 24px;
+      }
+    }
+
+    /* ==========================================================================
+       02 / THE END-STATE (DARK)
+       ========================================================================== */
+    .endstate-grid {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .card-dark {
+      background: var(--navy-card);
+      border: 1px solid var(--dark-line);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .journey-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .journey-btn {
+      appearance: none;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--white);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .journey-btn:hover {
+      border-color: rgba(255, 111, 181, 0.5);
+    }
+
+    .journey-btn.active {
+      background: rgba(225, 10, 10, 0.18);
+      border-color: var(--pink-kicker);
+    }
+
+    .journey-btn strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .journey-btn span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--dark-secondary);
+    }
+
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--dark-line);
+    }
+
+    .tele-box span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--dark-secondary);
+      text-transform: uppercase;
+    }
+
+    .tele-box strong {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      color: var(--white);
+    }
+
+    .a2ui-canvas {
+      background: #080B24;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .a2ui-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--dark-line);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--dark-secondary);
+    }
+
+    .a2ui-surface {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: all 0.3s var(--ease-out);
+    }
+
+    .a2ui-surface-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .a2ui-surface-head h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .a2ui-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .a2ui-metric-tile {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .a2ui-metric-tile span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .a2ui-metric-tile strong {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .a2ui-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 879px) {
+      .endstate-grid {
+        grid-template-columns: 1fr;
+      }
+      .journey-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       03 / COMMERCIAL MODEL (LIGHT)
+       ========================================================================== */
+    .comm-slivers {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sliver-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .sliver-card span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 3px;
+    }
+
+    .sliver-card strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .sliver-card p {
+      font-size: 0.76rem;
+      color: var(--body);
+      line-height: 1.38;
+    }
+
+    .sim-hold-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .slider-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+      align-content: center;
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .slider-item label output {
+      font-family: var(--font-mono);
+      color: var(--red);
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--red);
+      cursor: pointer;
+    }
+
+    .sim-preview-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-mini-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .kpi-mini {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .kpi-mini span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi-mini strong {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .chart-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      height: 118px;
+    }
+
+    @media (max-width: 879px) {
+      .comm-slivers {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .sim-hold-grid {
+        grid-template-columns: 1fr;
+      }
+      .slider-stack {
+        grid-template-columns: 1fr;
+      }
+      .kpi-mini-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .comm-slivers {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       04 / ARCHITECTURE (DARK MCP-FIRST TOPOLOGY)
+       ========================================================================== */
+    .arch-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .arch-tier {
+      background: var(--navy-card);
+      border: 1px solid var(--dark-line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .arch-tier.lit {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(0, 168, 225, 0.35), 0 10px 28px rgba(0, 168, 225, 0.14);
+    }
+
+    .arch-tier-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pink-kicker);
+    }
+
+    .consumer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .node-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .node-card:hover,
+    .node-card.active {
+      border-color: var(--cyan);
+      background: rgba(0, 168, 225, 0.14);
+    }
+
+    .node-card strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 750;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .node-card span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--dark-secondary);
+      line-height: 1.3;
+    }
+
+    .mcp-core-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mcp-pill {
+      background: rgba(106, 13, 173, 0.22);
+      border: 1px solid rgba(0, 168, 225, 0.35);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--white);
+    }
+
+    .mcp-pill span {
+      display: block;
+      font-size: 0.63rem;
+      color: var(--dark-secondary);
+      margin-top: 2px;
+    }
+
+    .guard-bss-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .arch-connector-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      height: 16px;
+      color: var(--cyan);
+    }
+
+    .trace-banner {
+      background: rgba(0, 168, 225, 0.12);
+      border: 1px solid rgba(0, 168, 225, 0.35);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 879px) {
+      .consumer-grid {
+        grid-template-columns: 1fr;
+      }
+      .mcp-core-grid {
+        grid-template-columns: 1fr;
+      }
+      .guard-bss-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       05 / RISKS & CONSIDERATIONS + NAVY FOOTER
+       ========================================================================== */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .risk-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 18px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .risk-card.mitigated {
+      background: var(--white);
+      border-color: rgba(0, 25, 165, 0.32);
+    }
+
+    .risk-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .risk-card-head h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .severity-pill {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(225, 10, 10, 0.1);
+      color: var(--red);
+    }
+
+    .risk-card.mitigated .severity-pill {
+      background: rgba(0, 25, 165, 0.1);
+      color: var(--blue);
+    }
+
+    .risk-card p {
+      font-size: 0.82rem;
+      color: var(--body);
+      line-height: 1.46;
+      margin-bottom: 8px;
+    }
+
+    .risk-control {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink);
+      background: rgba(26, 26, 26, 0.04);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 879px) {
+      .risk-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .site-footer {
+      background: var(--navy);
+      color: var(--white);
+      border-top: 1px solid var(--dark-line);
+      padding: 16px 28px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-wordmark {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .footer-byline {
+      font-size: 0.76rem;
+      color: var(--dark-secondary);
+    }
+
+    .footer-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-pill {
+      appearance: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .footer-pill:hover {
+      border-color: var(--pink-kicker);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* ==========================================================================
+       A2UI EXPERIENCE MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(11, 15, 46, 0.78);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-shell {
+      width: 100%;
+      max-width: 960px;
+      max-height: 94dvh;
+      background: #090D26;
+      color: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .modal-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid transparent;
+      border-image: var(--volt) 1;
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      padding: 18px 20px;
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIXED TOP BAR -->
+  <header class="topbar" id="topbar">
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="topbar-inner">
+      <a href="#sec-0" class="brand-link" data-jump="0">
+        <span class="brand-dot"></span>
+        <span>River</span>
+      </a>
+
+      <nav class="nav-sections" aria-label="Strategy sections">
+        <a href="#sec-1" data-jump="1">01 The Why</a>
+        <a href="#sec-2" data-jump="2">02 End-State</a>
+        <a href="#sec-3" data-jump="3">03 Commercial</a>
+        <a href="#sec-4" data-jump="4">04 Architecture</a>
+        <a href="#sec-5" data-jump="5">05 Risks</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="pill-btn hide-xs" data-jump="0">Top</button>
+        <button type="button" class="pill-btn" id="openA2uiBtn">A2UI Experience</button>
+        <a href="river-commercial-simulator.html" class="pill-btn pill-btn-primary">Simulation</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- DESKTOP CHAPTER RAIL -->
+  <aside class="chapter-rail" aria-label="Slide navigation">
+    <button type="button" class="rail-dot active" data-jump="0" title="Hero">00</button>
+    <button type="button" class="rail-dot" data-jump="1" title="The Why">01</button>
+    <button type="button" class="rail-dot" data-jump="2" title="The End-State">02</button>
+    <button type="button" class="rail-dot" data-jump="3" title="Commercial Model">03</button>
+    <button type="button" class="rail-dot" data-jump="4" title="Architecture">04</button>
+    <button type="button" class="rail-dot" data-jump="5" title="Risks &amp; Considerations">05</button>
+  </aside>
+
+  <!-- ========================================================================
+       00 / HERO
+       ======================================================================== -->
+  <section class="stage stage-hero in-view" id="sec-0" data-index="0" data-theme="light">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker reveal" style="--d:0.05s">Future-Back Telco Strategy</div>
+          <h1 class="hero-title reveal" style="--d:0.12s">
+            Re-imagining River for an <span class="volt-word">agentic</span> era.
+          </h1>
+          <p class="hero-sub reveal" style="--d:0.18s">
+            Static portals and scripted call flows belong to an era before subscribers delegated switching, troubleshooting, and buying to personal agents. River replaces brittle screens with an MCP-first foundation and generative interfaces built on demand.
+          </p>
+          <div class="hero-cta-row reveal" style="--d:0.24s">
+            <button type="button" class="pill-btn pill-btn-primary" data-jump="1">Explore the Strategy</button>
+            <a href="river-commercial-simulator.html" class="pill-btn">Launch CFO Simulator</a>
+            <button type="button" class="pill-btn" id="heroA2uiTrigger">Preview A2UI Experience</button>
+          </div>
+          <div class="hero-meta-strip reveal" style="--d:0.28s">
+            <div class="hero-meta-item">
+              <span>Horizon</span>
+              <strong>12-Quarter Shift</strong>
+            </div>
+            <div class="hero-meta-item">
+              <span>Interface Target</span>
+              <strong>Dynamic to Gen UI</strong>
+            </div>
+            <div class="hero-meta-item">
+              <span>Core Protocol</span>
+              <strong>MCP-Server First</strong>
+            </div>
+            <div class="hero-meta-item">
+              <span>Control Posture</span>
+              <strong>Deterministic Guardrails</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" style="--d:0.2s" id="heroVisual">
+          <div class="orbital-stage" id="orbitalStage">
+            <div class="orbit-ring orbit-ring-1"></div>
+            <div class="orbit-ring orbit-ring-2"></div>
+
+            <div class="orbit-node" style="top: 8px; left: 50%; transform: translateX(-50%);">Personal Agents</div>
+            <div class="orbit-node" style="bottom: 18px; left: 10px;">MCP Mesh</div>
+            <div class="orbit-node" style="bottom: 18px; right: 10px;">Generative UI</div>
+            <div class="orbit-node" style="top: 48%; left: -14px; transform: translateY(-50%);">BSS/OSS</div>
+            <div class="orbit-node" style="top: 48%; right: -14px; transform: translateY(-50%);">Guardrails</div>
+
+            <div class="volt-orb">
+              <span>River Core</span>
+              <strong>A2UI + MCP</strong>
+            </div>
+
+            <svg class="hero-waves" viewBox="0 0 260 36" fill="none" aria-hidden="true">
+              <path d="M4 18 C 44 4, 84 32, 124 18 C 164 4, 204 32, 256 18" stroke="#E10A0A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M4 27 C 44 13, 84 41, 124 27 C 164 13, 204 41, 256 27" stroke="#0019A5" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <button type="button" data-jump="1">01 / The Why &darr;</button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       01 / THE WHY
+       ======================================================================== -->
+  <section class="stage stage-light" id="sec-1" data-index="1" data-theme="light">
+    <div class="container">
+      <div class="sec-head reveal" style="--d:0.06s">
+        <div>
+          <div class="kicker">01 / The Why</div>
+          <h2 class="sec-title">Customers are <span class="volt-word">delegating</span> telco decisions to agents.</h2>
+          <p class="sec-lead">
+            Waiting for incremental portal improvements leaves River exposed on both flanks. Internally, service costs compound across fragmented tooling; externally, personal agents remove switching friction for subscribers.
+          </p>
+        </div>
+
+        <div class="seg-group" role="tablist" aria-label="Operating model comparison">
+          <button type="button" class="seg-btn active" data-why-mode="future">Future-Back Strategy</button>
+          <button type="button" class="seg-btn" data-why-mode="legacy">Legacy Portal Defence</button>
+        </div>
+      </div>
+
+      <div class="why-layout">
+        <div class="why-pillars">
+          <div class="card-light reveal" style="--d:0.12s">
+            <h3>Internal Agentic Efficiency</h3>
+            <p>
+              Frontline teams spend minutes stitching context across billing, network diagnostics, and order systems. Internal agents compress multi-system triage into single-turn resolution while lowering cost-to-serve.
+            </p>
+            <div class="tag-row">
+              <span class="micro-tag">Zero-swivel diagnostics</span>
+              <span class="micro-tag">Automated order remediation</span>
+            </div>
+          </div>
+
+          <div class="card-light reveal" style="--d:0.18s">
+            <h3>Subscriber Agentic Switching</h3>
+            <p>
+              With One Touch Switch and personal AI assistants comparing tariffs continuously, inertia disappears. River must be natively legible, trustworthy, and effortless for subscriber agents to transact with.
+            </p>
+            <div class="tag-row">
+              <span class="micro-tag">Continuous tariff comparison</span>
+              <span class="micro-tag">Frictionless retention saves</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-board reveal" style="--d:0.22s" id="whyFlowBoard">
+          <div class="flow-lane">
+            <div class="flow-lane-head">
+              <span>External Subscriber Channel</span>
+              <span id="whyExtBadge" class="volt-badge">Future-Back</span>
+            </div>
+            <div class="flow-track">
+              <div class="flow-box pop-node" style="--d:0.14s" id="whyExt1">
+                <strong>Subscriber Intent</strong>
+                <span>Personal agent monitors usage, roaming, and contract expiry.</span>
+              </div>
+              <div class="flow-arrow draw-arrow" style="--d:0.2s">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flow-box accent-red pop-node" style="--d:0.24s" id="whyExt2">
+                <strong>River MCP Discovery</strong>
+                <span>Structured tariff, allowance, and upgrade eligibility verified in real time.</span>
+              </div>
+              <div class="flow-arrow draw-arrow" style="--d:0.28s">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flow-box pop-node" style="--d:0.32s" id="whyExt3">
+                <strong>One-Tap Synthesis</strong>
+                <span>Bespoke confirmation surface generated with regulated disclosures intact.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-lane">
+            <div class="flow-lane-head">
+              <span>Internal Operations Channel</span>
+              <span id="whyIntModeLabel">Autonomous Triage</span>
+            </div>
+            <div class="flow-track">
+              <div class="flow-box slide-step" style="--d:0.18s" id="whyInt1">
+                <strong>Live Telemetry Event</strong>
+                <span>Bill anomaly or mast degradation detected before contact.</span>
+              </div>
+              <div class="flow-arrow draw-arrow" style="--d:0.24s">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flow-box accent-blue slide-step" style="--d:0.28s" id="whyInt2">
+                <strong>Operational Agent</strong>
+                <span>Executes root-cause checks and prepares credit or router dispatch.</span>
+              </div>
+              <div class="flow-arrow draw-arrow" style="--d:0.32s">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flow-box slide-step" style="--d:0.36s" id="whyInt3">
+                <strong>Proactive Resolution</strong>
+                <span>Customer approves pre-built resolution card in seconds.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <button type="button" data-jump="2">02 / The End-State &darr;</button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       02 / THE END-STATE (DARK)
+       ======================================================================== -->
+  <section class="stage stage-dark" id="sec-2" data-index="2" data-theme="dark">
+    <div class="container">
+      <div class="sec-head reveal" style="--d:0.06s">
+        <div>
+          <div class="kicker">02 / The End-State</div>
+          <h2 class="sec-title">Progressing from dynamic components to <span class="volt-word">generative</span> UI.</h2>
+          <p class="sec-lead">
+            Rather than betting everything on unconstrained generation on day one, River validates impact through Dynamic UI first, proving conversion and resolution uplift before graduating to full Generative UI.
+          </p>
+        </div>
+
+        <div class="seg-group" role="tablist" aria-label="UI maturity phase">
+          <button type="button" class="seg-btn active" data-ui-phase="dynamic">Phase 01: Dynamic UI</button>
+          <button type="button" class="seg-btn" data-ui-phase="genui">Phase 02: Generative UI</button>
+        </div>
+      </div>
+
+      <div class="endstate-grid">
+        <div class="card-dark reveal" style="--d:0.12s">
+          <div class="kicker" style="margin-bottom:4px;">Select Customer Scenario</div>
+          <p style="font-size:0.82rem; color:var(--dark-secondary);">
+            Compare how River assembles vetted component slots in Phase 01 versus synthesising bespoke task interfaces in Phase 02.
+          </p>
+
+          <div class="journey-list" id="journeyList">
+            <button type="button" class="journey-btn active" data-journey="bill">
+              <strong>Bill Shock Dispute</strong>
+              <span>Roam charge + usage spike</span>
+            </button>
+            <button type="button" class="journey-btn" data-journey="roam">
+              <strong>Travel Pass Attach</strong>
+              <span>7-day EU + Zone A trip</span>
+            </button>
+            <button type="button" class="journey-btn" data-journey="upgrade">
+              <strong>SIM &amp; Handset Upgrade</strong>
+              <span>Out-of-contract save</span>
+            </button>
+            <button type="button" class="journey-btn" data-journey="fault">
+              <strong>Broadband Fault Triage</strong>
+              <span>Line sync + engineer slot</span>
+            </button>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="tele-box">
+              <span>Assembly Mode</span>
+              <strong id="teleMode">Vetted Component Slots</strong>
+            </div>
+            <div class="tele-box">
+              <span>Median Time-to-Resolve</span>
+              <strong id="teleTtr">68 sec</strong>
+            </div>
+            <div class="tele-box">
+              <span>Guardrail Check</span>
+              <strong id="teleGuard">Deterministic Schema</strong>
+            </div>
+            <div class="tele-box">
+              <span>Conversion / Save Lift</span>
+              <strong id="teleLift">+14.2%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="a2ui-canvas reveal" style="--d:0.18s">
+          <div class="a2ui-topbar">
+            <span id="a2uiStreamTag">A2UI STREAM // PHASE 01 DYNAMIC SLOT ENGINE</span>
+            <span class="volt-badge" id="a2uiPhaseBadge">Step 1: Prove Impact</span>
+          </div>
+
+          <div class="a2ui-surface" id="a2uiSurface">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:0.68rem; color:var(--dark-secondary);">
+            <span id="a2uiAuditNote">Audit: Pre-approved component registry + Ofcom tariff summary attached.</span>
+            <button type="button" class="pill-btn" id="inlineA2uiBtn" style="padding:5px 11px; font-size:0.7rem;">Watch Full A2UI Flow</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <button type="button" data-jump="3">03 / Commercial Model &darr;</button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       03 / COMMERCIAL MODEL (LIGHT)
+       ======================================================================== -->
+  <section class="stage stage-light" id="sec-3" data-index="3" data-theme="light">
+    <div class="container">
+      <div class="sec-head reveal" style="--d:0.06s">
+        <div>
+          <div class="kicker">03 / Commercial Model</div>
+          <h2 class="sec-title">Quantifying <span class="volt-word">velocity</span>, retention, and incremental margin.</h2>
+          <p class="sec-lead">
+            Holding simulation view modelling how Generative UI migration compounds value across four commercial slivers, backed by our standalone 12-quarter CFO stress-test simulator.
+          </p>
+        </div>
+
+        <a href="river-commercial-simulator.html" class="pill-btn pill-btn-primary">Open Full CFO Simulator</a>
+      </div>
+
+      <div class="comm-slivers reveal" style="--d:0.12s">
+        <div class="sliver-card">
+          <span>Sliver 01</span>
+          <strong>Gen UI Adoption</strong>
+          <p>Progressive shift of service and sales journeys from static screens to generative surfaces.</p>
+        </div>
+        <div class="sliver-card">
+          <span>Sliver 02</span>
+          <strong>Agentic Resolution</strong>
+          <p>Faster velocity to resolution cuts repeat contact volume and voice handling expense.</p>
+        </div>
+        <div class="sliver-card">
+          <span>Sliver 03</span>
+          <strong>Retention &amp; LTV</strong>
+          <p>Proactive save interventions defend out-of-contract subscribers against switching agents.</p>
+        </div>
+        <div class="sliver-card">
+          <span>Sliver 04</span>
+          <strong>Agentic Commerce</strong>
+          <p>Contextual bolt-ons, roaming passes, and upgrades lift conversion and net margin.</p>
+        </div>
+      </div>
+
+      <div class="sim-hold-grid reveal" style="--d:0.18s">
+        <div class="slider-stack">
+          <div class="slider-item">
+            <label for="holdAdopt">Gen UI Adoption (Q12) <output id="holdAdoptVal">58%</output></label>
+            <input type="range" id="holdAdopt" min="20" max="80" value="58" />
+          </div>
+          <div class="slider-item">
+            <label for="holdFcr">Agentic Containment <output id="holdFcrVal">64%</output></label>
+            <input type="range" id="holdFcr" min="30" max="85" value="64" />
+          </div>
+          <div class="slider-item">
+            <label for="holdChurn">Annual Churn Reduction <output id="holdChurnVal">1.8 pts</output></label>
+            <input type="range" id="holdChurn" min="0.4" max="3.5" step="0.1" value="1.8" />
+          </div>
+          <div class="slider-item">
+            <label for="holdComm">Agentic Commerce Lift <output id="holdCommVal">+19%</output></label>
+            <input type="range" id="holdComm" min="5" max="40" value="19" />
+          </div>
+        </div>
+
+        <div class="sim-preview-right">
+          <div class="kpi-mini-row">
+            <div class="kpi-mini">
+              <span>3-Yr Net Cash</span>
+              <strong id="holdCashKpi">£64.2m</strong>
+            </div>
+            <div class="kpi-mini">
+              <span>CFO Risk-Adj NPV</span>
+              <strong id="holdNpvKpi">£41.8m</strong>
+            </div>
+            <div class="kpi-mini">
+              <span>Resolution Speed</span>
+              <strong id="holdVelKpi">3.4x</strong>
+            </div>
+            <div class="kpi-mini">
+              <span>Net LTV Lift</span>
+              <strong id="holdLtvKpi">+£54</strong>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <svg id="holdTrajectorySvg" viewBox="0 0 520 100" width="100%" height="100%" preserveAspectRatio="none" aria-label="12-quarter cumulative value trajectory"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <button type="button" data-jump="4">04 / Architecture &darr;</button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       04 / ARCHITECTURE (DARK MCP-FIRST)
+       ======================================================================== -->
+  <section class="stage stage-dark" id="sec-4" data-index="4" data-theme="dark">
+    <div class="container">
+      <div class="sec-head reveal" style="--d:0.06s">
+        <div>
+          <div class="kicker">04 / Architecture</div>
+          <h2 class="sec-title">An <span class="volt-word">MCP-server</span> first backbone built for fluidity.</h2>
+          <p class="sec-lead">
+            Decoupling capabilities behind a governed Model Context Protocol layer lets River serve web, mobile app, third-party partner sites, and personal agents without rebuilding core telco logic as models evolve.
+          </p>
+        </div>
+
+        <button type="button" class="pill-btn pill-btn-primary" id="traceArchBtn">Trace Live Request</button>
+      </div>
+
+      <div class="arch-wrapper reveal" style="--d:0.14s">
+        <!-- TIER 1: CONSUMERS -->
+        <div class="arch-tier" id="tierConsumers">
+          <div class="arch-tier-head">
+            <span>Tier 01 // Multi-Surface &amp; Agent Consumers (Click to Inspect)</span>
+            <span>5 Channels</span>
+          </div>
+          <div class="consumer-grid">
+            <div class="node-card active" data-consumer="web">
+              <strong>River Web</strong>
+              <span>A2UI generative web runtime</span>
+            </div>
+            <div class="node-card" data-consumer="app">
+              <strong>River Mobile App</strong>
+              <span>Native iOS/Android dynamic slots</span>
+            </div>
+            <div class="node-card" data-consumer="third">
+              <strong>Third-Party Sites</strong>
+              <span>Embedded comparison &amp; retail widgets</span>
+            </div>
+            <div class="node-card" data-consumer="personal">
+              <strong>Personal Agents</strong>
+              <span>Subscriber assistants via OAuth + MCP</span>
+            </div>
+            <div class="node-card" data-consumer="internal">
+              <strong>Internal Operational Agents</strong>
+              <span>Advisor copilot &amp; autonomous triage</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-connector-row" aria-hidden="true">
+          <span>&darr; JSON-RPC / MCP</span>
+          <span>&darr; Scoped Tokens</span>
+          <span>&darr; A2UI Schema</span>
+        </div>
+
+        <!-- TIER 2: MCP SERVER LAYER -->
+        <div class="arch-tier" id="tierMcp">
+          <div class="arch-tier-head">
+            <span>Tier 02 // River MCP Server Mesh (Model-Agnostic Capability Layer)</span>
+            <span class="volt-badge">Core Abstraction</span>
+          </div>
+          <div class="mcp-core-grid">
+            <div class="mcp-pill">
+              <strong>mcp://billing-ledger</strong>
+              <span>Itemised usage, credits, disputes</span>
+            </div>
+            <div class="mcp-pill">
+              <strong>mcp://tariff-catalog</strong>
+              <span>Eligible plans, roaming, device quotes</span>
+            </div>
+            <div class="mcp-pill">
+              <strong>mcp://network-assurance</strong>
+              <span>Cell telemetry, line tests, appointments</span>
+            </div>
+            <div class="mcp-pill">
+              <strong>mcp://order-orchestrator</strong>
+              <span>SIM swap, eSIM activation, One Touch Switch</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-connector-row" aria-hidden="true">
+          <span>&darr; Policy Check</span>
+          <span>&darr; Schema Validation</span>
+          <span>&darr; Event Stream</span>
+        </div>
+
+        <!-- TIER 3 & 4: GUARDRAILS + BSS/OSS -->
+        <div class="guard-bss-grid">
+          <div class="arch-tier" id="tierGuard">
+            <div class="arch-tier-head">
+              <span>Tier 03 // Deterministic Guardrails</span>
+              <span>Zero Hallucination Zone</span>
+            </div>
+            <p style="font-size:0.78rem; color:var(--dark-secondary); line-height:1.45;">
+              Enforces pricing rules, credit limits, Ofcom pre-contract disclosures, rate limiting, and signed audit logs before any state mutation commits.
+            </p>
+          </div>
+
+          <div class="arch-tier" id="tierBss">
+            <div class="arch-tier-head">
+              <span>Tier 04 // Legacy BSS/OSS Systems</span>
+              <span>Canonical State</span>
+            </div>
+            <p style="font-size:0.78rem; color:var(--dark-secondary); line-height:1.45;">
+              Existing CRM, rating engine, inventory, provisioning, and network fault platforms wrapped behind idempotent domain adapters.
+            </p>
+          </div>
+        </div>
+
+        <div class="trace-banner" id="archTraceBanner">
+          <span>Inspector: <strong>River Web</strong> connects via <strong>mcp://tariff-catalog</strong> with signed UI schema and deterministic pricing check.</span>
+          <span>Latency budget: 240ms</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <button type="button" data-jump="5">05 / Risks &amp; Considerations &darr;</button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       05 / RISKS & CONSIDERATIONS + FOOTER
+       ======================================================================== -->
+  <section class="stage stage-light" id="sec-5" data-index="5" data-theme="light">
+    <div class="container">
+      <div class="sec-head reveal" style="--d:0.06s">
+        <div>
+          <div class="kicker">05 / Risks &amp; Considerations</div>
+          <h2 class="sec-title">Governing data readiness and <span class="volt-word">external</span> agent access.</h2>
+          <p class="sec-lead">
+            Opening an MCP surface accelerates reach, yet exposes two critical failure modes: stale legacy data and losing control over how third-party agents frame River offers.
+          </p>
+        </div>
+
+        <div class="seg-group" role="tablist" aria-label="Risk view toggle">
+          <button type="button" class="seg-btn active" data-risk-mode="mitigated">River Mitigation Blueprint</button>
+          <button type="button" class="seg-btn" data-risk-mode="exposure">Unmitigated Exposure</button>
+        </div>
+      </div>
+
+      <div class="risk-grid reveal" style="--d:0.14s" id="riskGrid">
+        <div class="risk-card mitigated">
+          <div class="risk-card-head">
+            <h3>01. Data Estate Maturity</h3>
+            <span class="severity-pill" data-badge-mit="Mitigated" data-badge-exp="High Exposure">Mitigated</span>
+          </div>
+          <p data-text-mit="An MCP server is only as reliable as the BSS/OSS truth beneath it. River introduces a read-optimised domain cache, canonical schema contracts, and explicit confidence flags so agents never act on stale billing state."
+             data-text-exp="Legacy billing and provisioning databases hold conflicting customer states and batch delays. Exposing raw endpoints directly causes failed orders, wrong tariff quotes, and broken trust.">
+            An MCP server is only as reliable as the BSS/OSS truth beneath it. River introduces a read-optimised domain cache, canonical schema contracts, and explicit confidence flags so agents never act on stale billing state.
+          </p>
+          <div class="risk-control">Control: Event-sourced state cache + strict schema contract tests</div>
+        </div>
+
+        <div class="risk-card mitigated">
+          <div class="risk-card-head">
+            <h3>02. Loss of Content Control on External MCP</h3>
+            <span class="severity-pill" data-badge-mit="Mitigated" data-badge-exp="Critical Exposure">Mitigated</span>
+          </div>
+          <p data-text-mit="When external personal agents query River's MCP layer, third-party interfaces can strip nuance or misrepresent terms. River returns signed, immutable disclosure payloads and scoped OAuth tokens requiring verbatim rendering of key terms."
+             data-text-exp="Third-party consumer agents strip brand context, cherry-pick headline prices, and omit fair-usage terms, turning River into an unbranded utility while creating mis-selling liability.">
+            When external personal agents query River's MCP layer, third-party interfaces can strip nuance or misrepresent terms. River returns signed, immutable disclosure payloads and scoped OAuth tokens requiring verbatim rendering of key terms.
+          </p>
+          <div class="risk-control">Control: Cryptographically signed disclosure blocks + partner attestation</div>
+        </div>
+
+        <div class="risk-card mitigated">
+          <div class="risk-card-head">
+            <h3>03. Automated Margin Arbitrage</h3>
+            <span class="severity-pill" data-badge-mit="Mitigated" data-badge-exp="High Exposure">Mitigated</span>
+          </div>
+          <p data-text-mit="External agents can continuously probe retention offers or harvest promotional codes. River enforces per-subscriber offer velocity limits, cryptographic quote nonces, and margin-floor guardrails inside the MCP policy engine."
+             data-text-exp="Automated agents repeatedly ping retention endpoints to unlock maximum save discounts for customers who had no intention of churning, eroding back-book ARPU.">
+            External agents can continuously probe retention offers or harvest promotional codes. River enforces per-subscriber offer velocity limits, cryptographic quote nonces, and margin-floor guardrails inside the MCP policy engine.
+          </p>
+          <div class="risk-control">Control: Single-use quote nonces + automated rate &amp; margin ceilings</div>
+        </div>
+
+        <div class="risk-card mitigated">
+          <div class="risk-card-head">
+            <h3>04. Regulatory &amp; Consumer Duty Compliance</h3>
+            <span class="severity-pill" data-badge-mit="Mitigated" data-badge-exp="High Exposure">Mitigated</span>
+          </div>
+          <p data-text-mit="Every generative UI transaction binds to a deterministic checkout ledger that captures pre-contract summaries, cooling-off rights, and vulnerable-customer routing before order commitment."
+             data-text-exp="Probabilistic UI assembly risks omitting mandatory Ofcom pre-contract information or trapping vulnerable subscribers inside automated loops.">
+            Every generative UI transaction binds to a deterministic checkout ledger that captures pre-contract summaries, cooling-off rights, and vulnerable-customer routing before order commitment.
+          </p>
+          <div class="risk-control">Control: Deterministic checkout gate + one-click human specialist handoff</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-wordmark">Riv<span class="volt-word">er</span></span>
+          <span class="footer-byline">Future-Back Telco Strategy &amp; Architecture Blueprint</span>
+        </div>
+        <div class="footer-pills">
+          <button type="button" class="footer-pill" data-jump="0">Back to Top</button>
+          <a href="river-commercial-simulator.html" class="footer-pill">Commercial Simulator</a>
+          <button type="button" class="footer-pill" id="footerA2uiBtn">A2UI Experience</button>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ========================================================================
+       MODAL: INTERACTIVE A2UI EXPERIENCE SHOWCASE
+       ======================================================================== -->
+  <div class="modal-backdrop" id="a2uiModal" role="dialog" aria-modal="true" aria-labelledby="a2uiModalTitle">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="volt-badge">A2UI Runtime</span>
+          <strong id="a2uiModalTitle" style="font-size:1rem;">River Agent-to-UI Customer Walkthrough</strong>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="pill-btn" id="a2uiPlayPauseBtn" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); color:#fff;">Pause Autoplay</button>
+          <button type="button" class="pill-btn" id="closeA2uiBtn" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); color:#fff;">Close</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="seg-group" style="margin-bottom:16px; flex-wrap:wrap; background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14);" id="a2uiChapterTabs">
+          <button type="button" class="seg-btn active" data-chap="0" style="color:#fff;">01 Intent Trigger</button>
+          <button type="button" class="seg-btn" data-chap="1" style="color:#C9CCE0;">02 MCP Context Fetch</button>
+          <button type="button" class="seg-btn" data-chap="2" style="color:#C9CCE0;">03 Guardrail &amp; Disclosure</button>
+          <button type="button" class="seg-btn" data-chap="3" style="color:#C9CCE0;">04 Generative Surface</button>
+        </div>
+
+        <div class="card-dark" style="margin-bottom:14px;">
+          <div class="kicker" id="chapKicker" style="color:var(--pink-kicker);">Chapter 01 // Personal Agent Handoff</div>
+          <h3 id="chapTitle" style="font-size:1.25rem; font-weight:800; margin-bottom:6px;">Subscriber asks their personal agent to resolve roaming charges</h3>
+          <p id="chapDesc" style="font-size:0.88rem; color:var(--dark-secondary); margin-bottom:14px;">
+            Instead of navigating six menu layers in a legacy app, the subscriber assistant authenticates against River MCP gateway with a scoped read/propose token.
+          </p>
+          <div class="a2ui-surface" id="chapPreviewBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. STAGE NAVIGATION, SCROLL PROGRESS & KEYBOARD PRESENTER CONTROLS */
+      const stages = Array.from(document.querySelectorAll('.stage'));
+      const railDots = Array.from(document.querySelectorAll('.rail-dot'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-sections a'));
+      const topbar = document.getElementById('topbar');
+      const scrollProgress = document.getElementById('scrollProgress');
+      let currentStageIndex = 0;
+
+      function jumpToStage(idx) {
+        const clamped = Math.max(0, Math.min(stages.length - 1, idx));
+        const target = stages[clamped];
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      document.querySelectorAll('[data-jump]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          jumpToStage(Number(el.getAttribute('data-jump')));
+        });
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              const idx = Number(entry.target.getAttribute('data-index'));
+              currentStageIndex = idx;
+              const isDark = entry.target.getAttribute('data-theme') === 'dark';
+
+              topbar.classList.toggle('is-dark', isDark);
+              railDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === idx);
+                dot.classList.toggle('dark-mode', isDark);
+              });
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', Number(link.getAttribute('data-jump')) === idx);
+              });
+
+              const pct = (idx / (stages.length - 1)) * 100;
+              scrollProgress.style.width = pct + '%';
+            }
+          });
+        },
+        { threshold: 0.48 }
+      );
+
+      stages.forEach((s) => observer.observe(s));
+
+      window.addEventListener('keydown', (e) => {
+        if (document.querySelector('.modal-backdrop.open')) {
+          if (e.key === 'Escape') closeA2uiModal();
+          return;
+        }
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+        if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) {
+          e.preventDefault();
+          jumpToStage(currentStageIndex + 1);
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) {
+          e.preventDefault();
+          jumpToStage(currentStageIndex - 1);
+        } else if (e.key >= '0' && e.key <= '5') {
+          jumpToStage(Number(e.key));
+        }
+      });
+
+      /* Hero Mouse Parallax */
+      const orbitalStage = document.getElementById('orbitalStage');
+      const heroVisual = document.getElementById('heroVisual');
+      if (heroVisual && orbitalStage) {
+        heroVisual.addEventListener('mousemove', (e) => {
+          const rect = heroVisual.getBoundingClientRect();
+          const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+          const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
+          orbitalStage.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+        });
+        heroVisual.addEventListener('mouseleave', () => {
+          orbitalStage.style.transform = 'translate3d(0, 0, 0)';
+        });
+      }
+
+      /* 2. SECTION 01: THE WHY MODE SWITCH */
+      const whyContent = {
+        future: {
+          badge: 'Future-Back',
+          intLabel: 'Autonomous Triage',
+          ext: [
+            ['Subscriber Intent', 'Personal agent monitors usage, roaming, and contract expiry.'],
+            ['River MCP Discovery', 'Structured tariff, allowance, and upgrade eligibility verified in real time.'],
+            ['One-Tap Synthesis', 'Bespoke confirmation surface generated with regulated disclosures intact.']
+          ],
+          intr: [
+            ['Live Telemetry Event', 'Bill anomaly or mast degradation detected before contact.'],
+            ['Operational Agent', 'Executes root-cause checks and prepares credit or router dispatch.'],
+            ['Proactive Resolution', 'Customer approves pre-built resolution card in seconds.']
+          ]
+        },
+        legacy: {
+          badge: 'Legacy Portal',
+          intLabel: 'Manual Swivel-Chair',
+          ext: [
+            ['Subscriber Friction', 'Customer hunts through static web menus or waits in voice queues.'],
+            ['Opaque Tariff Walls', 'Personal agents scrape stale pages or trigger instant switching.'],
+            ['Silent Churn Loss', 'One Touch Switch completes before retention teams see intent.']
+          ],
+          intr: [
+            ['Inbound Voice Queue', 'Customer repeats authentication and problem history across transfers.'],
+            ['Fragmented Screens', 'Advisor manually checks four legacy billing and fault tabs.'],
+            ['High Repeat Contact', 'Long handling times and unresolved follow-up calls erode margin.']
+          ]
+        }
+      };
+
+      document.querySelectorAll('[data-why-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-why-mode]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const data = whyContent[btn.getAttribute('data-why-mode')];
+          document.getElementById('whyExtBadge').textContent = data.badge;
+          document.getElementById('whyIntModeLabel').textContent = data.intLabel;
+
+          data.ext.forEach((pair, idx) => {
+            const box = document.getElementById('whyExt' + (idx + 1));
+            box.querySelector('strong').textContent = pair[0];
+            box.querySelector('span').textContent = pair[1];
+          });
+          data.intr.forEach((pair, idx) => {
+            const box = document.getElementById('whyInt' + (idx + 1));
+            box.querySelector('strong').textContent = pair[0];
+            box.querySelector('span').textContent = pair[1];
+          });
+        });
+      });
+
+      /* 3. SECTION 02: THE END-STATE A2UI STUDIO */
+      let activeUiPhase = 'dynamic';
+      let activeJourney = 'bill';
+
+      const journeys = {
+        bill: {
+          title: 'Itemised Roaming & Data Spike Breakdown',
+          tag: 'Billing Assurance',
+          m1Label: 'Unbilled Roaming',
+          m1Val: '£28.50 (3 days)',
+          m2Label: 'Recommended Credit',
+          m2Val: '-£18.50 Backdated Pass',
+          cta: 'Apply Retroactive Pass (£10.00)',
+          dynamicNote: 'Pre-built billing card + static FAQ accordion assembled via rules.',
+          genuiNote: 'Synthesised interactive timeline comparing daily roaming vs 7-day pass with one-tap ledger credit.'
+        },
+        roam: {
+          title: '7-Day Spain & EU Travel Pass Readiness',
+          tag: 'Agentic Commerce',
+          m1Label: 'Current Allowance',
+          m1Val: '12GB EU Cap Remaining',
+          m2Label: 'Suggested Bolt-On',
+          m2Val: 'Unlimited 7-Day (£12)',
+          cta: 'Activate Before Departure',
+          dynamicNote: 'Triggered banner slot inside existing mobile app home feed.',
+          genuiNote: 'Generated flight-aware itinerary card bundling eSIM check, spend cap, and instant checkout.'
+        },
+        upgrade: {
+          title: 'Out-of-Contract SIM & Device Retention Offer',
+          tag: 'Switching Defence',
+          m1Label: 'Current Out-of-Contract',
+          m1Val: '£34.00 / mo (20GB)',
+          m2Label: 'Matched Loyalty Plan',
+          m2Val: '£21.00 / mo (100GB)',
+          cta: 'Lock 24-Month Loyalty Rate',
+          dynamicNote: 'Standard retention comparison table populated from tariff API.',
+          genuiNote: 'Personalised trade-in + monthly cost slider synthesised directly inside subscriber agent thread.'
+        },
+        fault: {
+          title: 'Fibre Line Sync Drop & Engineer Dispatch',
+          tag: 'Proactive Care',
+          m1Label: 'Line Diagnostic',
+          m1Val: 'External Cabinet Attenuation',
+          m2Label: 'Earliest Openreach Slot',
+          m2Val: 'Tomorrow, 08:00 - 13:00',
+          cta: 'Confirm Slot + Enable 4G Backup',
+          dynamicNote: 'Guided diagnostic form with pre-filled postcode and slot picker.',
+          genuiNote: 'Live line-health visualiser paired with instant 4G hotspot activation and SMS calendar hold.'
+        }
+      };
+
+      function renderA2uiStudio() {
+        const j = journeys[activeJourney];
+        const isGen = activeUiPhase === 'genui';
+
+        document.getElementById('teleMode').textContent = isGen ? 'Bespoke A2UI Synthesis' : 'Vetted Component Slots';
+        document.getElementById('teleTtr').textContent = isGen ? '24 sec' : '68 sec';
+        document.getElementById('teleGuard').textContent = isGen ? 'Signed MCP + Schema' : 'Deterministic Schema';
+        document.getElementById('teleLift').textContent = isGen ? '+27.6%' : '+14.2%';
+
+        document.getElementById('a2uiStreamTag').textContent = isGen
+          ? 'A2UI STREAM // PHASE 02 GENERATIVE UI END-STATE'
+          : 'A2UI STREAM // PHASE 01 DYNAMIC SLOT ENGINE';
+        document.getElementById('a2uiPhaseBadge').textContent = isGen
+          ? 'End-State: Generative UI'
+          : 'Step 1: Prove Impact';
+
+        document.getElementById('a2uiSurface').innerHTML = `
+          <div class="a2ui-surface-head">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.64rem; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:2px;">${j.tag}</div>
+              <h4>${j.title}</h4>
+            </div>
+            <span class="micro-tag">${isGen ? 'Synthesised Surface' : 'Slot Template v2'}</span>
+          </div>
+          <div class="a2ui-metrics">
+            <div class="a2ui-metric-tile">
+              <span>${j.m1Label}</span>
+              <strong>${j.m1Val}</strong>
+            </div>
+            <div class="a2ui-metric-tile">
+              <span>${j.m2Label}</span>
+              <strong style="color:var(--blue);">${j.m2Val}</strong>
+            </div>
+          </div>
+          <p style="font-size:0.78rem; color:var(--body); margin-bottom:10px;">
+            ${isGen ? j.genuiNote : j.dynamicNote}
+          </p>
+          <div class="a2ui-action-bar">
+            <span style="font-family:var(--font-mono); font-size:0.66rem; color:var(--muted);">Ofcom Pre-Contract Summary Attached</span>
+            <button type="button" class="pill-btn pill-btn-primary" style="padding:6px 12px; font-size:0.72rem;">${j.cta}</button>
+          </div>
+        `;
+      }
+
+      document.querySelectorAll('[data-ui-phase]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-ui-phase]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeUiPhase = btn.getAttribute('data-ui-phase');
+          renderA2uiStudio();
+        });
+      });
+
+      document.querySelectorAll('[data-journey]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-journey]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeJourney = btn.getAttribute('data-journey');
+          renderA2uiStudio();
+        });
+      });
+
+      renderA2uiStudio();
+
+      /* 4. SECTION 03: HOLDING COMMERCIAL SIMULATION PREVIEW */
+      function updateHoldingSimulation() {
+        const adopt = Number(document.getElementById('holdAdopt').value);
+        const fcr = Number(document.getElementById('holdFcr').value);
+        const churn = Number(document.getElementById('holdChurn').value);
+        const comm = Number(document.getElementById('holdComm').value);
+
+        document.getElementById('holdAdoptVal').textContent = adopt + '%';
+        document.getElementById('holdFcrVal').textContent = fcr + '%';
+        document.getElementById('holdChurnVal').textContent = churn.toFixed(1) + ' pts';
+        document.getElementById('holdCommVal').textContent = '+' + comm + '%';
+
+        const subs = 4.2;
+        const baseContacts = subs * 1.15;
+        const rows = [];
+        let cumulHead = 0;
+        let cumulAdj = 0;
+        let npvAdj = 0;
+
+        for (let q = 1; q <= 12; q++) {
+          const p = q / 12;
+          const ramp = p * p * (3 - 2 * p);
+          const adoptQ = (adopt / 100) * ramp;
+          const deflected = baseContacts * adoptQ * (fcr / 100);
+          const opex = deflected * 6.2;
+          const retain = subs * ((churn / 100) / 4) * (adoptQ / Math.max(0.2, adopt / 100)) * 24.5 * 3 * 0.62;
+          const commerce = subs * 0.42 * adoptQ * (comm / 100) * 14.5;
+          const capDual = (q <= 4 ? 4.5 : 0.45) + (q <= 8 ? 0.85 : 0.25);
+
+          const headNet = opex + retain + commerce - capDual;
+          const adjNet = headNet - opex * 0.24 - subs * 24.5 * 3 * 0.022 * adoptQ * 0.38;
+
+          cumulHead += headNet;
+          cumulAdj += adjNet;
+          npvAdj += adjNet / Math.pow(1.0218, q);
+          rows.push({ cumulHead, cumulAdj });
+        }
+
+        document.getElementById('holdCashKpi').textContent = '£' + cumulHead.toFixed(1) + 'm';
+        document.getElementById('holdNpvKpi').textContent = '£' + npvAdj.toFixed(1) + 'm';
+        document.getElementById('holdVelKpi').textContent = (1 + (adopt / 100) * (fcr / 100) * 6.5).toFixed(1) + 'x';
+        document.getElementById('holdLtvKpi').textContent = '+£' + Math.round(28 + churn * 9 + comm * 0.55);
+
+        const svg = document.getElementById('holdTrajectorySvg');
+        const allVals = rows.flatMap((r) => [r.cumulAdj, r.cumulHead, 0]);
+        const minV = Math.min(...allVals);
+        const maxV = Math.max(...allVals);
+        const span = Math.max(10, maxV - minV);
+        const toX = (i) => 16 + (i / 11) * 488;
+        const toY = (v) => 12 + ((maxV - v) / span) * 76;
+        const zeroY = toY(0);
+
+        const adjPts = rows.map((r, i) => `${toX(i).toFixed(1)},${toY(r.cumulAdj).toFixed(1)}`).join(' ');
+        const headPts = rows.map((r, i) => `${toX(i).toFixed(1)},${toY(r.cumulHead).toFixed(1)}`).join(' ');
+        const areaPts = `${toX(0).toFixed(1)},${zeroY.toFixed(1)} ${adjPts} ${toX(11).toFixed(1)},${zeroY.toFixed(1)}`;
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="riverHoldGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E10A0A" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#0019A5" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <line x1="16" y1="${zeroY.toFixed(1)}" x2="504" y2="${zeroY.toFixed(1)}" stroke="#999999" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+          <polygon points="${areaPts}" fill="url(#riverHoldGrad)"/>
+          <polyline points="${headPts}" fill="none" stroke="#0019A5" stroke-width="2" stroke-dasharray="5 4"/>
+          <polyline points="${adjPts}" fill="none" stroke="#E10A0A" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+      }
+
+      ['holdAdopt', 'holdFcr', 'holdChurn', 'holdComm'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateHoldingSimulation);
+      });
+      updateHoldingSimulation();
+
+      /* 5. SECTION 04: ARCHITECTURE INSPECTOR & LIVE TRACE */
+      const consumerDetails = {
+        web: 'Inspector: <strong>River Web</strong> connects via <strong>mcp://tariff-catalog</strong> with signed UI schema and deterministic pricing check.',
+        app: 'Inspector: <strong>River Mobile App</strong> hydrates native dynamic cards from <strong>mcp://billing-ledger</strong> and <strong>mcp://network-assurance</strong>.',
+        third: 'Inspector: <strong>Third-Party Sites</strong> consume rate-limited tariff quotes with mandatory signed Ofcom disclosure blocks.',
+        personal: 'Inspector: <strong>Personal Agents</strong> authenticate via subscriber-delegated OAuth2 scopes with single-use quote nonces.',
+        internal: 'Inspector: <strong>Internal Operational Agents</strong> execute zero-swivel BSS/OSS diagnostics and pre-stage credits for advisor approval.'
+      };
+
+      document.querySelectorAll('[data-consumer]').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('[data-consumer]').forEach((c) => c.classList.remove('active'));
+          card.classList.add('active');
+          const key = card.getAttribute('data-consumer');
+          document.getElementById('archTraceBanner').innerHTML = `
+            <span>${consumerDetails[key]}</span>
+            <span>Latency budget: 240ms</span>
+          `;
+        });
+      });
+
+      document.getElementById('traceArchBtn').addEventListener('click', () => {
+        const tiers = ['tierConsumers', 'tierMcp', 'tierGuard', 'tierBss'];
+        tiers.forEach((id) => document.getElementById(id).classList.remove('lit'));
+        tiers.forEach((id, idx) => {
+          setTimeout(() => document.getElementById(id).classList.add('lit'), idx * 240);
+          setTimeout(() => document.getElementById(id).classList.remove('lit'), idx * 240 + 950);
+        });
+      });
+
+      /* 6. SECTION 05: RISKS EXPOSURE VS MITIGATION TOGGLE */
+      document.querySelectorAll('[data-risk-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-risk-mode]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const isMit = btn.getAttribute('data-risk-mode') === 'mitigated';
+
+          document.querySelectorAll('.risk-card').forEach((card) => {
+            card.classList.toggle('mitigated', isMit);
+            const pill = card.querySelector('.severity-pill');
+            const p = card.querySelector('p');
+            pill.textContent = isMit ? pill.getAttribute('data-badge-mit') : pill.getAttribute('data-badge-exp');
+            p.textContent = isMit ? p.getAttribute('data-text-mit') : p.getAttribute('data-text-exp');
+          });
+        });
+      });
+
+      /* 7. A2UI EXPERIENCE MODAL */
+      const a2uiModal = document.getElementById('a2uiModal');
+      function closeA2uiModal() {
+        a2uiModal.classList.remove('open');
+      }
+
+      ['openA2uiBtn', 'heroA2uiTrigger', 'inlineA2uiBtn', 'footerA2uiBtn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => a2uiModal.classList.add('open'));
+      });
+
+      document.getElementById('closeA2uiBtn').addEventListener('click', closeA2uiModal);
+      a2uiModal.addEventListener('click', (e) => {
+        if (e.target === a2uiModal) closeA2uiModal();
+      });
+
+      const chapters = [
+        {
+          kicker: 'Chapter 01 // Personal Agent Handoff',
+          title: 'Subscriber asks their personal agent to resolve roaming charges',
+          desc: 'Instead of navigating six menu layers in a legacy app, the subscriber assistant authenticates against River MCP gateway with a scoped read/propose token.',
+          cardTitle: 'Delegated Intent: Resolve £28.50 EU Roaming Charge',
+          cardMeta: 'Scope: billing.read, offer.propose | User Auth: Passkey Verified',
+          cardBody: 'Personal agent detects out-of-bundle daily roaming charges and queries River MCP for eligible retroactive travel passes.'
+        },
+        {
+          kicker: 'Chapter 02 // MCP Server Context Assembly',
+          title: 'River MCP servers stitch billing ledger and tariff eligibility in 140ms',
+          desc: 'Canonical adapters query BSS rating state and check whether a 7-day travel pass would have covered the subscriber usage.',
+          cardTitle: 'MCP Response: mcp://billing-ledger + mcp://tariff-catalog',
+          cardMeta: 'Latency: 138ms | Data Confidence: 99.8% Real-Time',
+          cardBody: 'Eligible adjustment calculated: £18.50 credit when switching usage onto the £12.00 7-Day Unlimited Travel Pass.'
+        },
+        {
+          kicker: 'Chapter 03 // Deterministic Guardrail & Disclosure',
+          title: 'Policy engine signs pre-contract disclosures before UI synthesis',
+          desc: 'Guardrails verify margin floors, attach mandatory Ofcom summary terms, and issue a single-use cryptographic quote nonce.',
+          cardTitle: 'Signed Disclosure Payload // Quote Nonce #RV-8841',
+          cardMeta: 'Policy: Approved | Cooling-Off & Fair Usage Attached',
+          cardBody: 'External agents cannot alter pricing or strip fair-usage terms because the checkout mutation requires the signed nonce.'
+        },
+        {
+          kicker: 'Chapter 04 // Generative UI Resolution Surface',
+          title: 'Bespoke comparison card renders and settles in one tap',
+          desc: 'River synthesises an uncluttered confirmation card inside the subscriber interface, posting the ledger credit and activating the pass atomically.',
+          cardTitle: 'Completed: £18.50 Credited & 7-Day Pass Active',
+          cardMeta: 'Total Time: 22 Seconds | Human Agent Calls Avoided: 1',
+          cardBody: 'Updated balance reflected immediately across River App, Web, and subscriber agent memory.'
+        }
+      ];
+
+      let chapIdx = 0;
+      let chapPlaying = true;
+
+      function renderChapter(idx) {
+        chapIdx = idx;
+        const c = chapters[idx];
+        document.querySelectorAll('[data-chap]').forEach((b, i) => {
+          b.classList.toggle('active', i === idx);
+          b.style.color = i === idx ? '#FFFFFF' : '#C9CCE0';
+        });
+        document.getElementById('chapKicker').textContent = c.kicker;
+        document.getElementById('chapTitle').textContent = c.title;
+        document.getElementById('chapDesc').textContent = c.desc;
+        document.getElementById('chapPreviewBox').innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px; flex-wrap:wrap;">
+            <strong style="font-size:0.96rem;">${c.cardTitle}</strong>
+            <span class="volt-badge">Step 0${idx + 1} / 04</span>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:0.68rem; color:var(--blue); margin-bottom:8px;">${c.cardMeta}</div>
+          <p style="font-size:0.84rem; color:var(--body);">${c.cardBody}</p>
+        `;
+      }
+
+      document.querySelectorAll('[data-chap]').forEach((btn) => {
+        btn.addEventListener('click', () => renderChapter(Number(btn.getAttribute('data-chap'))));
+      });
+
+      document.getElementById('a2uiPlayPauseBtn').addEventListener('click', (e) => {
+        chapPlaying = !chapPlaying;
+        e.target.textContent = chapPlaying ? 'Pause Autoplay' : 'Resume Autoplay';
+      });
+
+      setInterval(() => {
+        if (a2uiModal.classList.contains('open') && chapPlaying) {
+          renderChapter((chapIdx + 1) % chapters.length);
+        }
+      }, 4200);
+
+      renderChapter(0);
+    })();
+  </script>
+</body>
+</html>
