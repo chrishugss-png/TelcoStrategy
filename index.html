@@ -3501,6 +3501,335 @@
     @media (max-width: 520px) {
       .nav-actions #openA2uiBtn, .nav-actions a[href="river-prioritization-model.html"] { display: none; }
     }
+    /* 03 · audience view on the chart card */
+    .cv-chart-head { flex-wrap: nowrap; }
+    .cv-legend { margin-left: auto; }
+    .cv-view { display: inline-flex; padding: 2px; gap: 2px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); flex-shrink: 0; }
+    .cv-view button { appearance: none; border: none; background: transparent; cursor: pointer; font-family: var(--font-sans); font-size: 0.66rem; font-weight: 700; color: var(--body); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .cv-view button.on { background: var(--ink); color: var(--white); }
+    .cv-aud { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 9px; padding: 8px 2px 6px; overflow: hidden; }
+    .cv-aud[hidden] { display: none; }
+    .cv-aud-row { display: grid; grid-template-columns: minmax(150px, 0.9fr) minmax(0, 1.6fr) 84px; gap: 14px; align-items: center; animation: esUp 0.4s var(--ease-out) both; }
+    .cv-aud-row:nth-child(2) { animation-delay: 0.06s; } .cv-aud-row:nth-child(3) { animation-delay: 0.12s; } .cv-aud-row:nth-child(4) { animation-delay: 0.18s; }
+    .cv-aud-name strong { display: flex; align-items: center; gap: 7px; font-size: 0.8rem; font-weight: 800; }
+    .cv-aud-name strong::before { content: ''; width: 9px; height: 9px; border-radius: 3px; background: var(--c); flex-shrink: 0; }
+    .cv-aud-name small { display: block; font-size: 0.64rem; color: var(--muted); margin-left: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cv-aud-bar { position: relative; height: 26px; border-radius: 8px; background: rgba(11, 15, 46, 0.05); overflow: hidden; }
+    .cv-aud-bar i { position: absolute; inset: 0 auto 0 0; background: var(--c); opacity: 0.9; border-radius: 8px; transition: width 0.4s var(--ease-out); }
+    .cv-aud-bar span.out { position: absolute; top: 0; color: var(--ink); text-shadow: none; }
+    .cv-aud-bar span { position: relative; display: block; padding: 0 10px; line-height: 26px; font-size: 0.64rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+    .cv-aud-val { text-align: right; }
+    .cv-aud-val b { display: block; font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .cv-aud-val small { font-family: var(--font-mono); font-size: 0.56rem; color: var(--muted); }
+    .cv-aud-note { font-family: var(--font-mono); font-size: 0.56rem; color: var(--muted); letter-spacing: 0.04em; margin-top: 2px; }
+    @media (min-width: 880px) and (max-height: 819px) {
+      .cv-aud { gap: 5px; justify-content: flex-start; padding-top: 6px; }
+      .cv-aud-bar, .cv-aud-bar span { height: 22px; line-height: 22px; }
+      .cv-aud-name small, .cv-aud-val small, .cv-aud-note { display: none; }
+      .cv-legend { display: none; }
+    }
+    @media (max-width: 879px) { .cv-aud-row { grid-template-columns: 1fr 70px; } .cv-aud-bar { grid-column: 1 / -1; grid-row: 2; } .cv-legend { display: none; } }
+    html[data-mode="dark"] #sec-3 .cv-view { background: rgba(255, 255, 255, 0.06); border-color: var(--dark-line); }
+    html[data-mode="dark"] #sec-3 .cv-view button { color: var(--dark-secondary); }
+    html[data-mode="dark"] #sec-3 .cv-view button.on { background: var(--white); color: var(--navy); }
+    html[data-mode="dark"] #sec-3 .cv-aud-name strong, html[data-mode="dark"] #sec-3 .cv-aud-val b { color: var(--white); }
+    html[data-mode="dark"] #sec-3 .cv-aud-name small, html[data-mode="dark"] #sec-3 .cv-aud-val small, html[data-mode="dark"] #sec-3 .cv-aud-note { color: var(--dark-secondary); }
+    html[data-mode="dark"] #sec-3 .cv-aud-bar { background: rgba(255, 255, 255, 0.06); }
+    html[data-mode="dark"] #sec-3 .cv-aud-bar span.out { color: var(--dark-secondary); }
+    /* ==========================================================================
+       06 / RESILIENCE & CONTINUITY: STEP-DOWN + DARK SITE
+       ========================================================================== */
+    .bcp-grid { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.5fr) minmax(0, 0.72fr); gap: 22px; height: clamp(380px, calc(100dvh - 400px), 520px); align-items: stretch; }
+    .bcp-ladder, .bcp-why { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+    .bcp-ladder-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .bcp-drill { appearance: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(225, 10, 10, 0.4); background: rgba(225, 10, 10, 0.06); color: var(--red); border-radius: 999px; padding: 4px 10px; font-family: var(--font-sans); font-size: 0.68rem; font-weight: 800; letter-spacing: 0; text-transform: none; cursor: pointer; }
+    .bcp-drill i { width: 0; height: 0; border-left: 7px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+    .bcp-drill.running i { width: 8px; height: 8px; border: none; border-radius: 50%; background: currentColor; animation: esBlink 0.8s infinite; }
+    .bcp-steps { display: flex; flex-direction: column; gap: 6px; position: relative; }
+    .bcp-step { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); transition: all 0.35s var(--ease-out); position: relative; }
+    .bcp-step + .bcp-step::before { content: ''; position: absolute; left: 16px; top: -7px; height: 6px; border-left: 2px dotted rgba(11, 15, 46, 0.25); }
+    .bcp-step em { width: 10px; height: 10px; border-radius: 50%; background: #C9CCD6; }
+    .bcp-step strong { display: block; font-size: 0.82rem; font-weight: 800; }
+    .bcp-step small { display: block; font-size: 0.64rem; color: var(--muted); line-height: 1.3; }
+    .bcp-step b { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .bcp-step.off { opacity: 0.55; }
+    .bcp-step.off em { background: var(--red); }
+    .bcp-step.off strong { text-decoration: line-through; text-decoration-color: rgba(225, 10, 10, 0.6); }
+    .bcp-step.off b { color: var(--red); }
+    .bcp-step.on { background: var(--white); border-color: var(--navy); box-shadow: 0 10px 26px rgba(11, 15, 46, 0.12); transform: translateX(6px); }
+    .bcp-step.on em { background: #22C55E; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2); }
+    .bcp-step.on b { color: #16A34A; }
+    .bcp-grid[data-level="3"] .bcp-step.on { border-color: var(--red); }
+    .bcp-note { margin-top: auto; font-size: 0.74rem; line-height: 1.45; color: var(--body); background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: 10px; padding: 9px 11px; }
+    .bcp-note b { color: var(--ink); }
+
+    /* The dark site */
+    .bcp-site-wrap { position: relative; display: flex; flex-direction: column; min-height: 0; }
+    .bcp-site-label { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .bcp-site-label span { padding: 2px 8px; border-radius: 999px; background: #E3E4EA; color: var(--ink); letter-spacing: 0.08em; }
+    .bcp-grid[data-level="2"] .bcp-site-label span { background: #FEF3C7; color: #92400E; }
+    .bcp-grid[data-level="3"] .bcp-site-label span { background: var(--red); color: #fff; animation: esBlink 1.2s ease-in-out infinite; }
+    .bcp-browser { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid #D5D7E0; box-shadow: 0 30px 70px rgba(11, 15, 46, 0.22); transition: box-shadow 0.4s; }
+    .bcp-grid[data-level="3"] .bcp-browser { box-shadow: 0 0 0 3px var(--red), 0 30px 80px rgba(225, 10, 10, 0.28); }
+    .bcp-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #EEF0F5; border-bottom: 1px solid #DDE0E8; }
+    .bcp-bar i { width: 9px; height: 9px; border-radius: 50%; background: #CDD0DA; }
+    .bcp-url { margin-left: 10px; flex: 1; display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; background: #fff; font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink); }
+    .bcp-url svg { width: 11px; height: 11px; stroke: #16A34A; fill: none; stroke-width: 2.2; }
+    /* Deliberately plain: system fonts, no images, no scripts on the real thing */
+    .bcp-page { flex: 1; min-height: 0; overflow: hidden; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #111; }
+    .bcp-page.flash { animation: bcpFlash 0.6s ease; }
+    @keyframes bcpFlash { from { opacity: 0.35; } to { opacity: 1; } }
+    .bcp-page-top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #111; padding-bottom: 8px; }
+    .bcp-page-top strong { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+    .bcp-page-top span { font-size: 0.74rem; color: #555; }
+    .bcp-banner { border-radius: 8px; padding: 11px 14px; border-left: 6px solid; transition: background 0.3s, border-color 0.3s; }
+    .bcp-banner b { display: block; font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
+    .bcp-banner span { display: block; font-size: 0.76rem; color: #333; margin-top: 2px; }
+    .bcp-banner.ok { background: #ECFDF3; border-color: #16A34A; }
+    .bcp-banner.warn { background: #FFFBEB; border-color: #D97706; }
+    .bcp-banner.down { background: #FEF2F2; border-color: #DC2626; }
+    .bcp-cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+    .bcp-cols h5 { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #444; margin-bottom: 6px; }
+    .bcp-svc, .bcp-help { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .bcp-svc li { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; font-size: 0.74rem; padding: 5px 0; border-bottom: 1px solid #EEE; }
+    .bcp-svc li i { width: 9px; height: 9px; border-radius: 50%; }
+    .bcp-svc li.ok i { background: #16A34A; } .bcp-svc li.warn i { background: #D97706; } .bcp-svc li.down i { background: #DC2626; }
+    .bcp-svc li b { font-size: 0.68rem; font-weight: 700; }
+    .bcp-svc li.ok b { color: #15803D; } .bcp-svc li.warn b { color: #B45309; } .bcp-svc li.down b { color: #B91C1C; }
+    .bcp-help li { font-size: 0.68rem; color: #444; line-height: 1.3; }
+    .bcp-help li b { display: block; font-size: 0.78rem; color: #111; }
+    .bcp-warn { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 700; background: #F3F4F6; border-radius: 8px; padding: 8px 11px; }
+    .bcp-warn svg { width: 16px; height: 16px; stroke: #111; fill: none; stroke-width: 2; flex-shrink: 0; }
+    .bcp-page-foot { margin-top: auto; font-family: var(--font-mono); font-size: 0.58rem; color: #777; }
+    .bcp-sms {
+      position: absolute; right: -14px; bottom: 34px; z-index: 3; width: 236px; padding: 10px 12px; border-radius: 16px 16px 4px 16px;
+      background: var(--navy); color: #fff; font-size: 0.68rem; line-height: 1.4; box-shadow: 0 18px 40px rgba(11, 15, 46, 0.4);
+      opacity: 0; transform: translateY(14px) scale(0.96); transition: opacity 0.4s, transform 0.5s var(--ease-out); pointer-events: none;
+    }
+    .bcp-sms small { display: block; font-family: var(--font-mono); font-size: 0.54rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pink-kicker); margin-bottom: 3px; }
+    .bcp-grid[data-level="3"] .bcp-sms { opacity: 1; transform: none; transition-delay: 0.5s; }
+
+    /* Why it stays up */
+    .bcp-why h3 { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .bcp-pillar { border-left: 2px solid var(--red); padding: 2px 0 2px 11px; }
+    .bcp-pillar strong { display: block; font-size: 0.8rem; font-weight: 800; }
+    .bcp-pillar span { display: block; font-size: 0.68rem; color: var(--body); line-height: 1.35; }
+    .bcp-targets { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .bcp-targets div { border-radius: 12px; padding: 9px 11px; background: var(--navy); color: #fff; }
+    .bcp-targets b { display: block; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .bcp-targets span { font-family: var(--font-mono); font-size: 0.54rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dark-secondary); }
+
+    @media (min-width: 880px) and (max-height: 819px) {
+      .bcp-grid { height: clamp(360px, calc(100dvh - 330px), 520px); gap: 18px; }
+      .bcp-step { padding: 7px 10px; }
+      .bcp-step small { display: none; }
+      .bcp-pillar span { display: none; }
+      .bcp-page { padding: 12px 16px; gap: 9px; }
+      .bcp-help li { font-size: 0; } .bcp-help li b { font-size: 0.74rem; }
+      .bcp-note { font-size: 0.68rem; }
+    }
+    @media (max-width: 879px), (max-height: 659px) {
+      .bcp-grid { grid-template-columns: minmax(0, 1fr); height: auto; }
+      .bcp-browser { min-height: 460px; }
+      .bcp-sms { right: 8px; }
+      .bcp-cols { grid-template-columns: 1fr; }
+    }
+
+    /* Dark mode */
+    html[data-mode="dark"] #sec-6 .bcp-step { background: rgba(255, 255, 255, 0.04); border-color: var(--dark-line); }
+    html[data-mode="dark"] #sec-6 .bcp-step small, html[data-mode="dark"] #sec-6 .bcp-step b { color: var(--dark-secondary); }
+    html[data-mode="dark"] #sec-6 .bcp-step.on { background: var(--navy-card); border-color: var(--pink-kicker); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+    html[data-mode="dark"] #sec-6 .bcp-step.on b { color: #4ADE80; }
+    html[data-mode="dark"] #sec-6 .bcp-step.off b { color: #FF6B6B; }
+    html[data-mode="dark"] #sec-6 .bcp-step + .bcp-step::before { border-color: rgba(255, 255, 255, 0.25); }
+    html[data-mode="dark"] #sec-6 .bcp-note { background: rgba(255, 255, 255, 0.04); border-color: var(--dark-line); border-left-color: var(--red); color: var(--dark-secondary); }
+    html[data-mode="dark"] #sec-6 .bcp-note b, html[data-mode="dark"] #sec-6 .bcp-pillar strong { color: var(--white); }
+    html[data-mode="dark"] #sec-6 .bcp-pillar span { color: var(--dark-secondary); }
+    html[data-mode="dark"] #sec-6 .bcp-pillar { border-left-color: var(--pink-kicker); }
+    html[data-mode="dark"] #sec-6 .bcp-targets div { background: var(--navy-card); border: 1px solid var(--dark-line); }
+    html[data-mode="dark"] #sec-6 .bcp-site-label span { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    html[data-mode="dark"] #sec-6 .bcp-browser { border-color: rgba(255, 255, 255, 0.18); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5); }
+    html[data-mode="dark"] #sec-6 .bcp-sms { background: #1E2456; border: 1px solid var(--dark-line); }
+    /* Top bar: seven sections + theme switch */
+    .nav-sections { gap: 2px; }
+    .nav-sections a { white-space: nowrap; padding: 5px 8px; font-size: 0.74rem; }
+    .nav-actions { flex-shrink: 0; }
+    @media (max-width: 1500px) { .nav-actions .pill-btn.hide-xs[data-jump="0"] { display: none; } }
+    @media (max-width: 1240px) { .nav-sections a .nl { display: none; } .nav-sections a { padding: 5px 7px; } }
+    @media (max-width: 1100px) { .nav-actions #openA2uiBtn { display: none; } }
+
+    /* 06 short screens */
+    @media (min-width: 880px) and (max-height: 819px) {
+      .bcp-grid { height: clamp(360px, calc(100dvh - 300px), 520px); }
+      .bcp-page-foot { display: none; }
+      .bcp-banner { padding: 8px 12px; }
+      .bcp-banner b { font-size: 0.92rem; }
+      .bcp-banner span { font-size: 0.7rem; }
+      .bcp-page-top { padding-bottom: 5px; }
+      .bcp-page-top strong { font-size: 1rem; }
+      .bcp-svc li { padding: 3px 0; font-size: 0.7rem; }
+      .bcp-cols { gap: 12px; }
+      .bcp-warn { padding: 6px 10px; font-size: 0.66rem; }
+      .bcp-sms { width: 210px; bottom: 8px; right: -10px; font-size: 0.62rem; }
+    }
+    /* SMS sits in the open space of the right-hand column, beside the dark site */
+    @media (min-width: 880px) and (min-height: 660px) {
+      .bcp-sms, .bcp-grid .bcp-sms { left: calc(100% + 22px); right: auto; bottom: 86px; width: min(236px, calc((100vw - 120px) * 0.2)); border-radius: 16px 16px 16px 4px; }
+    }
+    @media (min-width: 880px) and (max-height: 819px) {
+      .bcp-grid .bcp-sms { bottom: 82px; font-size: 0.62rem; }
+    }
+    @media (max-width: 879px), (max-height: 659px) {
+      .bcp-sms { position: relative; right: auto; bottom: auto; margin-top: 10px; width: auto; }
+    }
+    /* ==========================================================================
+       06 · DARK SITE (designed, dark, agent terminal front and centre)
+       ========================================================================== */
+    .bcp-site-label { flex-wrap: nowrap; }
+    .ds-agent-toggle { margin-left: auto; display: inline-flex; padding: 2px; gap: 2px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+    .ds-agent-toggle button { appearance: none; border: none; background: transparent; cursor: pointer; font-family: var(--font-sans); font-size: 0.62rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--body); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .ds-agent-toggle button.on { background: var(--ink); color: #fff; }
+    html[data-mode="dark"] #sec-6 .ds-agent-toggle { background: rgba(255, 255, 255, 0.06); border-color: var(--dark-line); }
+    html[data-mode="dark"] #sec-6 .ds-agent-toggle button { color: var(--dark-secondary); }
+    html[data-mode="dark"] #sec-6 .ds-agent-toggle button.on { background: #fff; color: var(--navy); }
+
+    .bcp-browser.ds { background: #0A0D24; border-color: rgba(11, 15, 46, 0.5); }
+    .ds .bcp-bar { background: #14183A; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .ds .bcp-bar i { background: rgba(255, 255, 255, 0.2); }
+    .ds .bcp-url { background: rgba(255, 255, 255, 0.07); color: var(--dark-secondary); }
+    .ds .bcp-url svg { stroke: #4ADE80; }
+    .ds-page {
+      flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 9px; padding: 14px 18px 12px; color: #fff;
+      background: radial-gradient(circle at 100% 0%, rgba(255, 20, 147, 0.16), transparent 42%), radial-gradient(circle at 0% 100%, rgba(0, 25, 165, 0.3), transparent 50%), #0A0D24;
+    }
+    .ds-page.flash { animation: bcpFlash 0.6s ease; }
+    .ds-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .ds-brand { display: inline-flex; align-items: center; gap: 7px; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.03em; }
+    .ds-brand i { width: 9px; height: 9px; border-radius: 50%; background: var(--volt); box-shadow: 0 0 10px rgba(255, 20, 147, 0.7); }
+    .ds-banner { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; border: 1px solid; }
+    .ds-banner b { font-weight: 800; }
+    .ds-banner em { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .ds-banner.ok { background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.4); color: #BBF7D0; }
+    .ds-banner.ok em { background: #22C55E; }
+    .ds-banner.warn { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.45); color: #FDE68A; }
+    .ds-banner.warn em { background: #F59E0B; }
+    .ds-banner.down { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.55); color: #FECACA; }
+    .ds-banner.down em { background: #EF4444; animation: esBlink 1s ease-in-out infinite; }
+    .ds-sub { font-size: 0.72rem; color: var(--dark-secondary); margin-top: -3px; }
+
+    .ds-term { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 7px; border-radius: 14px; background: #05071A; padding: 10px 12px; font-family: var(--font-mono); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); transition: box-shadow 0.4s; }
+    .ds-term::before { content: ''; position: absolute; inset: 0; border-radius: 14px; padding: 1.5px; background: var(--volt); opacity: 0.35; pointer-events: none; transition: opacity 0.4s; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    .ds-term.live::before { opacity: 1; }
+    .ds-term.live { box-shadow: 0 0 40px rgba(255, 20, 147, 0.22); }
+    .ds-term.off::before { background: linear-gradient(135deg, #25D366, #128C7E); opacity: 0.9; }
+    .ds-term-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.56rem; letter-spacing: 0.06em; text-transform: uppercase; color: #7D84B5; }
+    .ds-term-head span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ds-term-head b { color: #fff; font-weight: 700; }
+    .ds-term-head em { font-style: normal; display: inline-flex; align-items: center; gap: 5px; color: #9AA0C8; white-space: nowrap; }
+    .ds-term-head em::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .ds-term.ready .ds-term-head em { color: #F59E0B; }
+    .ds-term.live .ds-term-head em { color: #22C55E; }
+    .ds-term.live .ds-term-head em::before { animation: esBlink 1.2s ease-in-out infinite; }
+    .ds-term.off .ds-term-head em { color: #EF4444; }
+    .ds-term-body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+    .ds-tl { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 8px; font-size: 0.66rem; line-height: 1.45; animation: esType 0.45s steps(18, end) both; }
+    .ds-tl b { font-weight: 700; color: var(--pink-kicker); }
+    .ds-tl span { color: #E6E8F5; }
+    .ds-tl.you b { color: #8C9BFF; }
+    .ds-tl.you span { color: #C9CCE0; }
+    .ds-tl.sys b, .ds-tl.sys span { color: #7D84B5; }
+    .ds-tl.ok span { color: #4ADE80; }
+    .ds-card { margin-left: 50px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 20, 147, 0.45); font-family: var(--font-sans); animation: esUp 0.45s var(--ease-out) both; }
+    .ds-card small { display: block; font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pink-kicker); }
+    .ds-card strong { display: block; font-size: 0.84rem; font-weight: 800; color: #fff; }
+    .ds-card > div { min-width: 0; }
+    .ds-wa-card { justify-content: flex-start; border-color: rgba(37, 211, 102, 0.55); }
+    .ds-wa-card small { color: #86EFAC; text-transform: none; letter-spacing: 0; font-size: 0.58rem; }
+    .ds-wa-card .ds-btn { margin-left: auto; }
+    .ds-wa-ico { width: 28px; height: 28px; border-radius: 50%; background: #25D366; display: grid; place-items: center; flex-shrink: 0; }
+    .ds-wa-ico svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linejoin: round; }
+    .ds-btn { flex-shrink: 0; background: var(--red); color: #fff; font-size: 0.66rem; font-weight: 800; padding: 6px 11px; border-radius: 8px; white-space: nowrap; }
+    .ds-btn.wa { background: #25D366; color: #062B14; }
+    .ds-term-input { display: flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 9px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.64rem; }
+    .ds-term-input span { color: var(--pink-kicker); font-weight: 700; }
+    .ds-term-input em { font-style: normal; color: #7D84B5; }
+    .ds-term-input em::after { content: ''; display: inline-block; width: 6px; height: 11px; margin-left: 2px; vertical-align: -2px; background: var(--pink-kicker); animation: esBlink 1s steps(1) infinite; }
+
+    .ds-svc { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .ds-svc li { display: grid; grid-template-columns: 8px minmax(0, 1fr); column-gap: 6px; align-items: center; padding: 6px 8px; border-radius: 9px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .ds-svc li i { width: 7px; height: 7px; border-radius: 50%; }
+    .ds-svc li span { font-size: 0.6rem; color: var(--dark-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ds-svc li b { grid-column: 2; font-size: 0.68rem; font-weight: 800; }
+    .ds-svc li.ok i { background: #22C55E; } .ds-svc li.ok b { color: #86EFAC; }
+    .ds-svc li.warn i { background: #F59E0B; } .ds-svc li.warn b { color: #FCD34D; }
+    .ds-svc li.down i { background: #EF4444; } .ds-svc li.down b { color: #FCA5A5; }
+    .ds-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .ds-warn { display: inline-flex; align-items: center; gap: 7px; font-size: 0.66rem; font-weight: 700; color: #fff; }
+    .ds-warn svg { width: 14px; height: 14px; stroke: var(--pink-kicker); fill: none; stroke-width: 2; flex-shrink: 0; }
+    .ds-meta { font-family: var(--font-mono); font-size: 0.54rem; color: #7D84B5; white-space: nowrap; }
+
+    /* WhatsApp update bubble (replaces SMS) */
+    .bcp-sms.ds-wa { background: #0F2A22; border: 1px solid rgba(37, 211, 102, 0.45); color: #E7FFEF; }
+    .bcp-sms.ds-wa small { display: flex; align-items: center; gap: 6px; color: #4ADE80; }
+    .bcp-sms.ds-wa small i { width: 7px; height: 7px; border-radius: 50%; background: #25D366; }
+    .bcp-sms.ds-wa small span { margin-left: auto; font-size: 0.5rem; padding: 1px 6px; border-radius: 999px; background: rgba(37, 211, 102, 0.18); color: #86EFAC; letter-spacing: 0.04em; }
+    html[data-mode="dark"] #sec-6 .bcp-sms.ds-wa { background: #0F2A22; border-color: rgba(37, 211, 102, 0.45); }
+    .bcp-grid[data-level="3"] .bcp-browser.ds { box-shadow: 0 0 0 2px #EF4444, 0 30px 80px rgba(225, 10, 10, 0.3); }
+
+    @media (min-width: 880px) and (max-height: 819px) {
+      .ds-page { padding: 10px 14px; gap: 7px; }
+      .ds-sub { display: none; }
+      .ds-tl { font-size: 0.6rem; line-height: 1.35; }
+      .ds-term { padding: 8px 10px; gap: 5px; }
+      .ds-card { padding: 6px 9px; }
+      .ds-card strong { font-size: 0.76rem; }
+      .ds-svc li { padding: 4px 7px; }
+      .ds-meta { display: none; }
+      .ds-agent-toggle button { padding: 2px 7px; }
+    }
+    @media (max-width: 879px), (max-height: 659px) {
+      .ds-svc { grid-template-columns: 1fr 1fr; }
+      .ds-term { min-height: 300px; }
+      .ds-foot { flex-direction: column; align-items: flex-start; }
+      .bcp-site-label { flex-wrap: wrap; }
+    }
+    /* WhatsApp update now sits under the ladder step that sends it */
+    .bcp-ladder .bcp-sms, .bcp-grid .bcp-ladder .bcp-sms {
+      position: relative; left: auto; right: auto; bottom: auto; width: auto; margin: 2px 0 0 22px;
+      border-radius: 4px 16px 16px 16px; font-size: 0.66rem;
+    }
+    .ds-term-body { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22px); mask-image: linear-gradient(180deg, transparent 0, #000 22px); }
+    @media (min-width: 880px) and (max-height: 819px) { .bcp-ladder .bcp-sms { font-size: 0.6rem; padding: 8px 10px; } }
+    /* Hero carousel uses the section 05 generative home screen */
+    .hx-dev .scr.hx-es { padding: 0; gap: 0; background: radial-gradient(circle at 100% 0%, rgba(255, 20, 147, 0.12), transparent 40%), linear-gradient(180deg, #F7F7FB 0%, #EEF0F7 100%); zoom: 0.8; }
+    .hx-dev .hx-es .es-home { padding: 6px 12px 8px; gap: 8px; }
+    .hx-dev .hx-es .es-term { margin-top: auto; }
+    .hx-dev .hx-es .es-term-body { height: auto; }
+    .hx-dev .hx-es .es-mic { width: 20px; height: 20px; }
+    .hx-dev .hx-es .es-tile, .hx-dev .hx-es .es-hero-in, .hx-dev .hx-es .es-chips span, .hx-dev .hx-es .es-tl { animation: none; }
+    .hx-dev .hx-es .es-cta { pointer-events: none; }
+    .hx-dev.phone .shell, .hx-dev.msg .shell { width: 240px; height: 470px; }
+    .hx-dev.web .shell { width: 520px; height: 320px; }
+    .hx-dev.web .scr.hx-web { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 0; padding: 0; }
+    .hx-dev .hx-web .es-home { padding: 14px; }
+    .hx-dev .hx-col { display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 0 0; min-height: 0; }
+    .hx-dev .hx-web .hx-col .es-term { border-radius: 12px 12px 0 0; }
+    .hx-dev .hx-msg { background: #ECE7F5; }
+    .hx-dev .hx-msg-head { display: flex; align-items: center; gap: 8px; padding: 12px 12px 6px; }
+    .hx-dev .hx-msg-head strong { display: block; font-size: 0.86rem; }
+    .hx-dev .hx-msg-head small { display: block; font-size: 0.6rem; color: #16A34A; font-weight: 700; }
+    .hx-dev .hx-es .hx-ub { align-self: flex-end; }
+    .hx-dev .hx-msg .hx-ub { background: #6A0DAD; }
+    .hx-dev.agent .shell { width: 400px; height: 380px; }
+    .hx-dev .hx-agent { background: #FAFAFC; }
+    .hx-dev .hx-agent .hx-ub { background: #E3E4EA; color: var(--ink); }
+    .hx-dev.tv .shell { width: 520px; height: 300px; }
+    .hx-dev.tv .scr.hx-tv { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 0; padding: 0; align-items: center; background: linear-gradient(135deg, #10143A, #1D0F3A); color: #fff; }
+    .hx-dev .hx-tv .es-greet strong { color: #fff; }
+    .hx-dev .hx-tv .es-greet small { color: var(--dark-secondary); }
+    .hx-dev .hx-tv .hx-col { padding: 14px; }
+    .hx-tv-hint { font-size: 0.7rem; color: var(--dark-secondary); }
+    .hx-dev .hx-tv .es-tile { color: var(--ink); }
   </style>
 </head>
 <body>
@@ -3515,11 +3844,12 @@
       </a>
 
       <nav class="nav-sections" aria-label="Strategy sections">
-        <a href="#sec-1" data-jump="1">01 Evolution</a>
-        <a href="#sec-2" data-jump="2">02 Architecture</a>
-        <a href="#sec-3" data-jump="3">03 Commercial</a>
-        <a href="#sec-4" data-jump="4">04 Prioritization</a>
-        <a href="#sec-5" data-jump="5">05 End-State</a>
+        <a href="#sec-1" data-jump="1">01 <span class="nl">Evolution</span></a>
+        <a href="#sec-2" data-jump="2">02 <span class="nl">Architecture</span></a>
+        <a href="#sec-3" data-jump="3">03 <span class="nl">Commercial</span></a>
+        <a href="#sec-4" data-jump="4">04 <span class="nl">Prioritization</span></a>
+        <a href="#sec-5" data-jump="5">05 <span class="nl">End-State</span></a>
+        <a href="#sec-6" data-jump="6">06 <span class="nl">Resilience</span></a>
       </nav>
 
       <div class="nav-actions">
@@ -3543,6 +3873,7 @@
     <button type="button" class="rail-dot" data-jump="3" title="Commercial Validation">03</button>
     <button type="button" class="rail-dot" data-jump="4" title="Journey Prioritization">04</button>
     <button type="button" class="rail-dot" data-jump="5" title="Blue-Sky End-State">05</button>
+    <button type="button" class="rail-dot" data-jump="6" title="Resilience &amp; Continuity">06</button>
   </aside>
 
   <!-- ========================================================================
@@ -3553,7 +3884,7 @@
       <div class="hx-head">
         <div class="kicker reveal" style="--d:0.05s">3-Year Agentic Digital Strategy</div>
         <h1 class="hero-title hx-title reveal" style="--d:0.12s">Re-imagining River for an <span class="volt-word">agentic</span> era.</h1>
-        <span class="hx-rot reveal" style="--d:0.18s">One journey, generated for <em id="hxWord">the app</em></span>
+        <span class="hx-rot reveal" style="--d:0.18s">One media-agnostic journey, generated for <em id="hxWord">the app</em></span>
         <div class="hx-ctas reveal" style="--d:0.24s">
           <button type="button" class="pill-btn pill-btn-primary hx-btn" data-jump="1">Explore the strategy &rarr;</button>
           <a href="river-commercial-simulator.html" class="pill-btn hx-btn">Run the numbers</a>
@@ -3802,13 +4133,18 @@
 
           <div class="cv-chart">
             <div class="cv-chart-head">
-              <strong>12-Quarter Cumulative Cash J-Curve (£m)</strong>
+              <strong id="cvChartTitle">12-Quarter Cumulative Cash J-Curve (£m)</strong>
               <div class="cv-legend" aria-hidden="true">
                 <span class="lg-bar">Quarterly net cash</span>
                 <span class="lg-line">Cumulative net cash</span>
               </div>
+              <div class="cv-view" role="tablist" aria-label="Chart view">
+                <button type="button" class="on" data-cv-view="curve" role="tab" aria-selected="true">Cash curve</button>
+                <button type="button" data-cv-view="aud" role="tab" aria-selected="false">By audience</button>
+              </div>
             </div>
             <svg id="cvChart" class="cv-chart-svg" role="img" aria-label="Twelve-quarter cumulative cash curve"></svg>
+            <div class="cv-aud" id="cvAud" hidden></div>
           </div>
 
           <div class="cv-mix">
@@ -4002,6 +4338,104 @@
       </div>
     </div>
 
+    <div class="scroll-cue">
+      <button type="button" data-jump="6">06 / Resilience &amp; Continuity &darr;</button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       06 / RESILIENCE & CONTINUITY (BCP: CYBER ATTACK · DARK SITE)
+       ======================================================================== -->
+  <section class="stage stage-light" id="sec-6" data-index="6" data-theme="light">
+    <div class="container">
+      <div class="sec-head reveal" style="--d:0.06s">
+        <div>
+          <div class="kicker">06 / Resilience &amp; Continuity</div>
+          <h2 class="sec-title">When everything else fails, River <span class="volt-word">stays reachable</span>.</h2>
+          <p class="sec-lead">
+            A cyber attack is the worst case for a digital-first strategy. Our continuity plan steps the experience down gracefully, and keeps a separate dark site ready so customers are never left in the dark.
+          </p>
+        </div>
+        <div class="seg-group" role="tablist" aria-label="Attack scenario">
+          <button type="button" class="seg-btn active" data-bcp="0">Normal</button>
+          <button type="button" class="seg-btn" data-bcp="1">Degraded</button>
+          <button type="button" class="seg-btn" data-bcp="2">Contained</button>
+          <button type="button" class="seg-btn" data-bcp="3">Dark site live</button>
+        </div>
+      </div>
+
+      <div class="bcp-grid reveal" style="--d:0.12s" id="bcpGrid" data-level="0">
+        <!-- LEFT: STEP-DOWN LADDER -->
+        <div class="bcp-ladder">
+          <div class="bcp-ladder-head">
+            <span>Graceful step-down</span>
+            <button type="button" class="bcp-drill" id="bcpDrill"><i aria-hidden="true"></i>Run attack drill</button>
+          </div>
+          <div class="bcp-steps" id="bcpSteps">
+            <div class="bcp-step" data-step="0"><em></em><div><strong>Generative UI</strong><small>Full MCP mesh · every channel</small></div><b></b></div>
+            <div class="bcp-step" data-step="1"><em></em><div><strong>Dynamic UI only</strong><small>Generation paused · pre-approved screens, read-only</small></div><b></b></div>
+            <div class="bcp-step" data-step="2"><em></em><div><strong>Core isolated</strong><small>Agents &amp; MCP cut off · status banners · people prioritised</small></div><b></b></div>
+            <div class="bcp-step" data-step="3"><em></em><div><strong>Dark site + WhatsApp</strong><small>Separate site · ring-fenced agent · WhatsApp updates</small></div><b></b></div>
+          </div>
+          <div class="bcp-sms ds-wa" id="bcpSms" aria-hidden="true">
+            <small><i></i>River · WhatsApp <span>Verified business</span></small>
+            We're aware of a service disruption. Your broadband and mobile are working. Reply here any time, or visit status.river-help.co.uk. We'll never ask for your password.
+          </div>
+          <div class="bcp-note" id="bcpNote"></div>
+        </div>
+
+        <!-- CENTRE: THE DARK SITE -->
+        <div class="bcp-site-wrap">
+          <div class="bcp-site-label">
+            <span id="bcpSiteState">Standby</span>The dark site
+            <div class="ds-agent-toggle" role="group" aria-label="Support agent availability">
+              <button type="button" class="on" data-agent="on">Agent online</button>
+              <button type="button" data-agent="off">Agent offline</button>
+            </div>
+          </div>
+          <div class="bcp-browser ds">
+            <div class="bcp-bar"><i></i><i></i><i></i><span class="bcp-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>status.river-help.co.uk</span></div>
+            <div class="ds-page" id="bcpPage">
+              <div class="ds-top">
+                <span class="ds-brand"><i></i>River</span>
+                <span class="ds-banner" id="bcpBanner"><em></em><b id="bcpBannerTitle">All services running normally</b></span>
+              </div>
+              <p class="ds-sub" id="bcpBannerSub">Mirrored every 15 minutes · last health check 2 min ago</p>
+
+              <div class="ds-term" id="dsTerm">
+                <div class="ds-term-head">
+                  <span><b>river-support</b> · ring-fenced agent · public info only</span>
+                  <em id="dsAgentState">standby</em>
+                </div>
+                <div class="ds-term-body" id="dsTermBody"></div>
+                <div class="ds-term-input"><span>›</span><em>Ask about the outage, your service or a deal…</em></div>
+              </div>
+
+              <ul class="ds-svc" id="bcpSvc"></ul>
+              <div class="ds-foot">
+                <span class="ds-warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>We will never ask for your password, PIN or bank details.</span>
+                <span class="ds-meta">Separate infrastructure · updated <span id="bcpUpdated">09:41</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: WHY IT STAYS UP -->
+        <div class="bcp-why">
+          <h3>Why it stays up</h3>
+          <div class="bcp-pillar"><strong>Separate infrastructure</strong><span>Own domain, hosting and DNS. Nothing shared with the core stack.</span></div>
+          <div class="bcp-pillar"><strong>No shared credentials</strong><span>Separate admin access, hardware keys, held by a small crisis team.</span></div>
+          <div class="bcp-pillar"><strong>Ring-fenced agent</strong><span>Public knowledge only. No access to accounts or core systems.</span></div>
+          <div class="bcp-pillar"><strong>Messages pre-approved</strong><span>Legal and comms sign off templates now, not during the incident.</span></div>
+          <div class="bcp-pillar"><strong>Rehearsed quarterly</strong><span>Live drills switch traffic over and back again.</span></div>
+          <div class="bcp-targets">
+            <div><b>&lt; 15 min</b><span>Target to go live</span></div>
+            <div><b>0</b><span>Core dependencies</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-brand">
@@ -4144,7 +4578,7 @@
         } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) {
           e.preventDefault();
           jumpToStage(currentStageIndex - 1);
-        } else if (e.key >= '0' && e.key <= '5') {
+        } else if (e.key >= '0' && e.key <= '6') {
           jumpToStage(Number(e.key));
         }
       });
@@ -4153,16 +4587,24 @@
       /* HERO: one journey, every screen (3D device carousel) */
       const hxStage = document.getElementById('hxStage');
       if (hxStage) {
-        const hxCard = (extra) => `<div class="hx-card"><div class="hx-card-head"><strong>Your bill, explained</strong><span>Generated</span></div>
-          <div class="hx-row"><span>EU roaming (2 days)</span><b>+£14.00</b></div>
-          <div class="hx-row"><span>Next time</span><b>EU pass saves £9</b></div>${extra || ''}<div class="hx-cta">Add EU pass · £5/mo</div></div>`;
-        const hxAsk = 'Why is my bill £14 higher?';
+        /* Same generative home screen as section 05 (Faults · Repair), adapted per device */
+        const hxSpark = '<svg viewBox="0 0 81 24" class="es-spark warn" aria-hidden="true"><path d="M0,8 L9,6 L18,18 L27,8 L36,6 L45,20 L54,8 L63,6 L72,18 L81,10"/></svg>';
+        const hxGreet = (sub) => `<div class="es-greet"><div><small>${sub || 'River · Home'}</small><strong>Good evening, Sam</strong></div><span class="es-avatar">S</span></div>`;
+        const hxHero = `<div class="es-hero-in warn"><div><small>Broadband</small><strong><i></i>Intermittent fault</strong><span>3 drops this week · street cabinet, not your Hub</span></div>${hxSpark}</div>`;
+        const hxTile = `<div class="es-tile"><div class="es-tile-head"><strong>Book an engineer</strong><span class="es-gen">Generated</span></div>
+          <div class="es-slots"><div class="on"><b>Thu 19</b>8–12</div><div><b>Thu 19</b>12–6</div><div><b>Fri 20</b>8–12</div></div>
+          <div class="es-row"><span>Visit cost</span><b>No charge · network fault</b></div>
+          <button type="button" class="es-cta" tabindex="-1">Book Thu 8am–12pm</button></div>`;
+        const hxChips = `<div class="es-chips"><span class="human" style="--i:0">Speak to a person</span><span style="--i:1">Track my fault</span><span style="--i:2">Run line test again</span></div>`;
+        const hxTerm = `<div class="es-term"><div class="es-term-head"><span>river://agent</span><em class="live">live</em></div>
+          <div class="es-term-body"><div class="es-tl"><b>intent</b><span>repair ← "broadband keeps dropping"</span></div><div class="es-tl"><b>call</b><span>mcp://network-assurance.line_test</span></div><div class="es-tl ok"><b>render</b><span>signed · 6/6 controls</span></div></div>
+          <div class="es-term-input"><span>›</span><em>Ask River anything…</em><b class="es-mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></b></div></div>`;
         const HX = [
-          { cls: 'phone', name: 'River app', word: 'the app', html: `<div class="shell"><div class="scr"><div class="hx-hi">Hi Sam</div><div class="hx-ub">${hxAsk}</div>${hxCard()}</div></div>` },
-          { cls: 'web', name: 'River web', word: 'the web', html: `<div class="shell"><div class="bar"><i></i><i></i><i></i><span>river.co.uk/my-account</span></div><div class="scr"><div class="side"><i></i><i></i><i></i><i></i><i></i></div><div>${hxCard('<div class="hx-row"><span>Source</span><span class="src">mcp://billing-ledger</span></div>')}</div></div></div>` },
-          { cls: 'msg', name: 'Messaging', word: 'messaging', html: `<div class="shell"><div class="scr"><div class="hx-hi sm">River · Messages</div><div class="hx-ub">${hxAsk}</div>${hxCard()}</div></div>` },
-          { cls: 'agent', name: 'Personal agent', word: 'your AI assistant', html: `<div class="shell"><div class="bar"><i></i><span>Personal assistant · River app inside</span></div><div class="scr"><div class="hx-ub">${hxAsk}</div>${hxCard()}</div></div>` },
-          { cls: 'tv', name: 'TV', word: 'the TV', html: `<div class="shell"><div class="scr"><div><h4>Your bill, explained</h4><p>Say “add EU pass” or use your remote</p></div>${hxCard()}</div></div>` }
+          { cls: 'phone', name: 'River app', word: 'the app', html: `<div class="shell"><div class="scr hx-es"><div class="es-status"><span>18:42</span><i></i><span>5G</span></div><div class="es-home">${hxGreet()}${hxHero}${hxTile}${hxChips}</div>${hxTerm}</div></div>` },
+          { cls: 'web', name: 'River web', word: 'the web', html: `<div class="shell"><div class="bar"><i></i><i></i><i></i><span>river.co.uk/home</span></div><div class="scr hx-es hx-web"><div class="es-home">${hxGreet('River · My account')}${hxHero}${hxChips}</div><div class="hx-col">${hxTile}${hxTerm}</div></div></div>` },
+          { cls: 'msg', name: 'Messaging', word: 'messaging', html: `<div class="shell"><div class="scr hx-es hx-msg"><div class="hx-msg-head"><span class="es-avatar">R</span><div><strong>River</strong><small>Verified business</small></div></div><div class="es-home"><div class="hx-ub">My broadband keeps dropping out</div>${hxHero}${hxTile}</div>${hxTerm}</div></div>` },
+          { cls: 'agent', name: 'Personal agent', word: 'your AI assistant', html: `<div class="shell"><div class="bar"><i></i><span>Personal assistant · River app inside</span></div><div class="scr hx-es hx-agent"><div class="es-home"><div class="hx-ub">Sort out my broadband with River</div>${hxHero}${hxTile}</div>${hxTerm}</div></div>` },
+          { cls: 'tv', name: 'TV', word: 'the TV', html: `<div class="shell"><div class="scr hx-es hx-tv"><div class="es-home">${hxGreet('River · On your TV')}${hxHero}<p class="hx-tv-hint">Say “book Thursday” or use your remote</p></div><div class="hx-col">${hxTile}</div></div></div>` }
         ];
         HX.forEach((d, i) => hxStage.insertAdjacentHTML('beforeend', `<div class="hx-dev ${d.cls}" data-i="${i}" role="button" tabindex="0" aria-label="${d.name}">${d.html}<span class="lbl">${d.name}</span></div>`));
         document.getElementById('hxDots').innerHTML = HX.map((d, i) => `<button type="button" data-i="${i}" aria-label="${d.name}"></button>`).join('');
@@ -4530,6 +4972,39 @@
         aggressive: { adopt: 74, fcr: 76, churn: 2.6, comm: 29, plat: 0.55, turn: 0.10, turns: 2.8, mcpcap: 6.0, bsscap: 10.0, engrun: 0.50 }
       };
       const cvState = Object.assign({}, cvDefaults);
+      /* Generic market segments, mirrored from the full simulator (estimated indices; 1.00 = average customer) */
+      const CV_SEGMENTS = [
+        { name: 'Digital natives', who: 'App-first, mostly under 35', why: 'Adopt fastest: prove containment first', color: '#FF1493', share: 28, adopt: 1.35, churn: 0.9, comm: 1.35, ltv: 0.85 },
+        { name: 'Families & bundles', who: 'Multi-line broadband, mobile & TV homes', why: 'Highest lifetime value: retention pays most', color: '#6A0DAD', share: 30, adopt: 1.0, churn: 1.35, comm: 1.2, ltv: 1.4 },
+        { name: 'Value seekers', who: 'Price-led, most likely to switch', why: 'Bill clarity defends churn at price rises', color: '#00A8E1', share: 27, adopt: 0.9, churn: 1.15, comm: 0.7, ltv: 0.75 },
+        { name: 'Assisted & vulnerable', who: 'Prefer people, need accessible journeys', why: 'Human hand-off protects trust', color: '#0019A5', share: 15, adopt: 0.45, churn: 0.6, comm: 0.45, ltv: 1.0 }
+      ];
+      function cvSegmentSplit(res) {
+        const tot = CV_SEGMENTS.reduce((a, g) => a + g.share, 0);
+        const sh = CV_SEGMENTS.map((g) => g.share / tot);
+        const wA = CV_SEGMENTS.reduce((a, g, i) => a + sh[i] * g.adopt, 0);
+        const wR = CV_SEGMENTS.reduce((a, g, i) => a + sh[i] * g.adopt * g.churn * g.ltv, 0);
+        const wC = CV_SEGMENTS.reduce((a, g, i) => a + sh[i] * g.adopt * g.comm, 0);
+        return CV_SEGMENTS.map((g, i) => ({
+          seg: g,
+          share: sh[i],
+          total: res.sumGrossOpex * (sh[i] * g.adopt / wA) + res.sumRetain * (sh[i] * g.adopt * g.churn * g.ltv / wR) + res.sumComm * (sh[i] * g.adopt * g.comm / wC)
+        }));
+      }
+      let cvView = 'curve';
+      function cvRenderAud(res) {
+        const host = document.getElementById('cvAud');
+        if (!host) return;
+        const split = cvSegmentSplit(res);
+        const gross = split.reduce((a, v) => a + v.total, 0) || 1;
+        const max = Math.max(...split.map((v) => v.total));
+        host.innerHTML = split.map((v) => `
+          <div class="cv-aud-row" style="--c:${v.seg.color}">
+            <div class="cv-aud-name"><strong>${v.seg.name}</strong><small>${v.seg.who} · ${Math.round(v.share * 100)}% of base</small></div>
+            <div class="cv-aud-bar"><i style="width:${(v.total / max) * 100}%"></i><span class="${v.total / max < 0.5 ? 'out' : ''}" style="${v.total / max < 0.5 ? `left:${(v.total / max) * 100}%` : ''}">${v.seg.why}</span></div>
+            <div class="cv-aud-val"><b>£${v.total.toFixed(0)}m</b><small>${Math.round((v.total / gross) * 100)}% of value</small></div>
+          </div>`).join('') + '<p class="cv-aud-note">Generic market segments · behaviours are estimates · adjust the mix in the full simulator</p>';
+      }
 
       function cvCompute(s) {
         const effAdopt = Math.min(s.adopt, s.ceil) / 100;
@@ -4700,6 +5175,7 @@
         document.getElementById('cvPay').textContent = res.paybackQ ? `Quarter ${res.paybackQ}` : 'Beyond Q12';
         cvRenderChart(res);
         cvRenderMix(res);
+        cvRenderAud(res);
       }
 
       ['adopt', 'fcr', 'churn', 'comm'].forEach((k) => {
@@ -4720,6 +5196,20 @@
       }
       document.querySelectorAll('[data-cv-preset]').forEach((b) => b.addEventListener('click', () => cvApply(b.getAttribute('data-cv-preset'))));
       document.getElementById('cvReset')?.addEventListener('click', () => cvApply('base'));
+      document.querySelectorAll('[data-cv-view]').forEach((btn) => btn.addEventListener('click', () => {
+        cvView = btn.dataset.cvView;
+        document.querySelectorAll('[data-cv-view]').forEach((x) => {
+          const on = x === btn;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        const aud = cvView === 'aud';
+        document.getElementById('cvAud').hidden = !aud;
+        document.getElementById('cvChart').style.display = aud ? 'none' : '';
+        document.querySelector('.cv-legend').style.display = aud ? 'none' : '';
+        document.getElementById('cvChartTitle').textContent = aud ? 'Where the 3-Year Value Comes From' : '12-Quarter Cumulative Cash J-Curve (£m)';
+        if (!aud && cvLast) cvRenderChart(cvLast);
+      }));
 
       if (cvSvg) {
         cvUpdate();
@@ -5059,6 +5549,109 @@
       let savedMode = 'light';
       try { savedMode = localStorage.getItem('river-mode') || 'light'; } catch (e) { /* storage unavailable */ }
       applyMode(savedMode === 'dark' ? 'dark' : 'light');
+
+      /* 6c. SECTION 06: BCP · CYBER ATTACK STEP-DOWN AND DARK SITE */
+      const BCP = [
+        { site: 'Standby', title: 'All services running normally', sub: 'Mirrored every 15 minutes · last health check 2 min ago', tone: 'ok',
+          note: '<b>Normal.</b> Generative UI across every channel. The dark site and its support agent are warm on standby, mirrored and health-checked.',
+          svc: [['My River app', 'ok', 'Working'], ['Online account', 'ok', 'Working'], ['Broadband & mobile network', 'ok', 'Working'], ['Calls to 150', 'ok', 'Normal waits']] },
+        { site: 'Standby', title: 'Some online features are limited', sub: 'You can still view your account and get help', tone: 'warn',
+          note: '<b>Degraded.</b> Suspicious activity detected. Generation is paused and journeys fall back to fixed, pre-approved screens. Nothing new can be bought or changed.',
+          svc: [['My River app', 'warn', 'View only'], ['Online account', 'warn', 'View only'], ['Broadband & mobile network', 'ok', 'Working'], ['Calls to 150', 'ok', 'Normal waits']] },
+        { site: 'Ready', title: 'We are investigating a service disruption', sub: 'Your network is working. Some account services are offline', tone: 'warn',
+          note: '<b>Contained.</b> Agents and the MCP mesh are cut off from back-end systems. App and web show status banners; people handle what matters most.',
+          svc: [['My River app', 'down', 'Status only'], ['Online account', 'down', 'Offline'], ['Broadband & mobile network', 'ok', 'Working'], ['Calls to 150', 'warn', 'Longer waits']] },
+        { site: 'Live', title: 'We are dealing with a cyber incident', sub: 'Your broadband and mobile network are working normally', tone: 'down',
+          note: '<b>Dark site live.</b> Core systems are offline. Traffic switches to the dark site on separate infrastructure. A ring-fenced agent answers questions, with WhatsApp as the fallback, and every customer gets a WhatsApp update.',
+          svc: [['My River app', 'down', 'Unavailable'], ['Online account', 'down', 'Unavailable'], ['Broadband & mobile network', 'ok', 'Working'], ['Calls to 150', 'warn', 'Longer waits']] }
+      ];
+      let bcpLevel = 0, bcpDrillTimers = [];
+      /* Dark site terminal: ring-fenced support agent, WhatsApp fallback, Black Friday reserve-now */
+      let dsAgentOn = true, dsRun = 0;
+      const dsLine = (who, text, cls) => `<div class="ds-tl ${cls || ''}"><b>${who}</b><span>${text}</span></div>`;
+      function dsScript() {
+        if (bcpLevel < 2) return { state: 'standby', cls: '', lines: [
+          dsLine('sys', 'agent warm · knowledge base mirrored 09:40', 'sys'),
+          dsLine('sys', 'health check ok · separate cloud · no core access', 'sys'),
+          dsLine('sys', 'waiting for switch-over', 'sys')
+        ] };
+        if (bcpLevel === 2) return { state: 'ready', cls: 'ready', lines: [
+          dsLine('sys', 'incident declared · switch-over armed', 'sys'),
+          dsLine('sys', 'pre-approved answers loaded · 42 topics', 'sys'),
+          dsLine('sys', 'WhatsApp fallback connected', 'sys')
+        ] };
+        if (!dsAgentOn) return { state: 'offline', cls: 'off', lines: [
+          dsLine('you', 'Is my broadband affected?', 'you'),
+          dsLine('river', 'Our support agent is busy right now. Chat to us on WhatsApp instead and we will pick it up there.'),
+          `<div class="ds-card ds-wa-card"><span class="ds-wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></span><div><strong>River on WhatsApp</strong><small>07700 900123 · verified business account</small></div><span class="ds-btn wa">Open WhatsApp</span></div>`
+        ] };
+        return { state: 'online', cls: 'live', lines: [
+          dsLine('you', 'Is my broadband affected?', 'you'),
+          dsLine('river', 'No. Broadband and mobile are working normally. The app and online account are offline while we deal with a cyber incident.'),
+          dsLine('you', 'Can I still get the Black Friday deal?', 'you'),
+          dsLine('river', 'Yes. Reserve it now and we will hold today’s price for 14 days. No card details needed.'),
+          `<div class="ds-card"><div><small>Black Friday · reserve now, confirm later</small><strong>Fibre 900 · £29/mo</strong></div><span class="ds-btn">Reserve this price</span></div>`,
+          dsLine('river', 'Reserved. Ref BF-20481. We will WhatsApp you as soon as we can confirm.', 'ok')
+        ] };
+      }
+      function dsRunTerm() {
+        const body = document.getElementById('dsTermBody');
+        if (!body) return;
+        const run = ++dsRun;
+        const sc = dsScript();
+        const term = document.getElementById('dsTerm');
+        term.className = 'ds-term ' + sc.cls;
+        document.getElementById('dsAgentState').textContent = sc.state;
+        body.innerHTML = '';
+        sc.lines.forEach((html, i) => setTimeout(() => {
+          if (run !== dsRun) return;
+          body.insertAdjacentHTML('beforeend', html);
+          body.scrollTop = body.scrollHeight;
+        }, 200 + i * (bcpLevel === 3 ? 650 : 220)));
+      }
+      document.querySelectorAll('[data-agent]').forEach((b) => b.addEventListener('click', () => {
+        dsAgentOn = b.dataset.agent === 'on';
+        document.querySelectorAll('[data-agent]').forEach((x) => x.classList.toggle('on', x === b));
+        if (bcpLevel < 3) { bcpStopDrill(); bcpSet(3); } else dsRunTerm();
+      }));
+
+
+      function bcpSet(level) {
+        bcpLevel = level;
+        const d = BCP[level];
+        const grid = document.getElementById('bcpGrid');
+        if (!grid) return;
+        grid.dataset.level = level;
+        document.querySelectorAll('[data-bcp]').forEach((b) => b.classList.toggle('active', +b.dataset.bcp === level));
+        document.querySelectorAll('.bcp-step').forEach((st) => {
+          const i = +st.dataset.step;
+          st.classList.remove('off', 'on', 'standby');
+          st.classList.add(i < level ? 'off' : i === level ? 'on' : 'standby');
+          st.querySelector('b').textContent = i < level ? 'Offline' : i === level ? 'Active' : 'Standby';
+        });
+        document.getElementById('bcpNote').innerHTML = d.note;
+        document.getElementById('bcpSiteState').textContent = d.site;
+        const banner = document.getElementById('bcpBanner');
+        banner.className = 'ds-banner ' + d.tone;
+        document.getElementById('bcpBannerTitle').textContent = d.title;
+        document.getElementById('bcpBannerSub').textContent = d.sub;
+        document.getElementById('bcpSvc').innerHTML = d.svc.map(([n, t, l]) => `<li class="${t}"><i></i><span>${n}</span><b>${l}</b></li>`).join('');
+        const now = new Date();
+        document.getElementById('bcpUpdated').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        const page = document.getElementById('bcpPage');
+        page.classList.remove('flash'); void page.offsetWidth; page.classList.add('flash');
+        dsRunTerm();
+      }
+      function bcpStopDrill() { bcpDrillTimers.forEach(clearTimeout); bcpDrillTimers = []; document.getElementById('bcpDrill')?.classList.remove('running'); }
+      document.querySelectorAll('[data-bcp]').forEach((b) => b.addEventListener('click', () => { bcpStopDrill(); bcpSet(+b.dataset.bcp); }));
+      document.getElementById('bcpDrill')?.addEventListener('click', (e) => {
+        bcpStopDrill();
+        e.currentTarget.classList.add('running');
+        bcpSet(0);
+        [1, 2, 3].forEach((lv, i) => bcpDrillTimers.push(setTimeout(() => bcpSet(lv), 1400 * (i + 1))));
+        bcpDrillTimers.push(setTimeout(() => document.getElementById('bcpDrill').classList.remove('running'), 1400 * 3 + 200));
+      });
+      bcpSet(0);
 
       /* 7. A2UI MOBILE EXPERIENCE MODAL (PRESERVED VERBATIM FROM V5) */
       const a2uiModal = document.getElementById('a2uiModal');
