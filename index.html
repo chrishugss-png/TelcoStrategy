@@ -1,1362 +1,3208 @@
 <!DOCTYPE html>
-<html lang="en">
-<head><script type='text/javascript' nonce='a5RMP3+bHqjsQfpykNDhkw==' src='https://contribution.usercontent.google.com/KnAngwD8KyB49y6KAb_Sm3dV55gd1XeuuXqnhENCQJFGTcFmLZoXrQ-QDhQK4bwyo0xrSxjNeEWJdShOs8-rSGdgIlgRLYWMYZhlpf9QC9hGRZ1o-__FArxfQt_XQFv_8Po9h9aPtPTBroGDKYbgygVHfiqZ9z6m8OuFU6eBitN6rXDEOlSZQIrX3Ah9gmp6tJHdVUvxJS3iTrVwzFb3OTv4GX7jmX_Tl_-aV540L4zdjiYGPEwXENGZcZYvAhDiGo3hy6oHZnU2QzGVebI6C8giBG0jIL36zQym10g0H5F7u3i_D_DP4roCkkTfD7mDVKPhIsxfPgvNmRZBKMJTjtbM6_krj6m_ROmr7y1EbkBm2nigH8ZkPsZEVE7K0H-BgEoUv4-bx2qHihcZoclVEuWQjL5kdsOoR81EYgiIM7j3uLHx9B-fpj_bahZSjzjWeh4w6U9dwgi13veTeYMXEBXeFzU81P0nz0u2GXMzzyaaOdaJ4dW_Xu1U3HIdEq8FPN_H5tJAObeHxcZqzG53m96Lu9QTR2IPv58zKsQPkhpCMeG8Cf5h9j3Wqs5_VFmhKYC-yO2MbTDGhE5Eu0PK1RLjMzpibfcgM614bD94_47M6RHZblat6zqa0tD8W1lelcn8lbCIDil65l05RkVjgCArURFJQWXXQoxSWYxJGLlR6pzJ9Qg9vltZSMT81HOffyum1mIf70LfupU5Sy-6h12J2IvVVyg52dJUnmJ1z2RGRF44nzl8CIZZtou8SN6R'></script>
+<html lang="en-GB">
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>River Telco — Digital Evolution Strategy</title>
+  <title>River | 3-Year Agentic Digital Strategy</title>
+  <meta name="description" content="River 3-year digital strategy: strategic evolution, MCP-first architecture, commercial validation, 20-journey prioritization governance, and borderless generative UI end-state." />
   <style>
-
-    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap');
+    /* ==========================================================================
+       RIVER DESIGN TOKENS & EMBEDDED TYPOGRAPHY
+       ========================================================================== */
+    @font-face {
+      font-family: 'RiverSans';
+      src: local('Inter'), local('SF Pro Display'), local('Segoe UI'), local('Helvetica Neue'), local('Arial');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'RiverMono';
+      src: local('JetBrains Mono'), local('SFMono-Regular'), local('Menlo'), local('Consolas'), local('Liberation Mono');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
 
     :root {
-      --bg-canvas: #06070B;
-      --bg-surface: #0D1017;
-      --bg-card: rgba(16, 20, 30, 0.78);
-      --bg-card-hover: rgba(22, 28, 42, 0.92);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text-primary: #F8FAFC;
-      --text-secondary: #94A3B8;
-      --text-muted: #64748B;
-      --volt-gradient: linear-gradient(135deg, #E10A0A 0%, #FF1493 45%, #0019A5 100%);
-      --volt-soft: linear-gradient(135deg, rgba(225,10,10,0.16) 0%, rgba(255,20,147,0.16) 45%, rgba(0,25,165,0.22) 100%);
-      --volt-red: #E10A0A;
-      --volt-magenta: #FF1493;
-      --volt-blue: #0019A5;
-      --volt-blue-bright: #3B82F6;
-      --tier-1: #10B981;
-      --tier-2: #F59E0B;
-      --tier-3: #EC4899;
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 24px;
-      --shadow-glow: 0 20px 60px -20px rgba(255, 20, 147, 0.25);
+      --red: #E10A0A;
+      --blue: #0019A5;
+      --magenta: #FF1493;
+      --purple: #6A0DAD;
+      --cyan: #00A8E1;
+
+      --ink: #1A1A1A;
+      --body: #4A4A4A;
+      --muted: #757575;
+      --line: #E5E5E5;
+      --panel: #FAFAFA;
+      --white: #FFFFFF;
+
+      --navy: #0B0F2E;
+      --navy-card: #161B45;
+      --pink-kicker: #FF6FB5;
+      --dark-secondary: #C9CCE0;
+      --dark-line: rgba(255, 255, 255, 0.12);
+
+      --volt: linear-gradient(135deg, #E10A0A 0%, #FF1493 45%, #0019A5 100%);
+      --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+      --ease-pop: cubic-bezier(0.22, 1.25, 0.36, 1);
+
+      --font-sans: 'RiverSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'RiverMono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --topbar-h: 54px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--white);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
     body {
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
       overflow-x: hidden;
-      min-height: 100vh;
+      line-height: 1.48;
+      background: var(--white);
     }
 
-    /* Ambient Volt Background Glow */
-    .ambient-bg {
+    /* Desktop Viewport-Locked Presentation Frames */
+    @media (min-width: 880px) and (min-height: 660px) {
+      html {
+        scroll-snap-type: y mandatory;
+      }
+      .stage {
+        height: 100dvh;
+        min-height: 100dvh;
+        max-height: 100dvh;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        overflow: hidden;
+        padding-top: var(--topbar-h);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 879px), (max-height: 659px) {
+      .stage {
+        min-height: auto;
+        padding: calc(var(--topbar-h) + 26px) 0 32px;
+      }
+      .chapter-rail {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       TOP NAVIGATION BAR & VOLT SCROLL PROGRESS
+       ========================================================================== */
+    .topbar {
       position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 65% 45% at 15% 10%, rgba(225, 10, 10, 0.10), transparent 60%),
-        radial-gradient(ellipse 60% 50% at 85% 15%, rgba(0, 25, 165, 0.16), transparent 65%),
-        radial-gradient(ellipse 50% 45% at 50% 85%, rgba(255, 20, 147, 0.08), transparent 60%);
-    }
-
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Sora', sans-serif;
-      letter-spacing: -0.025em;
-    }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-
-    .volt-text {
-      background: var(--volt-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* Organic Top Navigation */
-    .site-nav {
-      position: sticky;
       top: 0;
-      z-index: 100;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      background: rgba(6, 7, 11, 0.78);
-      border-bottom: 1px solid var(--border-subtle);
+      left: 0;
+      right: 0;
+      height: var(--topbar-h);
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(26, 26, 26, 0.08);
+      transition: background 0.35s var(--ease-out), border-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
     }
-    .nav-inner {
+
+    .topbar.is-dark {
+      background: rgba(11, 15, 46, 0.9);
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--volt);
+      transition: width 0.12s linear;
+    }
+
+    .topbar-inner {
       max-width: 1320px;
+      height: 100%;
       margin: 0 auto;
       padding: 0 24px;
-      height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--volt-gradient);
-      display: grid;
-      place-items: center;
-      font-family: 'Sora', sans-serif;
-      font-weight: 800;
-      font-size: 16px;
-      color: #fff;
-      box-shadow: 0 0 24px rgba(255, 20, 147, 0.35);
-    }
-    .brand-name {
-      font-family: 'Sora', sans-serif;
-      font-weight: 700;
-      font-size: 17px;
-      letter-spacing: -0.02em;
-    }
-    .brand-tag {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-secondary);
-      padding-left: 10px;
-      border-left: 1px solid var(--border-strong);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-link {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 13.5px;
-      font-weight: 500;
-      padding: 8px 14px;
-      border-radius: 999px;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
-    }
-    .nav-link:hover {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.05);
-    }
-    .nav-link.active {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-      border-color: var(--border-strong);
-    }
-    .nav-divider {
-      width: 1px;
-      height: 18px;
-      background: var(--border-strong);
-      margin: 0 6px;
-    }
-    .nav-pill-cta {
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: var(--volt-gradient);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      white-space: nowrap;
-    }
-    .nav-pill-cta:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(255, 20, 147, 0.35);
-    }
-
-    /* Layout Helpers */
-    .container {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      backdrop-filter: blur(12px);
-      transition: border-color 0.25s ease, transform 0.25s ease;
-    }
-    .card:hover {
-      border-color: var(--border-strong);
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #F472B6;
-      background: rgba(255, 20, 147, 0.10);
-      border: 1px solid rgba(255, 20, 147, 0.25);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-    .eyebrow-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--volt-magenta);
-      box-shadow: 0 0 10px var(--volt-magenta);
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
-    }
-    .btn-volt {
-      background: var(--volt-gradient);
-      color: #fff;
-      box-shadow: 0 10px 30px -10px rgba(255, 20, 147, 0.45);
-    }
-    .btn-volt:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 36px -10px rgba(255, 20, 147, 0.6);
-    }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .badge-t1 { background: rgba(16, 185, 129, 0.14); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
-    .badge-t2 { background: rgba(245, 158, 11, 0.14); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.3); }
-    .badge-t3 { background: rgba(236, 72, 153, 0.14); color: #F472B6; border: 1px solid rgba(236, 72, 153, 0.3); }
-    .badge-sec { background: rgba(59, 130, 246, 0.14); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.3); }
-
-    /* Custom Range Sliders */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #fff;
-      border: 3px solid var(--volt-magenta);
-      box-shadow: 0 0 12px rgba(255, 20, 147, 0.5);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
-
-    footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 40px 24px;
-      margin-top: 80px;
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-    .footer-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
       gap: 16px;
     }
-    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-    .footer-links a { color: var(--text-secondary); text-decoration: none; }
-    .footer-links a:hover { color: #fff; }
 
-    @media (max-width: 900px) {
-      .brand-tag { display: none; }
-      .nav-inner { height: auto; padding: 14px 16px; flex-direction: column; align-items: flex-start; }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: inherit;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.03em;
     }
 
-    /* Strategy Microsite Specifics */
-    section {
-      padding: 92px 0;
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--volt);
+      display: inline-block;
+    }
+
+    .nav-sections {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-sections a {
+      text-decoration: none;
+      color: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      opacity: 0.72;
+      transition: opacity 0.2s, background 0.2s;
+    }
+
+    .nav-sections a:hover,
+    .nav-sections a.active {
+      opacity: 1;
+      background: rgba(225, 10, 10, 0.09);
+    }
+
+    .topbar.is-dark .nav-sections a:hover,
+    .topbar.is-dark .nav-sections a.active {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 650;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--ink);
+    }
+
+    .topbar.is-dark .pill-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: var(--white);
+    }
+
+    .topbar.is-dark .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .pill-btn-primary {
+      background: var(--red) !important;
+      border-color: var(--red) !important;
+      color: var(--white) !important;
+    }
+
+    .pill-btn-primary:hover {
+      box-shadow: 0 6px 18px rgba(225, 10, 10, 0.28);
+    }
+
+    @media (max-width: 960px) {
+      .nav-sections { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .topbar-inner { padding: 0 14px; }
+      .pill-btn { padding: 6px 10px; font-size: 0.71rem; }
+      .hide-xs { display: none; }
+    }
+
+    /* ==========================================================================
+       RIGHT-EDGE CHAPTER RAIL
+       ========================================================================== */
+    .chapter-rail {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 850;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .rail-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(26, 26, 26, 0.18);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out);
+    }
+
+    .rail-dot.dark-mode {
+      background: rgba(22, 27, 69, 0.85);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: var(--white);
+    }
+
+    .rail-dot.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+      transform: scale(1.12);
+    }
+
+    /* ==========================================================================
+       STAGE CONTAINERS, THEMES & TYPOGRAPHY
+       ========================================================================== */
+    .stage {
       position: relative;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      width: 100%;
     }
-    .hero {
-      padding: 96px 0 84px;
+
+    .stage-light {
+      background: var(--white);
+      color: var(--ink);
     }
+
+    .stage-hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAFAFA 42%, #FFE5EA 76%, #E5EAFF 100%);
+      color: var(--ink);
+    }
+
+    .stage-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(225, 10, 10, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(0, 25, 165, 0.08) 0%, transparent 48%);
+      pointer-events: none;
+    }
+
+    .stage-dark {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .stage-dark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 88% 14%, rgba(255, 20, 147, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(0, 25, 165, 0.22) 0%, transparent 48%);
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-dark .kicker { color: var(--pink-kicker); }
+
+    .volt-word {
+      background: var(--volt);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--red);
+    }
+
+    .volt-badge {
+      background: var(--volt);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    h1.hero-title {
+      font-size: clamp(2.2rem, 4.4vw, 3.9rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      margin-bottom: 14px;
+    }
+
+    h2.sec-title {
+      font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 7px;
+    }
+
+    .sec-lead {
+      font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+      color: var(--body);
+      max-width: 68ch;
+      line-height: 1.48;
+    }
+
+    .stage-dark .sec-lead { color: var(--dark-secondary); }
+
+    /* ==========================================================================
+       VIEWPORT ENTRANCE & AMBIENT ANIMATIONS
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+      transition-delay: var(--d, 0s);
+    }
+
+    .stage.in-view .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pop-node {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.55s var(--ease-pop), transform 0.55s var(--ease-pop);
+      transition-delay: var(--d, 0.1s);
+    }
+
+    .stage.in-view .pop-node {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide-step {
+      opacity: 0;
+      transform: translateX(-18px);
+      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+      transition-delay: var(--d, 0.12s);
+    }
+
+    .stage.in-view .slide-step {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .draw-arrow path,
+    .draw-arrow line {
+      stroke-dasharray: 120;
+      stroke-dashoffset: 120;
+      transition: stroke-dashoffset 0.85s var(--ease-out);
+      transition-delay: var(--d, 0.22s);
+    }
+
+    .stage.in-view .draw-arrow path,
+    .stage.in-view .draw-arrow line {
+      stroke-dashoffset: 0;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-13px) scale(1.03); }
+    }
+
+    @keyframes ringSpinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes ringSpinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes waveDrift {
+      0%, 100% { transform: translateX(0px); opacity: 0.45; }
+      50% { transform: translateX(14px); opacity: 0.9; }
+    }
+
+    /* ==========================================================================
+       SCROLL CUE AT BOTTOM OF EACH SECTION
+       ========================================================================== */
+    .scroll-cue {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      padding: 6px 0 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .scroll-cue button {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 999px;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .stage-dark .scroll-cue button { color: var(--dark-secondary); }
+    .scroll-cue button:hover { color: var(--red); transform: translateY(2px); }
+    .stage-dark .scroll-cue button:hover { color: var(--pink-kicker); }
+
+    /* ==========================================================================
+       00 / HERO STAGE
+       ========================================================================== */
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
       align-items: center;
+      gap: 32px;
     }
-    .hero h1 {
-      font-size: clamp(2.4rem, 4.4vw, 3.85rem);
-      line-height: 1.08;
-      font-weight: 800;
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.18vw, 1.08rem);
+      color: var(--body);
+      max-width: 56ch;
       margin-bottom: 22px;
+      line-height: 1.54;
     }
-    .hero-lead {
-      font-size: 1.12rem;
-      color: var(--text-secondary);
-      max-width: 600px;
-      margin-bottom: 32px;
-    }
-    .hero-actions {
+
+    .hero-cta-row {
       display: flex;
-      gap: 14px;
       flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
     }
-    .kpi-strip {
+
+    .hero-meta-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 56px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(26, 26, 26, 0.1);
     }
-    .kpi-card {
-      padding: 22px 24px;
-    }
-    .kpi-label {
-      font-size: 12px;
+
+    .hero-meta-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
+      color: var(--muted);
     }
-    .kpi-val {
-      font-family: 'Sora', sans-serif;
-      font-size: 1.85rem;
+
+    .hero-meta-item strong {
+      font-size: 0.84rem;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbital-stage {
+      position: relative;
+      width: 316px;
+      height: 316px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(26, 26, 26, 0.16);
+      pointer-events: none;
+    }
+
+    .orbit-ring-1 {
+      width: 308px;
+      height: 308px;
+      animation: ringSpinCW 36s linear infinite;
+    }
+
+    .orbit-ring-2 {
+      width: 228px;
+      height: 228px;
+      border-style: solid;
+      border-color: rgba(225, 10, 10, 0.18);
+      animation: ringSpinCCW 28s linear infinite;
+    }
+
+    .orbit-node {
+      position: absolute;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 22px rgba(11, 15, 46, 0.07);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .volt-orb {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: var(--volt);
+      box-shadow:
+        0 20px 50px rgba(225, 10, 10, 0.28),
+        0 0 0 13px rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-align: center;
+      animation: orbFloat 6s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    .volt-orb strong {
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+
+    .volt-orb span {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .hero-waves {
+      position: absolute;
+      bottom: 4px;
+      width: 248px;
+      height: 34px;
+      animation: waveDrift 4s ease-in-out infinite;
+    }
+
+    @media (max-width: 879px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero-meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-visual { height: 280px; }
+      .orbital-stage { width: 266px; height: 266px; }
+      .orbit-ring-1 { width: 256px; height: 256px; }
+      .orbit-ring-2 { width: 192px; height: 192px; }
+    }
+
+    /* ==========================================================================
+       SHARED SECTION HEADER & SEGMENTED SWITCHES
+       ========================================================================== */
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .stage-dark .seg-group {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--body);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .stage-dark .seg-btn { color: var(--dark-secondary); }
+    .seg-btn.active { background: var(--ink); color: var(--white); }
+    .stage-dark .seg-btn.active { background: var(--red); color: var(--white); }
+
+    /* ==========================================================================
+       01 / THE WHY
+       ========================================================================== */
+    .why-layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .why-pillars {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .card-light {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-light h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 5px;
+    }
+
+    .card-light p {
+      font-size: 0.82rem;
+      color: var(--body);
+      line-height: 1.46;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .micro-tag {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .flow-board {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .flow-lane {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .flow-lane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .flow-track {
+      display: grid;
+      grid-template-columns: 1fr 24px 1fr 24px 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .flow-box strong {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 750;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .flow-box span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      line-height: 1.34;
+    }
+
+    .flow-box.accent-red {
+      border-color: rgba(225, 10, 10, 0.36);
+      background: rgba(225, 10, 10, 0.03);
+    }
+
+    .flow-box.accent-blue {
+      border-color: rgba(0, 25, 165, 0.36);
+      background: rgba(0, 25, 165, 0.03);
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red);
+    }
+
+    .flow-arrow svg { width: 20px; height: 20px; }
+
+    @media (max-width: 879px) {
+      .why-layout { grid-template-columns: 1fr; }
+      .why-pillars { grid-template-rows: auto; }
+      .flow-track { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(90deg); height: 22px; }
+    }
+
+    /* ==========================================================================
+       02 / THE END-STATE (DARK + 3 PHASES + MOBILE MOCKUP)
+       ========================================================================== */
+    .endstate-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .card-dark {
+      background: var(--navy-card);
+      border: 1px solid var(--dark-line);
+      border-radius: 15px;
+      padding: 15px 18px;
+    }
+
+    .phase-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .phase-card {
+      appearance: none;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 11px;
+      padding: 9px 11px;
+      color: var(--white);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .phase-card:hover {
+      border-color: rgba(255, 111, 181, 0.5);
+    }
+
+    .phase-card.active {
+      background: rgba(225, 10, 10, 0.2);
+      border-color: var(--pink-kicker);
+    }
+
+    .phase-card em {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--pink-kicker);
+      margin-bottom: 2px;
+    }
+
+    .phase-card strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .phase-card span {
+      display: block;
+      font-size: 0.67rem;
+      color: var(--dark-secondary);
+      line-height: 1.3;
+    }
+
+    .a2ui-rationale {
+      background: rgba(0, 168, 225, 0.1);
+      border: 1px solid rgba(0, 168, 225, 0.3);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.74rem;
+      color: var(--dark-secondary);
+      margin-bottom: 11px;
+      line-height: 1.4;
+    }
+
+    .a2ui-rationale strong { color: var(--white); }
+
+    .journey-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .journey-btn {
+      appearance: none;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--white);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .journey-btn:hover { border-color: rgba(0, 168, 225, 0.6); }
+
+    .journey-btn.active {
+      background: rgba(0, 168, 225, 0.18);
+      border-color: var(--cyan);
+    }
+
+    .journey-btn strong {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 750;
+      margin-bottom: 2px;
+    }
+
+    .journey-btn span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--dark-secondary);
+    }
+
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--dark-line);
+    }
+
+    .tele-box span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--dark-secondary);
+      text-transform: uppercase;
+    }
+
+    .tele-box strong {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--white);
+    }
+
+    /* Realistic Sleek Mobile Device Mockup */
+    .phone-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 312px;
+      background: #060818;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-radius: 34px;
+      padding: 9px;
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .phone-screen {
+      background: #F6F7FB;
+      color: var(--ink);
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 416px;
+      max-height: 432px;
+    }
+
+    .phone-status {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 7px 14px 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
       font-weight: 700;
     }
-    .kpi-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
+
+    .phone-island {
+      width: 68px;
+      height: 15px;
+      background: #04050E;
+      border-radius: 999px;
+    }
+
+    .phone-app-bar {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 5px 14px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid transparent;
+      border-image: var(--volt) 1;
+    }
+
+    .phone-app-bar strong {
+      font-size: 0.8rem;
+      letter-spacing: -0.02em;
+    }
+
+    .phone-app-bar span {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .phone-body {
+      padding: 11px 12px 9px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chat-bubble-user {
+      align-self: flex-end;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      padding: 7px 10px;
+      border-radius: 12px 12px 3px 12px;
+      max-width: 88%;
+      line-height: 1.35;
+    }
+
+    .chat-bubble-agent {
+      align-self: flex-start;
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 0.7rem;
+      padding: 7px 10px;
+      border-radius: 12px 12px 12px 3px;
+      max-width: 94%;
+      line-height: 1.38;
+    }
+
+    .mob-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 10px;
+      box-shadow: 0 4px 12px rgba(11, 15, 46, 0.05);
+    }
+
+    .mob-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .mob-card-head strong {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .mob-chip {
+      font-family: var(--font-mono);
+      font-size: 0.57rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(0, 25, 165, 0.1);
+      color: var(--blue);
+    }
+
+    .mob-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .mob-stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 7px;
+    }
+
+    .mob-stat span {
+      display: block;
+      font-size: 0.58rem;
+      color: var(--muted);
+    }
+
+    .mob-stat strong {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .mob-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+
+    .mob-step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 5px 7px;
+    }
+
+    .mob-step-row b {
+      font-family: var(--font-mono);
+      font-size: 0.59rem;
+      color: var(--blue);
+    }
+
+    .mob-cta {
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      background: var(--red);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 750;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    .mob-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
       margin-top: 4px;
     }
 
-    /* Phase Stack Card in Hero */
-    .phase-stack {
-      padding: 28px;
-      position: relative;
-      overflow: hidden;
-    }
-    .phase-stack::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 3px;
-      background: var(--volt-gradient);
-    }
-    .phase-item {
-      display: grid;
-      grid-template-columns: 44px 1fr auto;
-      gap: 14px;
-      align-items: center;
-      padding: 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 10px;
-    }
-    .phase-item.featured {
-      background: var(--volt-soft);
-      border-color: rgba(255, 20, 147, 0.45);
-    }
-    .phase-num {
-      width: 38px; height: 38px;
-      border-radius: 10px;
-      display: grid; place-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700; font-size: 13px;
-      background: rgba(255, 255, 255, 0.06);
-    }
-    .phase-item.featured .phase-num {
-      background: var(--volt-gradient);
-      color: #fff;
-    }
-    .phase-title { font-weight: 700; font-size: 14.5px; }
-    .phase-desc { font-size: 12.5px; color: var(--text-secondary); }
-
-    /* Section Header */
-    .sec-head {
-      max-width: 780px;
-      margin-bottom: 44px;
-    }
-    .sec-head h2 {
-      font-size: clamp(1.85rem, 3vw, 2.65rem);
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-    .sec-head p {
-      font-size: 1.05rem;
-      color: var(--text-secondary);
-    }
-
-    /* Two-column contrast */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-
-    /* Architecture Layered Diagram */
-    .arch-wrap {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 28px;
-      align-items: start;
-    }
-    .arch-layer {
-      padding: 20px 24px;
-      border-radius: 16px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(16, 20, 30, 0.85);
-      margin-bottom: 14px;
-      position: relative;
-    }
-    .arch-layer.mcp-core {
-      border-color: rgba(255, 20, 147, 0.5);
-      background: linear-gradient(135deg, rgba(225,10,10,0.12), rgba(255,20,147,0.12), rgba(0,25,165,0.18));
-      box-shadow: var(--shadow-glow);
-    }
-    .arch-layer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .arch-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .chip {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-    }
-    .arch-connector {
-      text-align: center;
-      color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      margin: -6px 0 8px;
-      letter-spacing: 0.08em;
-    }
-
-    /* Section 3 Callout & Stripped-down Pilot Simulator */
-    .callout-quote {
-      padding: 32px 36px;
-      border-radius: 20px;
-      background: var(--volt-soft);
-      border: 1px solid rgba(255, 20, 147, 0.35);
-      margin-bottom: 32px;
-      position: relative;
-      overflow: hidden;
-    }
-    .callout-quote::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0; width: 5px;
-      background: var(--volt-gradient);
-    }
-    .callout-quote p {
-      font-family: 'Sora', sans-serif;
-      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    .mob-quick-chip {
+      font-family: var(--font-mono);
+      font-size: 0.59rem;
       font-weight: 700;
-      line-height: 1.3;
-      color: #fff;
-    }
-    .pilot-box {
-      padding: 30px;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 32px;
-      align-items: center;
-    }
-    .scope-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 14px 0 22px;
-    }
-    .scope-btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .scope-btn.active {
-      background: var(--volt-gradient);
-      color: #fff;
-      border-color: transparent;
-    }
-    .pilot-metrics {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    .pilot-metric {
-      padding: 18px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
+      padding: 4px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 25, 165, 0.3);
+      background: rgba(0, 25, 165, 0.05);
+      color: var(--blue);
     }
 
-    /* Section 4 Waves */
-    .wave-card {
-      padding: 26px;
-      position: relative;
-      overflow: hidden;
+    .phone-footer {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      padding: 6px 12px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
-    .wave-bar {
+
+    .phone-safety {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--muted);
+    }
+
+    .phone-safety strong { color: var(--red); }
+
+    .phone-home-bar {
+      width: 92px;
       height: 4px;
-      border-radius: 99px;
-      margin-bottom: 18px;
+      border-radius: 999px;
+      background: rgba(26, 26, 26, 0.2);
+      margin: 0 auto;
     }
-    .wave-list {
-      list-style: none;
-      margin-top: 16px;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 14px;
+
+    @media (max-width: 879px) {
+      .endstate-grid { grid-template-columns: 1fr; }
+      .phase-strip { grid-template-columns: 1fr; }
+      .journey-list { grid-template-columns: 1fr; }
+      .phone-screen { max-height: none; }
     }
-    .wave-list li {
-      font-size: 13px;
-      color: var(--text-secondary);
-      padding: 5px 0;
+
+    /* ==========================================================================
+       03 / COMMERCIAL MODEL (LIGHT)
+       ========================================================================== */
+    .comm-slivers {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sliver-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .sliver-card span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 2px;
+    }
+
+    .sliver-card strong {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .sliver-card p {
+      font-size: 0.74rem;
+      color: var(--body);
+      line-height: 1.36;
+    }
+
+    .sim-hold-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 15px 17px;
+    }
+
+    .slider-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px 15px;
+      align-content: center;
+    }
+
+    .slider-item label {
       display: flex;
       justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .slider-item label output {
+      font-family: var(--font-mono);
+      color: var(--red);
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--red);
+      cursor: pointer;
+    }
+
+    .sim-preview-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .kpi-mini-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
     }
 
-    /* Section 5: Interactive Blue-Sky End-State Product Mockup */
-    .security-envelope {
-      border: 1.5px dashed rgba(59, 130, 246, 0.55);
-      border-radius: 26px;
-      padding: 28px;
-      background: radial-gradient(circle at 50% 0%, rgba(0, 25, 165, 0.18), rgba(6, 7, 11, 0.85) 70%);
-      position: relative;
-      box-shadow: 0 0 60px rgba(0, 25, 165, 0.2);
+    .kpi-mini {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 9px;
     }
-    .sec-envelope-bar {
+
+    .kpi-mini span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi-mini strong {
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .chart-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 9px;
+      height: 116px;
+    }
+
+    @media (max-width: 879px) {
+      .comm-slivers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sim-hold-grid { grid-template-columns: 1fr; }
+      .slider-stack { grid-template-columns: 1fr; }
+      .kpi-mini-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .comm-slivers { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       04 / ARCHITECTURE & MOAT (DARK MCP-FIRST TOPOLOGY)
+       ========================================================================== */
+    .arch-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .arch-tier {
+      background: var(--navy-card);
+      border: 1px solid var(--dark-line);
+      border-radius: 13px;
+      padding: 11px 15px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .arch-tier.lit {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(0, 168, 225, 0.35), 0 10px 26px rgba(0, 168, 225, 0.14);
+    }
+
+    .arch-tier-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid rgba(59, 130, 246, 0.22);
+      margin-bottom: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pink-kicker);
     }
-    .endstate-grid {
+
+    .consumer-grid {
       display: grid;
-      grid-template-columns: 280px 1fr 310px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .node-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .node-card:hover,
+    .node-card.active {
+      border-color: var(--cyan);
+      background: rgba(0, 168, 225, 0.14);
+    }
+
+    .node-card strong {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 750;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .node-card span {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--dark-secondary);
+      line-height: 1.28;
+    }
+
+    .mcp-core-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .mcp-pill {
+      background: rgba(106, 13, 173, 0.22);
+      border: 1px solid rgba(0, 168, 225, 0.35);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--white);
+    }
+
+    .mcp-pill span {
+      display: block;
+      font-size: 0.61rem;
+      color: var(--dark-secondary);
+      margin-top: 2px;
+    }
+
+    .guard-bss-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .arch-connector-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       gap: 22px;
+      height: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--cyan);
+    }
+
+    .trace-banner {
+      background: rgba(0, 168, 225, 0.12);
+      border: 1px solid rgba(0, 168, 225, 0.35);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 879px) {
+      .consumer-grid { grid-template-columns: 1fr; }
+      .mcp-core-grid { grid-template-columns: 1fr; }
+      .guard-bss-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       05 / RISKS & CONSIDERATIONS + NAVY FOOTER
+       ========================================================================== */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .risk-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 16px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .risk-card.mitigated {
+      background: var(--white);
+      border-color: rgba(0, 25, 165, 0.32);
+    }
+
+    .risk-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .risk-card-head h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .severity-pill {
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(225, 10, 10, 0.1);
+      color: var(--red);
+    }
+
+    .risk-card.mitigated .severity-pill {
+      background: rgba(0, 25, 165, 0.1);
+      color: var(--blue);
+    }
+
+    .risk-card p {
+      font-size: 0.79rem;
+      color: var(--body);
+      line-height: 1.44;
+      margin-bottom: 7px;
+    }
+
+    .risk-control {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--ink);
+      background: rgba(26, 26, 26, 0.04);
+      padding: 5px 9px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 879px) {
+      .risk-grid { grid-template-columns: 1fr; }
+    }
+
+    .site-footer {
+      background: var(--navy);
+      color: var(--white);
+      border-top: 1px solid var(--dark-line);
+      padding: 14px 28px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .footer-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-wordmark {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .footer-byline {
+      font-size: 0.74rem;
+      color: var(--dark-secondary);
+    }
+
+    .footer-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-pill {
+      appearance: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .footer-pill:hover {
+      border-color: var(--pink-kicker);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* ==========================================================================
+       MODAL: A2UI MOBILE EXPERIENCE WALKTHROUGH
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(11, 15, 46, 0.8);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-shell {
+      width: 100%;
+      max-width: 960px;
+      max-height: 94dvh;
+      background: #090D26;
+      color: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .modal-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid transparent;
+      border-image: var(--volt) 1;
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      padding: 18px 20px;
+      flex: 1;
+    }
+
+    .modal-two-col {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .modal-two-col { grid-template-columns: 1fr; }
+    }
+  
+    /* ==========================================================================
+       STRATEGIC ALIGNMENT ADDITIONS (STRICTLY MATCHING RIVER V5 TOKENS)
+       ========================================================================== */
+    .exec-callout {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      border-image: var(--volt) 1;
+      border-image-slice: 0 0 0 1;
+      border-radius: 0 12px 12px 0;
+      padding: 10px 15px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .exec-callout p {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .exec-callout span {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--red);
+      white-space: nowrap;
+    }
+
+    /* Section 04 Prioritization Dark Wave List */
+    .prio-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
       align-items: stretch;
     }
-    .channel-btn {
-      width: 100%;
-      text-align: left;
-      padding: 13px 15px;
-      margin-bottom: 9px;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-secondary);
-      cursor: pointer;
+    .wave-journey-list {
       display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .wave-j-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto auto;
+      gap: 10px;
       align-items: center;
-      justify-content: space-between;
-      transition: all 0.2s ease;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.74rem;
     }
-    .channel-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text-primary);
+    .wave-j-row code {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--pink-kicker);
+      font-weight: 700;
     }
-    .channel-btn.active {
-      background: var(--volt-soft);
-      border-color: rgba(255, 20, 147, 0.65);
-      color: #fff;
-      box-shadow: 0 8px 24px -10px rgba(255, 20, 147, 0.5);
+    .wave-j-row strong {
+      font-weight: 700;
+      color: var(--white);
     }
-    .intent-tabs {
+    .wave-j-row .wj-score {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .wave-j-row .wj-sav {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--dark-secondary);
+    }
+
+    /* Section 05 Blue-Sky End-State: Light Stage + Radial Hub & Phone Mockup */
+    .bluesky-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .envelope-panel {
+      background: var(--panel);
+      border: 1.5px dashed rgba(0, 25, 165, 0.34);
+      border-radius: 16px;
+      padding: 13px 15px;
+      position: relative;
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .envelope-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
     }
-    .intent-tab {
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      border: 1px solid var(--border-strong);
-      background: rgba(255,255,255,0.03);
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.2s ease;
+    .envelope-bar .env-label {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
     }
-    .intent-tab.active {
-      background: #fff;
-      color: #06070B;
-      border-color: #fff;
+    .envelope-bar .env-meta {
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      color: var(--muted);
     }
-
-    /* Device Frame Preview */
-    .preview-stage {
-      background: #090C12;
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 410px;
-    }
-    .device-chrome {
+    .radial-hub-stage {
+      position: relative;
+      height: 224px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 12px;
-      color: var(--text-secondary);
+      justify-content: center;
+      background: linear-gradient(120deg, #FFFFFF 0%, #F7F8FC 54%, rgba(11, 15, 46, 0.06) 54.2%, rgba(11, 15, 46, 0.11) 100%);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
     }
-    .a2ui-card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 18px;
+    .radial-ring-outer {
+      position: absolute;
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      border: 1px solid rgba(11, 15, 46, 0.18);
+      pointer-events: none;
     }
-    .a2ui-action-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-      flex-wrap: wrap;
+    .radial-ring-inner {
+      position: absolute;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 25, 165, 0.28);
+      pointer-events: none;
     }
-    .a2ui-btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-    }
-    .a2ui-btn-primary { background: var(--volt-gradient); color: #fff; }
-    .a2ui-btn-sec { background: rgba(255,255,255,0.08); color: #fff; }
-    .schema-panel {
-      background: #07090E;
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 18px;
+    .radial-core {
+      position: relative;
+      z-index: 3;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      border: 4px solid var(--white);
+      box-shadow: 0 10px 26px rgba(11, 15, 46, 0.25);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
     }
-    .schema-code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      line-height: 1.55;
-      color: #CBD5E1;
-      white-space: pre-wrap;
-      overflow-x: auto;
-      background: rgba(255,255,255,0.02);
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
+    .radial-core strong {
+      font-size: 0.68rem;
+      font-weight: 800;
+      line-height: 1.15;
     }
-    .pillar-grid {
+    .radial-core span {
+      font-family: var(--font-mono);
+      font-size: 0.54rem;
+      color: var(--pink-kicker);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .spoke-btn {
+      position: absolute;
+      z-index: 4;
+      appearance: none;
+      background: var(--white);
+      border: 1.5px solid rgba(11, 15, 46, 0.2);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(11, 15, 46, 0.08);
+      transition: all 0.2s var(--ease-out);
+      white-space: nowrap;
+    }
+    .spoke-btn:hover {
+      border-color: var(--blue);
+      transform: scale(1.05);
+    }
+    .spoke-btn.active {
+      background: var(--navy);
+      border-color: var(--red);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(225, 10, 10, 0.22);
+    }
+    .trust-trio {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
     }
-    .pillar-card {
-      padding: 20px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
+    .trust-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .trust-box strong {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .trust-box span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--body);
+      line-height: 1.32;
     }
 
-    @media (max-width: 1080px) {
-      .hero-grid, .arch-wrap, .pilot-box, .endstate-grid { grid-template-columns: 1fr; }
-      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
-      .grid-3, .pillar-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .kpi-strip, .grid-2, .pilot-metrics { grid-template-columns: 1fr; }
-      section { padding: 60px 0; }
+    @media (max-width: 879px) {
+      .prio-grid, .bluesky-grid, .trust-trio { grid-template-columns: 1fr; }
+      .radial-hub-stage { height: 240px; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-bg"></div>
 
-  <!-- Organic Navigation -->
-  <nav class="site-nav">
-    <div class="nav-inner">
-      <a href="#evolution" class="brand">
-        <div class="brand-mark">R</div>
-        <span class="brand-name">River</span>
-        <span class="brand-tag">Digital Strategy</span>
+  <!-- FIXED TOP BAR -->
+  <header class="topbar" id="topbar">
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="topbar-inner">
+      <a href="#sec-0" class="brand-link" data-jump="0">
+        <span class="brand-dot"></span>
+        <span>River</span>
       </a>
-      <div class="nav-links">
-        <a href="#evolution" class="nav-link active">01 Evolution</a>
-        <a href="#architecture" class="nav-link">02 Architecture</a>
-        <a href="#commercial" class="nav-link">03 Commercial</a>
-        <a href="#sequencing" class="nav-link">04 Sequencing</a>
-        <a href="#endstate" class="nav-link">05 End-State</a>
-        <span class="nav-divider"></span>
-        <a href="./river-simulator-index.html" class="nav-link">Commercial Simulator ↗</a>
-        <a href="./river-prioritization-index.html" class="nav-pill-cta">Prioritization Model ↗</a>
+
+      <nav class="nav-sections" aria-label="Strategy sections">
+        <a href="#sec-1" data-jump="1">01 Evolution</a>
+        <a href="#sec-2" data-jump="2">02 Architecture</a>
+        <a href="#sec-3" data-jump="3">03 Commercial</a>
+        <a href="#sec-4" data-jump="4">04 Prioritization</a>
+        <a href="#sec-5" data-jump="5">05 End-State</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="pill-btn hide-xs" data-jump="0">Top</button>
+        <button type="button" class="pill-btn" id="openA2uiBtn">A2UI Experience</button>
+        <a href="river-prioritization-model.html" class="pill-btn">Prioritization</a>
+        <a href="river-commercial-simulator.html" class="pill-btn pill-btn-primary">Simulation</a>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- SECTION 1: STRATEGIC EVOLUTION -->
-  <section id="evolution" class="hero">
+  <!-- DESKTOP CHAPTER RAIL -->
+  <aside class="chapter-rail" aria-label="Slide navigation">
+    <button type="button" class="rail-dot active" data-jump="0" title="Hero">00</button>
+    <button type="button" class="rail-dot" data-jump="1" title="Strategic Evolution">01</button>
+    <button type="button" class="rail-dot" data-jump="2" title="Technical Architecture">02</button>
+    <button type="button" class="rail-dot" data-jump="3" title="Commercial Validation">03</button>
+    <button type="button" class="rail-dot" data-jump="4" title="Journey Prioritization">04</button>
+    <button type="button" class="rail-dot" data-jump="5" title="Blue-Sky End-State">05</button>
+  </aside>
+
+  <!-- ========================================================================
+       00 / HERO
+       ======================================================================== -->
+  <section class="stage stage-hero in-view" id="sec-0" data-index="0" data-theme="light">
     <div class="container">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow"><span class="eyebrow-dot"></span>Section 01 · Strategic Evolution</div>
-          <h1>Eliminating Voice Debt through <span class="volt-text">Future-Back</span> Agentic AI.</h1>
-          <p class="hero-lead">
-            River is transitioning from reactive, legacy voice queues and rigid decision-tree bots toward an MCP-first, journey-led architecture—culminating in safe, declarative Generative UI across every customer touchpoint.
+          <div class="kicker reveal" style="--d:0.05s">3-Year Digital Strategy</div>
+          <h1 class="hero-title reveal" style="--d:0.12s">
+            Re-imagining River for an <span class="volt-word">agentic</span> era.
+          </h1>
+          <p class="hero-sub reveal" style="--d:0.18s">
+            River's core product estate is strong, yet digital service has fallen behind voice reduction. Over 18 months of phased delivery and 3 years of compounding value, River turns existing IVR voice agents into an MCP-first foundation, validated commercially, sequenced objectively, and culminating in borderless generative UI.
           </p>
-          <div class="hero-actions">
-            <a href="#endstate" class="btn btn-volt">Explore Blue-Sky End-State</a>
-            <a href="./river-simulator-index.html" class="btn btn-ghost">Open Commercial Simulator ↗</a>
-            <a href="./river-prioritization-index.html" class="btn btn-ghost">Open Prioritization Model ↗</a>
+          <div class="hero-cta-row reveal" style="--d:0.24s">
+            <button type="button" class="pill-btn pill-btn-primary" data-jump="1">Explore the Strategy</button>
+            <a href="river-commercial-simulator.html" class="pill-btn">Launch CFO Simulator</a>
+            <a href="river-prioritization-model.html" class="pill-btn">Prioritization Model</a>
+            <button type="button" class="pill-btn" id="heroA2uiTrigger">Preview A2UI Mobile</button>
+          </div>
+          <div class="hero-meta-strip reveal" style="--d:0.28s">
+            <div class="hero-meta-item">
+              <span>Phase 1 (0–3m)</span>
+              <strong>Digital IVR &amp; MCP Core</strong>
+            </div>
+            <div class="hero-meta-item">
+              <span>Phase 2 (3–6m)</span>
+              <strong>Pilot &amp; Commercial Proof</strong>
+            </div>
+            <div class="hero-meta-item">
+              <span>Phase 3 (6–18m)</span>
+              <strong>20-Journey Governance</strong>
+            </div>
+            <div class="hero-meta-item">
+              <span>End-State Vision</span>
+              <strong>Any-Entry Gen UI</strong>
+            </div>
           </div>
         </div>
 
-        <div class="card phase-stack">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-            <span class="font-display" style="font-weight:700;font-size:15px;">4-Phase Digital Stack Progression</span>
-            <span class="badge badge-sec">Future-Back</span>
-          </div>
-          <div class="phase-item">
-            <div class="phase-num">P1</div>
-            <div>
-              <div class="phase-title">Voice Deflection & Legacy Containment</div>
-              <div class="phase-desc">Stabilize high-cost voice debt & establish baseline telemetry.</div>
-            </div>
-            <span style="font-size:11px;color:var(--text-muted);">Baseline</span>
-          </div>
-          <div class="phase-item">
-            <div class="phase-num">P2</div>
-            <div>
-              <div class="phase-title">Journey-First MCP Pilot</div>
-              <div class="phase-desc">Validate high-volume read/write flows with commercial simulation.</div>
-            </div>
-            <span class="badge badge-t1">0–6m</span>
-          </div>
-          <div class="phase-item">
-            <div class="phase-num">P3</div>
-            <div>
-              <div class="phase-title">Governed Enterprise Sequencing</div>
-              <div class="phase-desc">Scale across 20 telco journeys via weighted prioritization matrix.</div>
-            </div>
-            <span class="badge badge-t2">6–18m</span>
-          </div>
-          <div class="phase-item featured" style="margin-bottom:0;">
-            <div class="phase-num">P4</div>
-            <div>
-              <div class="phase-title">Omni-Channel Generative UI (A2UI)</div>
-              <div class="phase-desc">Declarative, zero-trust interfaces dynamically rendered at any entry point.</div>
-            </div>
-            <span class="badge badge-t3">End-State</span>
-          </div>
-        </div>
-      </div>
+        <div class="hero-visual reveal" style="--d:0.2s" id="heroVisual">
+          <div class="orbital-stage" id="orbitalStage">
+            <div class="orbit-ring orbit-ring-1"></div>
+            <div class="orbit-ring orbit-ring-2"></div>
 
-      <div class="kpi-strip">
-        <div class="card kpi-card">
-          <div class="kpi-label">Evaluated Estate Volume</div>
-          <div class="kpi-val">4.38M</div>
-          <div class="kpi-sub">Annual contacts across 20 core journeys</div>
-        </div>
-        <div class="card kpi-card">
-          <div class="kpi-label">Blended Contact Cost</div>
-          <div class="kpi-val">£5.84</div>
-          <div class="kpi-sub">£5.00 conservative simulator baseline</div>
-        </div>
-        <div class="card kpi-card">
-          <div class="kpi-label">Tier 1 Quick-Win Value</div>
-          <div class="kpi-val" style="color:var(--tier-1);">£7.58M</div>
-          <div class="kpi-sub">9 MCP-ready journeys (0–6 months)</div>
-        </div>
-        <div class="card kpi-card">
-          <div class="kpi-label">Total Addressable Savings</div>
-          <div class="kpi-val volt-text">£13.46M</div>
-          <div class="kpi-sub">Full 3-wave annualized containment</div>
+            <div class="orbit-node" style="top: 8px; left: 50%; transform: translateX(-50%);">Personal Agents</div>
+            <div class="orbit-node" style="bottom: 16px; left: 8px;">MCP Mesh</div>
+            <div class="orbit-node" style="bottom: 16px; right: 8px;">A2UI Library</div>
+            <div class="orbit-node" style="top: 48%; left: -14px; transform: translateY(-50%);">BSS/OSS</div>
+            <div class="orbit-node" style="top: 48%; right: -14px; transform: translateY(-50%);">Guardrails</div>
+
+            <div class="volt-orb">
+              <span>River Core</span>
+              <strong>A2UI + MCP</strong>
+            </div>
+
+            <svg class="hero-waves" viewBox="0 0 248 34" fill="none" aria-hidden="true">
+              <path d="M4 17 C 42 4, 80 30, 118 17 C 156 4, 194 30, 244 17" stroke="#E10A0A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M4 25 C 42 12, 80 38, 118 25 C 156 12, 194 38, 244 25" stroke="#0019A5" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+            </svg>
+          </div>
         </div>
       </div>
     </div>
+
+    <div class="scroll-cue">
+      <button type="button" data-jump="1">01 / Strategic Evolution &darr;</button>
+    </div>
   </section>
 
-  <!-- SECTION 2: TECHNICAL ARCHITECTURE -->
-  <section id="architecture">
+  <!-- ========================================================================
+       01 / STRATEGIC EVOLUTION (LIGHT — ORIGINAL 01 LAYOUT PRESERVED)
+       ======================================================================== -->
+  <section class="stage stage-light" id="sec-1" data-index="1" data-theme="light">
     <div class="container">
-      <div class="sec-head">
-        <div class="eyebrow"><span class="eyebrow-dot"></span>Section 02 · Technical Architecture</div>
-        <h2>Journey-First & <span class="volt-text">MCP-Server First</span> by Design.</h2>
-        <p>
-          Instead of hard-coding brittle bot integrations channel by channel, River decouples enterprise data and business logic into standardized Model Context Protocol (MCP) servers—enabling build-once, reuse-everywhere agentic capabilities under a deterministic governance harness.
-        </p>
-      </div>
-
-      <div class="arch-wrap">
+      <div class="sec-head reveal" style="--d:0.06s">
         <div>
-          <div class="arch-layer">
-            <div class="arch-layer-head">
-              <div>
-                <span class="font-mono" style="font-size:11px;color:#F472B6;">LAYER 04 · PRESENTATION</span>
-                <h3 style="font-size:1.1rem;margin-top:2px;">Declarative Generative UI (A2UI)</h3>
-              </div>
-              <span class="badge badge-sec">Zero Raw Code</span>
-            </div>
-            <p style="font-size:13.5px;color:var(--text-secondary);">Agents emit validated component schemas—never executable HTML/JS—rendered natively across Mobile, Web, Voice, Messaging, and Ambient displays.</p>
-            <div class="arch-chips">
-              <span class="chip">iOS / Android Native</span>
-              <span class="chip">Web Portal</span>
-              <span class="chip">Voice + Visual</span>
-              <span class="chip">WhatsApp / RCS</span>
-              <span class="chip">Ambient Smart Display</span>
-            </div>
-          </div>
+          <div class="kicker">01 / Strategic Evolution</div>
+          <h2 class="sec-title">Digital service has fallen behind <span class="volt-word">behaviour</span> and cost cuts.</h2>
+          <p class="sec-lead">
+            Front-loading phone reduction before digital channels can resolve issues drives repeat calls, price-rise churn, and switching complaints. Meanwhile, personal AI assistants are stripping customer inertia out of the market.
+          </p>
+        </div>
 
-          <div class="arch-connector">▲  SCHEMA-VALIDATED JSON PAYLOADS (STRICT COMPONENT CATALOG)  ▼</div>
+        <div class="seg-group" role="tablist" aria-label="Operating model comparison">
+          <button type="button" class="seg-btn active" data-why-mode="future">Future-Back Strategy</button>
+          <button type="button" class="seg-btn" data-why-mode="legacy">Current Service Gap</button>
+        </div>
+      </div>
 
-          <div class="arch-layer">
-            <div class="arch-layer-head">
-              <div>
-                <span class="font-mono" style="font-size:11px;color:#34D399;">LAYER 03 · ORCHESTRATION</span>
-                <h3 style="font-size:1.1rem;margin-top:2px;">Deterministic Governance Harness & Agentic Runtime</h3>
-              </div>
-              <span class="badge badge-t1">Policy Guardrails</span>
+      <div class="why-layout">
+        <div class="why-pillars">
+          <div class="card-light reveal" style="--d:0.12s">
+            <div>
+              <h3>Closing the Digital Resolution Gap</h3>
+              <p>
+                Contact-centre and engineering headcount are leaner, yet legacy chat tools lack account context and hide the route to a human. Repurposing existing IVR voice agents into digital channels first stops repeat calls and measures true 7-day resolution rather than false deflection.
+              </p>
             </div>
-            <p style="font-size:13.5px;color:var(--text-secondary);">Enforces PII redaction, regulatory compliance rules, confidence thresholds, and seamless warm-transfer escalation with full context when human empathy is required.</p>
-          </div>
-
-          <div class="arch-connector">▲  SCOPED OAUTH2 TOKENS · ZERO-TRUST TOOL INVOCATION  ▼</div>
-
-          <div class="arch-layer mcp-core">
-            <div class="arch-layer-head">
-              <div>
-                <span class="font-mono" style="font-size:11px;color:#fff;">LAYER 02 · REUSABLE CAPABILITY CORE</span>
-                <h3 style="font-size:1.15rem;margin-top:2px;">River MCP Gateway & Domain Servers</h3>
-              </div>
-              <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">Build Once · Reuse Anywhere</span>
-            </div>
-            <p style="font-size:13.5px;color:#E2E8F0;">Standardized, auditable MCP servers expose telco tools and resources uniformly—eliminating point-to-point channel integration debt.</p>
-            <div class="arch-chips">
-              <span class="chip">mcp-billing-srv</span>
-              <span class="chip">mcp-roaming-esim</span>
-              <span class="chip">mcp-network-outage</span>
-              <span class="chip">mcp-orders-logistics</span>
-              <span class="chip">mcp-account-auth</span>
+            <div class="tag-row">
+              <span class="micro-tag">7-day resolution KPI</span>
+              <span class="micro-tag">Visible human escape</span>
+              <span class="micro-tag">Lean reusable build</span>
             </div>
           </div>
 
-          <div class="arch-connector">▲  STANDARDIZED REST / GRAPHQL / EVENT ADAPTERS  ▼</div>
-
-          <div class="arch-layer" style="margin-bottom:0;">
-            <div class="arch-layer-head">
-              <div>
-                <span class="font-mono" style="font-size:11px;color:var(--text-muted);">LAYER 01 · SYSTEMS OF RECORD</span>
-                <h3 style="font-size:1.05rem;margin-top:2px;">Core Telco BSS / OSS & Telemetry Estate</h3>
-              </div>
+          <div class="card-light reveal" style="--d:0.18s">
+            <div>
+              <h3>Winning Subscriber &amp; Agentic Decisions</h3>
+              <p>
+                Annual price rises, hardware migration anxiety, and mobile switching friction push customers towards external assistants that compare plans continuously. River must deliver proactive fairness for existing subscribers while making offers natively purchasable for net-new acquisition.
+              </p>
             </div>
-            <div class="arch-chips">
-              <span class="chip">Billing Engine</span>
-              <span class="chip">CRM & Identity</span>
-              <span class="chip">Network Diagnostics</span>
-              <span class="chip">Order Management</span>
+            <div class="tag-row">
+              <span class="micro-tag">Proactive bill clarity</span>
+              <span class="micro-tag">Net-new agentic sales</span>
+              <span class="micro-tag">Switching transparency</span>
             </div>
           </div>
         </div>
 
-        <div style="display:flex;flex-direction:column;gap:18px;">
-          <div class="card" style="padding:24px;">
-            <div class="badge badge-t1" style="margin-bottom:12px;">Core Principle 01</div>
-            <h3 style="font-size:1.1rem;margin-bottom:8px;">Multi-Channel Technical Reuse</h3>
-            <p style="font-size:13.5px;color:var(--text-secondary);">Once a journey (e.g., Bill Breakdown or Roaming Activation) is published on the River MCP Gateway, every current and future customer touchpoint inherits it instantly without bespoke channel rebuilds.</p>
+        <div class="flow-board reveal" style="--d:0.22s" id="whyFlowBoard">
+          <div class="flow-lane">
+            <div class="flow-lane-head">
+              <span>External Subscriber &amp; Agent Channel</span>
+              <span id="whyExtBadge" class="volt-badge">Future-Back</span>
+            </div>
+            <div class="flow-track">
+              <div class="flow-box pop-node" style="--d:0.14s" id="whyExt1">
+                <strong>New or Existing Intent</strong>
+                <span>Customer or personal assistant checks bills, faults, or tariff switches.</span>
+              </div>
+              <div class="flow-arrow draw-arrow" style="--d:0.2s">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flow-box accent-red pop-node" style="--d:0.24s" id="whyExt2">
+                <strong>Account-Aware A2UI</strong>
+                <span>Brand-owned interactive steps, live pricing, and regulated terms rendered cleanly.</span>
+              </div>
+              <div class="flow-arrow draw-arrow" style="--d:0.28s">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flow-box pop-node" style="--d:0.32s" id="whyExt3">
+                <strong>Resolved &amp; Retained</strong>
+                <span>Action completed in-channel with 1-tap human handoff always visible.</span>
+              </div>
+            </div>
           </div>
-          <div class="card" style="padding:24px;">
-            <div class="badge badge-sec" style="margin-bottom:12px;">Core Principle 02</div>
-            <h3 style="font-size:1.1rem;margin-bottom:8px;">Strict Security Envelope</h3>
-            <p style="font-size:13.5px;color:var(--text-secondary);">Every tool call enforces least-privilege MCP token scopes, schema validation, and declarative UI rendering—removing injection risk and guaranteeing enterprise auditability.</p>
-          </div>
-          <div class="card" style="padding:24px;">
-            <div class="badge badge-t3" style="margin-bottom:12px;">Core Principle 03</div>
-            <h3 style="font-size:1.1rem;margin-bottom:8px;">Model Agnostic Future-Proofing</h3>
-            <p style="font-size:13.5px;color:var(--text-secondary);">Because business logic lives inside governed MCP contracts rather than model prompts, frontier LLMs can be upgraded or swapped without re-engineering journeys.</p>
+
+          <div class="flow-lane">
+            <div class="flow-lane-head">
+              <span>Internal Operations &amp; Platform Leverage</span>
+              <span id="whyIntModeLabel">Reuse Over Rebuild</span>
+            </div>
+            <div class="flow-track">
+              <div class="flow-box slide-step" style="--d:0.18s" id="whyInt1">
+                <strong>Existing IVR Voice Agents</strong>
+                <span>Proven voice orchestration wrapped digitally in Phase 1 rather than rebuilt.</span>
+              </div>
+              <div class="flow-arrow draw-arrow" style="--d:0.24s">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flow-box accent-blue slide-step" style="--d:0.28s" id="whyInt2">
+                <strong>Shared MCP &amp; Telemetry</strong>
+                <span>One capability layer and component library spans web, app, TV, and assistants.</span>
+              </div>
+              <div class="flow-arrow draw-arrow" style="--d:0.32s">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flow-box slide-step" style="--d:0.36s" id="whyInt3">
+                <strong>Structural Cost Moat</strong>
+                <span>Lower cost-to-serve funds sharper pricing and dedicated human specialists.</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
+
+    <div class="scroll-cue">
+      <button type="button" data-jump="2">02 / Technical Architecture &darr;</button>
+    </div>
   </section>
 
-  <!-- SECTION 3: COMMERCIAL CONFIDENCE (PHASE 2 PILOT & STRIPPED-DOWN SIMULATOR) -->
-  <section id="commercial">
+  <!-- ========================================================================
+       02 / TECHNICAL ARCHITECTURE (DARK MCP-FIRST TOPOLOGY — MOVED TO 02)
+       ======================================================================== -->
+  <section class="stage stage-dark" id="sec-2" data-index="2" data-theme="dark">
     <div class="container">
-      <div class="sec-head">
-        <div class="eyebrow"><span class="eyebrow-dot"></span>Section 03 · Commercial Validation</div>
-        <h2>Data-Driven Confidence Before <span class="volt-text">Enterprise Scale</span>.</h2>
+      <div class="sec-head reveal" style="--d:0.06s">
+        <div>
+          <div class="kicker">02 / Technical Architecture</div>
+          <h2 class="sec-title">Journey-first, <span class="volt-word">MCP-first</span> reuse across every entry point.</h2>
+          <p class="sec-lead">
+            Publishing core telco journeys once on the River MCP Server Mesh enables instant technical reuse across web, mobile, partner sites, personal assistants, and internal advisors—under strict deterministic guardrails.
+          </p>
+        </div>
+
+        <button type="button" class="pill-btn pill-btn-primary" id="traceArchBtn">Trace Live Request</button>
       </div>
 
-      <div class="callout-quote">
+      <div class="arch-wrapper reveal" style="--d:0.14s">
+        <!-- TIER 1: CONSUMERS -->
+        <div class="arch-tier" id="tierConsumers">
+          <div class="arch-tier-head">
+            <span>Tier 01 // Multi-Surface &amp; Agent Consumers (Click to Inspect)</span>
+            <span>5 Channels · Build Once, Reuse Everywhere</span>
+          </div>
+          <div class="consumer-grid">
+            <div class="node-card active" data-consumer="web">
+              <strong>River Web</strong>
+              <span>A2UI &amp; Gen UI web runtime</span>
+            </div>
+            <div class="node-card" data-consumer="app">
+              <strong>River Mobile App</strong>
+              <span>Native iOS/Android A2UI slots</span>
+            </div>
+            <div class="node-card" data-consumer="third">
+              <strong>Third-Party Sites</strong>
+              <span>Embedded comparison &amp; retail widgets</span>
+            </div>
+            <div class="node-card" data-consumer="personal">
+              <strong>Personal Agents</strong>
+              <span>ChatGPT, Gemini &amp; consumer assistants</span>
+            </div>
+            <div class="node-card" data-consumer="internal">
+              <strong>Internal Operational Agents</strong>
+              <span>Repurposed IVR &amp; advisor copilot</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-connector-row" aria-hidden="true">
+          <span>&darr; JSON-RPC / MCP</span>
+          <span>&darr; Declarative A2UI</span>
+          <span>&darr; Scoped OAuth</span>
+        </div>
+
+        <!-- TIER 2: MCP SERVER LAYER -->
+        <div class="arch-tier" id="tierMcp">
+          <div class="arch-tier-head">
+            <span>Tier 02 // River MCP Server Mesh &amp; Brand-Owned A2UI Component Registry</span>
+            <span class="volt-badge">Fluid Protocol Layer</span>
+          </div>
+          <div class="mcp-core-grid">
+            <div class="mcp-pill">
+              <strong>mcp://billing-ledger</strong>
+              <span>Price-rise explainers, credits, disputes</span>
+            </div>
+            <div class="mcp-pill">
+              <strong>mcp://tariff-catalog</strong>
+              <span>Bundles, upgrades, net-new acquisition</span>
+            </div>
+            <div class="mcp-pill">
+              <strong>mcp://network-assurance</strong>
+              <span>Line speed, Stream health, engineer slots</span>
+            </div>
+            <div class="mcp-pill">
+              <strong>mcp://order-orchestrator</strong>
+              <span>eSIM, PAC/STAC switching, One Touch Switch</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-connector-row" aria-hidden="true">
+          <span>&darr; Policy Gate</span>
+          <span>&darr; Deterministic Pricing</span>
+          <span>&darr; Telemetry Feed</span>
+        </div>
+
+        <!-- TIER 3 & 4: GUARDRAILS + BSS/OSS MOAT -->
+        <div class="guard-bss-grid">
+          <div class="arch-tier" id="tierGuard">
+            <div class="arch-tier-head">
+              <span>Tier 03 // Deterministic Guardrails</span>
+              <span>Trust &amp; Compliance Layer</span>
+            </div>
+            <p style="font-size:0.76rem; color:var(--dark-secondary); line-height:1.42;">
+              Prices, eligibility, and Ofcom contract summaries always bind to systems of record, never model output. Regulated checkout stays deterministic and every rendered screen is logged for audit.
+            </p>
+          </div>
+
+          <div class="arch-tier" id="tierBss">
+            <div class="arch-tier-head">
+              <span>Tier 04 // Legacy BSS/OSS &amp; Proprietary Moat</span>
+              <span>Defensible Advantage</span>
+            </div>
+            <p style="font-size:0.76rem; color:var(--dark-secondary); line-height:1.42;">
+              Real-time broadband, mobile, and TV telemetry wrapped once behind canonical adapters gives River faster proactive fixes and sharper unit economics than rivals rebuilding siloed channels.
+            </p>
+          </div>
+        </div>
+
+        <div class="trace-banner" id="archTraceBanner">
+          <span>Inspector: <strong>River Web</strong> renders brand-owned A2UI components over <strong>mcp://tariff-catalog</strong> with deterministic checkout.</span>
+          <span>Latency budget: 240ms</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <button type="button" data-jump="3">03 / Commercial Validation &darr;</button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       03 / COMMERCIAL VALIDATION (LIGHT — STRIPPED-DOWN PILOT SIMULATOR)
+       ======================================================================== -->
+  <section class="stage stage-light" id="sec-3" data-index="3" data-theme="light">
+    <div class="container">
+      <div class="sec-head reveal" style="--d:0.06s">
+        <div>
+          <div class="kicker">03 / Commercial Validation</div>
+          <h2 class="sec-title">Data-driven <span class="volt-word">confidence</span> before enterprise scale.</h2>
+          <p class="sec-lead">
+            A stripped-down Phase 2 pilot preview demonstrates that even a localized rollout unlocks compelling avoided cost—feeding directly into our standalone 12-quarter CFO Commercial Simulator.
+          </p>
+        </div>
+
+        <a href="river-commercial-simulator.html" class="pill-btn pill-btn-primary">Open Full CFO Simulator &rarr;</a>
+      </div>
+
+      <!-- Executive Callout -->
+      <div class="exec-callout reveal" style="--d:0.1s">
         <p>“Simulated commercial impact drives investment confidence, validating the evolution before scaling.”</p>
+        <span>Phase 2 Validation Gate</span>
       </div>
 
-      <div class="card pilot-box">
-        <div>
-          <span class="badge badge-t1" style="margin-bottom:12px;">Phase 2 Pilot Preview · Stripped-Down Simulator</span>
-          <h3 style="font-size:1.35rem;margin-bottom:10px;">Prove Value on High-Volume Journeys First</h3>
-          <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">
-            Before committing enterprise-wide capital, our commercial simulator stress-tests localized Phase 2 pilot scopes—isolating avoided contact cost and payback speed cleanly.
-          </p>
-          <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);">Select Phase 2 Pilot Scope</div>
-          <div class="scope-pills" id="pilotScopeBtns">
-            <button class="scope-btn active" data-scope="single">Single Journey Pilot (J-01)</button>
-            <button class="scope-btn" data-scope="top3">Top 3 Quick Wins</button>
-            <button class="scope-btn" data-scope="wave1">Full Wave 1 (9 Journeys)</button>
-          </div>
-          <a href="./river-simulator-index.html" class="btn btn-volt">Launch Full 12-Quarter Commercial Simulator ↗</a>
-        </div>
-
-        <div>
-          <div class="pilot-metrics">
-            <div class="pilot-metric">
-              <div class="kpi-label">Pilot Annual Volume</div>
-              <div class="kpi-val" id="pmVol">450,000</div>
-              <div class="kpi-sub" id="pmDesc">Bill Explanation & Breakdown</div>
-            </div>
-            <div class="pilot-metric">
-              <div class="kpi-label">Annual Avoided Cost</div>
-              <div class="kpi-val" style="color:var(--tier-1);" id="pmSav">£1.52M</div>
-              <div class="kpi-sub">At validated 75% containment</div>
-            </div>
-            <div class="pilot-metric">
-              <div class="kpi-label">Est. Pilot Payback</div>
-              <div class="kpi-val" id="pmPayback">&lt; 3 Months</div>
-              <div class="kpi-sub">Self-funding Phase 3 expansion</div>
-            </div>
-            <div class="pilot-metric">
-              <div class="kpi-label">Containment Confidence</div>
-              <div class="kpi-val volt-text" id="pmScore">5.00 / 5</div>
-              <div class="kpi-sub">MCP-ready APIs · Simplicity 5/5</div>
-            </div>
-          </div>
-          <p style="font-size:12.5px;color:var(--text-muted);margin-top:14px;">
-            Note: Full 12-quarter CFO cashflow, platform OpEx/CapEx, and £5.00/contact sensitivity modeling live in the standalone Commercial Simulator.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 4: ENTERPRISE SEQUENCING & PRIORITIZATION -->
-  <section id="sequencing">
-    <div class="container">
-      <div class="sec-head">
-        <div class="eyebrow"><span class="eyebrow-dot"></span>Section 04 · Enterprise Sequencing</div>
-        <h2>Architecture Enables Reuse. <span class="volt-text">Governance</span> Sequences Value.</h2>
-        <p>
-          Scaling Generative UI across 20 telco journeys requires objective operational governance. Our standalone Prioritization Model scores every journey across Data Accessibility (30%), Technical Simplicity (25%), Expected Containment (25%), and Financial Payback (20%).
-        </p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card wave-card">
-          <div class="wave-bar" style="background:var(--tier-1);"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <span class="badge badge-t1">Tier 1 · Quick Win</span>
-            <span class="font-mono" style="font-size:12px;color:var(--text-secondary);">0–6 Months</span>
-          </div>
-          <h3 style="font-size:1.3rem;margin-bottom:4px;">9 Journeys · £7.58M/yr</h3>
-          <p style="font-size:13px;color:var(--text-secondary);">Score ≥ 3.80 · 2.49M contacts (56.8% of volume). High-volume, API-ready flows that validate MCP rapidly.</p>
-          <ul class="wave-list">
-            <li><span>J-01 Bill Explanation & Breakdown</span><strong style="color:var(--tier-1);">5.00</strong></li>
-            <li><span>J-03 Outage & Service Status Check</span><strong style="color:var(--tier-1);">4.80</strong></li>
-            <li><span>J-06 Order & Delivery Tracking</span><strong style="color:var(--tier-1);">4.80</strong></li>
-            <li><span>J-07 Data Bolt-On / Top-Up</span><strong style="color:var(--tier-1);">4.80</strong></li>
-            <li><span>J-02 Roaming Pass Activation</span><strong style="color:var(--tier-1);">4.75</strong></li>
-          </ul>
-        </div>
-
-        <div class="card wave-card">
-          <div class="wave-bar" style="background:var(--tier-2);"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <span class="badge badge-t2">Tier 2 · Core Scale</span>
-            <span class="font-mono" style="font-size:12px;color:var(--text-secondary);">6–12 Months</span>
-          </div>
-          <h3 style="font-size:1.3rem;margin-bottom:4px;">6 Journeys · £4.13M/yr</h3>
-          <p style="font-size:13px;color:var(--text-secondary);">Score 3.00–3.79 · 1.24M contacts (28.3% of volume). Multi-step stateful flows requiring mature guardrails.</p>
-          <ul class="wave-list">
-            <li><span>J-11 PAC / STAC Code Request</span><strong style="color:var(--tier-2);">3.75</strong></li>
-            <li><span>J-09 Wi-Fi & Router Diagnostics</span><strong style="color:var(--tier-2);">3.65</strong></li>
-            <li><span>J-10 SIM Replacement (Lost/Stolen)</span><strong style="color:var(--tier-2);">3.55</strong></li>
-            <li><span>J-12 Tariff & Plan Comparison</span><strong style="color:var(--tier-2);">3.50</strong></li>
-            <li><span>J-14 Mid-Contract Device Upgrade</span><strong style="color:var(--tier-2);">3.15</strong></li>
-          </ul>
-        </div>
-
-        <div class="card wave-card">
-          <div class="wave-bar" style="background:var(--tier-3);"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <span class="badge badge-t3">Tier 3 · Structural Play</span>
-            <span class="font-mono" style="font-size:12px;color:var(--text-secondary);">12–18 Months</span>
-          </div>
-          <h3 style="font-size:1.3rem;margin-bottom:4px;">5 Journeys · £1.74M/yr</h3>
-          <p style="font-size:13px;color:var(--text-secondary);">Score &lt; 3.00 · 650k contacts (14.9% of volume). High-emotion or deep BSS/OSS flows kept hybrid with AI co-pilot.</p>
-          <ul class="wave-list">
-            <li><span>J-13 Home Move (Broadband & TV)</span><strong style="color:var(--tier-3);">2.95</strong></li>
-            <li><span>J-18 Complex Billing Dispute</span><strong style="color:var(--tier-3);">2.20</strong></li>
-            <li><span>J-15 Account Ownership / Bereavement</span><strong style="color:var(--tier-3);">2.00</strong></li>
-            <li><span>J-20 Multi-Line Family Restructure</span><strong style="color:var(--tier-3);">1.95</strong></li>
-            <li><span>J-19 Full Cancellation & Retention</span><strong style="color:var(--tier-3);">1.90</strong></li>
-          </ul>
-        </div>
-      </div>
-
-      <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:22px 26px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);">
-        <div>
-          <strong style="font-family:'Sora',sans-serif;font-size:15px;">Interactive 20-Journey Governance Engine</strong>
-          <p style="font-size:13.5px;color:var(--text-secondary);">Adjust criterion weights, wave thresholds, and individual journey scores in real time.</p>
-        </div>
-        <a href="./river-prioritization-index.html" class="btn btn-volt">Open Standalone Prioritization Model ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5: BLUE-SKY END-STATE PRODUCT MOCKUP -->
-  <section id="endstate" style="border-bottom:none;">
-    <div class="container">
-      <div class="sec-head">
-        <div class="eyebrow"><span class="eyebrow-dot"></span>Section 05 · The Blue-Sky End-State</div>
-        <h2>Generative UI via <span class="volt-text">Any Entry Point</span> — Safe, Secure, and Future-Proof.</h2>
-        <p>
-          One governed declarative UI layer connected to River’s backend through the MCP Gateway. Select any customer touchpoint and intent below to preview how a single zero-trust payload dynamically renders a tailored, borderless experience in real time.
-        </p>
-      </div>
-
-      <div class="security-envelope">
-        <div class="sec-envelope-bar">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="badge badge-sec">ZERO-TRUST SECURITY ENVELOPE</span>
-            <span class="font-mono" style="font-size:12px;color:#93C5FD;">MCP OAuth2 Scoped Token · Strict Schema Validation · 0 Raw Code at Presentation</span>
-          </div>
-          <span class="font-mono" style="font-size:11.5px;color:#34D399;" id="secTelemetry">● GUARDRAILS VERIFIED · 42ms</span>
-        </div>
-
-        <div class="endstate-grid">
-          <!-- Left: Radiating Entry Points -->
+      <!-- Stripped-Down Pilot Simulator (preserving original sim-hold-grid styling) -->
+      <div class="sim-hold-grid reveal" style="--d:0.16s">
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
           <div>
-            <div style="font-size:11.5px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:12px;">1. Select Any Entry Point</div>
-            <button class="channel-btn active" data-channel="mobile">
-              <span><strong>Mobile App</strong><br><small style="color:var(--text-muted);">Native A2UI Interactive Card</small></span>
-              <span class="font-mono" style="font-size:11px;">iOS/AND</span>
-            </button>
-            <button class="channel-btn" data-channel="web">
-              <span><strong>Web Portal</strong><br><small style="color:var(--text-muted);">Adaptive Workspace Canvas</small></span>
-              <span class="font-mono" style="font-size:11px;">HTTPS</span>
-            </button>
-            <button class="channel-btn" data-channel="voice">
-              <span><strong>Voice + Visual Link</strong><br><small style="color:var(--text-muted);">Multimodal IVR Companion</small></span>
-              <span class="font-mono" style="font-size:11px;">SIP/WEB</span>
-            </button>
-            <button class="channel-btn" data-channel="whatsapp">
-              <span><strong>WhatsApp / RCS</strong><br><small style="color:var(--text-muted);">Rich Messaging Flow</small></span>
-              <span class="font-mono" style="font-size:11px;">MSG</span>
-            </button>
-            <button class="channel-btn" data-channel="ambient">
-              <span><strong>Ambient / Smart Home</strong><br><small style="color:var(--text-muted);">Glanceable Smart Display</small></span>
-              <span class="font-mono" style="font-size:11px;">IOT/HUB</span>
-            </button>
-          </div>
-
-          <!-- Center: Live Generative UI Preview -->
-          <div class="preview-stage">
-            <div>
-              <div class="device-chrome">
-                <span id="stageChannelLabel" class="font-mono" style="color:#fff;font-weight:600;">CHANNEL: RIVER MOBILE APP (A2UI)</span>
-                <span class="badge badge-t1">Declarative Render</span>
-              </div>
-
-              <div style="font-size:11.5px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px;">2. Trigger Live Telco Intent</div>
-              <div class="intent-tabs" id="intentTabs">
-                <button class="intent-tab active" data-intent="bill">Bill Breakdown (J-01)</button>
-                <button class="intent-tab" data-intent="roaming">Roaming Pass (J-02)</button>
-                <button class="intent-tab" data-intent="outage">Outage Check (J-03)</button>
-              </div>
-
-              <div class="a2ui-card" id="a2uiRenderArea"></div>
+            <div style="font-family:var(--font-mono); font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:7px;">
+              1. Select Localized Pilot Scope
             </div>
-
-            <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted);flex-wrap:wrap;gap:8px;">
-              <span id="stageConfirmation">Ready · Same MCP tool powering all 5 entry points</span>
-              <span class="font-mono" style="color:#F472B6;">Zero bespoke channel code</span>
+            <div class="seg-group" id="pilotScopeGroup">
+              <button type="button" class="seg-btn active" data-pilot="single">Single Journey (J-01)</button>
+              <button type="button" class="seg-btn" data-pilot="top3">Top 3 Quick Wins</button>
+              <button type="button" class="seg-btn" data-pilot="wave1">Wave 1 (9 Journeys)</button>
             </div>
           </div>
 
-          <!-- Right: Live MCP + Declarative Schema Inspector -->
-          <div class="schema-panel">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <span class="font-mono" style="font-size:11.5px;color:#93C5FD;">MCP GATEWAY PAYLOAD</span>
-                <span class="badge badge-sec">Read-Only Schema</span>
-              </div>
-              <div class="schema-code" id="schemaBox"></div>
+          <div class="slider-stack" style="grid-template-columns: 1fr;">
+            <div class="slider-item">
+              <label for="pilotCpc">Human Contact Cost Avoided <output id="pilotCpcVal">£5.00</output></label>
+              <input type="range" id="pilotCpc" min="3.50" max="7.50" step="0.25" value="5.00" />
             </div>
+            <div class="slider-item">
+              <label for="pilotCont">Validated Pilot Containment <output id="pilotContVal">70%</output></label>
+              <input type="range" id="pilotCont" min="35" max="80" step="1" value="70" />
+            </div>
+          </div>
 
-            <div style="margin-top:14px;padding:12px;border-radius:10px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);font-size:12px;color:#A7F3D0;">
-              <strong>Self-Protecting Presentation:</strong> Only whitelisted River UI primitives render. Executable scripts are stripped at the gateway.
-            </div>
+          <div style="font-size:0.74rem; color:var(--body); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:9px 11px;">
+            <strong id="pilotScopeSummary" style="color:var(--ink);">J-01 Bill Explanation &amp; Breakdown:</strong>
+            <span id="pilotScopeNote">Single-step read API (Simplicity 5/5) proves MCP + A2UI payback inside 90 days before committing enterprise capital.</span>
           </div>
         </div>
 
-        <div class="pillar-grid">
-          <div class="pillar-card">
-            <h4 style="font-size:15px;margin-bottom:6px;color:#34D399;">Safe</h4>
-            <p style="font-size:13px;color:var(--text-secondary);">Deterministic policy guardrails, automatic PII masking, and instant human warm-transfer on sensitive journeys.</p>
+        <div class="sim-preview-right">
+          <div class="kpi-mini-row" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div class="kpi-mini">
+              <span>Pilot Annual Volume</span>
+              <strong id="pKpiVol">450,000</strong>
+            </div>
+            <div class="kpi-mini" style="border-color:rgba(225,10,10,0.35);">
+              <span>Annual Avoided Cost</span>
+              <strong id="pKpiSav" style="color:var(--red);">£1.58m</strong>
+            </div>
+            <div class="kpi-mini">
+              <span>Automated Contacts / Yr</span>
+              <strong id="pKpiDefl">315,000</strong>
+            </div>
+            <div class="kpi-mini">
+              <span>Pilot Payback Window</span>
+              <strong id="pKpiPay" style="color:var(--blue);">&lt; 3 Months</strong>
+            </div>
           </div>
-          <div class="pillar-card">
-            <h4 style="font-size:15px;margin-bottom:6px;color:#93C5FD;">Secure</h4>
-            <p style="font-size:13px;color:var(--text-secondary);">Scoped MCP tokens, zero-trust payload validation, and declarative rendering—no raw code ever touches the client UI.</p>
-          </div>
-          <div class="pillar-card">
-            <h4 style="font-size:15px;margin-bottom:6px;color:#F472B6;">Future-Proof</h4>
-            <p style="font-size:13px;color:var(--text-secondary);">Model-agnostic MCP contracts and channel-agnostic UI schemas adapt seamlessly to emerging devices and frontier models.</p>
+
+          <div class="chart-box" style="height:124px;">
+            <svg id="pilotCurveSvg" viewBox="0 0 520 110" width="100%" height="100%" preserveAspectRatio="none" aria-label="Pilot avoided cost progression"></svg>
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="scroll-cue">
+      <button type="button" data-jump="4">04 / Journey Prioritization &darr;</button>
     </div>
   </section>
 
-  <footer>
-    <div class="footer-inner">
-      <div><strong>River Telco</strong> · Digital Evolution Strategy Microsite (5-Section Executive Narrative)</div>
-      <div class="footer-links">
-        <a href="#evolution">Strategy Microsite</a>
-        <a href="./river-simulator-index.html">Commercial Simulator ↗</a>
-        <a href="./river-prioritization-index.html">Prioritization Model ↗</a>
+  <!-- ========================================================================
+       04 / JOURNEY PRIORITIZATION (DARK — 20-JOURNEY GOVERNANCE SUMMARY)
+       ======================================================================== -->
+  <section class="stage stage-dark" id="sec-4" data-index="4" data-theme="dark">
+    <div class="container">
+      <div class="sec-head reveal" style="--d:0.06s">
+        <div>
+          <div class="kicker">04 / Journey Prioritization Model</div>
+          <h2 class="sec-title">Architecture enables reuse. <span class="volt-word">Governance</span> sequences value.</h2>
+          <p class="sec-lead">
+            To ensure we approach the right journeys at the right time, our standalone Prioritization Model scores 20 telco journeys across Data Accessibility (30%), Technical Simplicity (25%), Expected Containment (25%), and Financial Payback (20%).
+          </p>
+        </div>
+
+        <a href="river-prioritization-model.html" class="pill-btn pill-btn-primary">Launch Prioritization Model &rarr;</a>
+      </div>
+
+      <div class="prio-grid reveal" style="--d:0.12s">
+        <!-- LEFT: 3 INTERACTIVE WAVE CARDS + TELEMETRY -->
+        <div class="card-dark" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="phase-strip">
+              <button type="button" class="phase-card active" data-wave="w1">
+                <em>Tier 1 · 0–6 Months</em>
+                <strong>Quick Wins (9)</strong>
+                <span>Score &ge; 3.80 · £7.58m/yr · Rapid MCP validation on API-ready flows.</span>
+              </button>
+              <button type="button" class="phase-card" data-wave="w2">
+                <em>Tier 2 · 6–12 Months</em>
+                <strong>Core Scale (6)</strong>
+                <span>Score 3.00–3.79 · £4.13m/yr · Multi-step stateful orchestration.</span>
+              </button>
+              <button type="button" class="phase-card" data-wave="w3">
+                <em>Tier 3 · 12–18 Months</em>
+                <strong>Structural (5)</strong>
+                <span>Score &lt; 3.00 · £1.74m/yr · Deep BSS/OSS &amp; hybrid human co-pilot.</span>
+              </button>
+            </div>
+
+            <div class="a2ui-rationale" id="waveRationale">
+              <strong>Tier 1 Strategy (0–6 Months):</strong> Deploy River MCP connectors and A2UI cards on 9 high-volume, API-ready journeys (2.49m annual contacts) to prove rapid containment and self-fund Wave 2.
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="tele-box">
+              <span>Evaluated Estate</span>
+              <strong>20 Journeys (4.38m)</strong>
+            </div>
+            <div class="tele-box">
+              <span>Total Est. Savings</span>
+              <strong style="color:var(--pink-kicker);">£13.46m / yr</strong>
+            </div>
+            <div class="tele-box">
+              <span>Weighted Avg CPC</span>
+              <strong>£5.84 / Contact</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: SELECTED WAVE TOP SCORED JOURNEYS -->
+        <div class="card-dark" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+              <span class="kicker" style="margin-bottom:0; font-size:0.64rem;" id="waveListTitle">Tier 1 // Top Ranked Journeys</span>
+              <span class="volt-badge" id="waveListBadge">£7.58m / yr</span>
+            </div>
+            <div class="wave-journey-list" id="waveJourneyList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--dark-line); display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:0.64rem; color:var(--dark-secondary);">
+            <span>Weights: 30% Access · 25% Simple · 25% Contain · 20% Payback</span>
+            <a href="river-prioritization-model.html" style="color:var(--cyan); text-decoration:none; font-weight:700;">Edit all 20 &rarr;</a>
+          </div>
+        </div>
       </div>
     </div>
-  </footer>
+
+    <div class="scroll-cue">
+      <button type="button" data-jump="5">05 / Blue-Sky End-State &darr;</button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       05 / BLUE-SKY END-STATE (LIGHT + RADIAL OMNI-CHANNEL HUB + PHONE + FOOTER)
+       ======================================================================== -->
+  <section class="stage stage-light" id="sec-5" data-index="5" data-theme="light">
+    <div class="container">
+      <div class="sec-head reveal" style="--d:0.06s">
+        <div>
+          <div class="kicker">05 / The End-State Product</div>
+          <h2 class="sec-title">Generative UI via <span class="volt-word">any entry point</span> — safe, secure, and future-proof.</h2>
+          <p class="sec-lead">
+            One declarative UI layer connected to River's backend through the MCP Gateway. Every touchpoint radiates from the same governed core—delivering borderless, tailored experiences wrapped in a zero-trust security envelope.
+          </p>
+        </div>
+
+        <div class="seg-group" role="tablist" aria-label="Live end-state intent">
+          <button type="button" class="seg-btn active" data-es-intent="bill">Bill Breakdown</button>
+          <button type="button" class="seg-btn" data-es-intent="roaming">Roaming Pass</button>
+          <button type="button" class="seg-btn" data-es-intent="outage">Outage Check</button>
+        </div>
+      </div>
+
+      <div class="bluesky-grid reveal" style="--d:0.12s">
+        <!-- LEFT: SECURITY ENVELOPE + RADIAL OMNI-CHANNEL HUB + 3 PILLARS -->
+        <div class="envelope-panel">
+          <div class="envelope-bar">
+            <span class="env-label">Zero-Trust Security Envelope</span>
+            <span class="env-meta">Scoped MCP Tokens · Zero-Trust Validation · 0 Raw Code</span>
+          </div>
+
+          <div class="radial-hub-stage" aria-label="Omni-channel entry points radiating from River MCP & Declarative UI core">
+            <div class="radial-ring-outer"></div>
+            <div class="radial-ring-inner"></div>
+
+            <!-- Spokes radiating outward -->
+            <svg viewBox="0 0 460 224" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" aria-hidden="true">
+              <line x1="230" y1="112" x2="230" y2="26" stroke="#0B0F2E" stroke-opacity="0.22" stroke-width="1.2"/>
+              <line x1="230" y1="112" x2="365" y2="52" stroke="#0B0F2E" stroke-opacity="0.22" stroke-width="1.2"/>
+              <line x1="230" y1="112" x2="365" y2="172" stroke="#0B0F2E" stroke-opacity="0.22" stroke-width="1.2"/>
+              <line x1="230" y1="112" x2="230" y2="198" stroke="#0B0F2E" stroke-opacity="0.22" stroke-width="1.2"/>
+              <line x1="230" y1="112" x2="95" y2="172" stroke="#0B0F2E" stroke-opacity="0.22" stroke-width="1.2"/>
+              <line x1="230" y1="112" x2="95" y2="52" stroke="#0B0F2E" stroke-opacity="0.22" stroke-width="1.2"/>
+            </svg>
+
+            <div class="radial-core">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="margin-bottom:2px;" aria-hidden="true">
+                <path d="M4 12L20 5L13 21L11 13L4 12Z" fill="#FFFFFF"/>
+              </svg>
+              <strong>Declarative UI</strong>
+              <span>MCP Gateway</span>
+            </div>
+
+            <button type="button" class="spoke-btn active" data-es-ch="mobile" style="top:10px; left:50%; transform:translateX(-50%);">Mobile App</button>
+            <button type="button" class="spoke-btn" data-es-ch="web" style="top:38px; right:16px;">Web Portal</button>
+            <button type="button" class="spoke-btn" data-es-ch="voice" style="bottom:38px; right:14px;">Voice + Visual</button>
+            <button type="button" class="spoke-btn" data-es-ch="ambient" style="bottom:10px; left:50%; transform:translateX(-50%);">Ambient Display</button>
+            <button type="button" class="spoke-btn" data-es-ch="whatsapp" style="bottom:38px; left:14px;">WhatsApp / RCS</button>
+            <button type="button" class="spoke-btn" data-es-ch="personal" style="top:38px; left:14px;">Personal Agents</button>
+          </div>
+
+          <div class="trust-trio">
+            <div class="trust-box">
+              <strong>Safe</strong>
+              <span>Policy guardrails, PII redaction &amp; permanent human escape.</span>
+            </div>
+            <div class="trust-box">
+              <strong>Secure</strong>
+              <span>Scoped MCP tokens; declarative schemas—no raw UI code.</span>
+            </div>
+            <div class="trust-box">
+              <strong>Future-Proof</strong>
+              <span>Model-agnostic contracts adapt instantly to any new channel.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: SLEEK DEVICE PREVIEW (EXACT V5 PHONE-FRAME STYLING) -->
+        <div class="phone-stage">
+          <div class="phone-frame" aria-label="River End-State Generative UI product mockup">
+            <div class="phone-screen" style="min-height:368px; max-height:386px;">
+              <div class="phone-status">
+                <span>09:41</span>
+                <div class="phone-island"></div>
+                <span id="esStatusRight">5G · Zero-Trust</span>
+              </div>
+              <div class="phone-app-bar">
+                <strong id="esChannelTitle">River Mobile App</strong>
+                <span id="esSurfaceTag">A2UI Declarative</span>
+              </div>
+              <div class="phone-body" id="esScreenBody">
+                <!-- Populated dynamically by JS -->
+              </div>
+              <div class="phone-footer">
+                <div class="phone-safety">
+                  <span id="esAuditNote">Zero raw code · MCP verified</span>
+                  <strong>Speak to a person &rarr;</strong>
+                </div>
+                <div class="phone-home-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-wordmark">Riv<span class="volt-word">er</span></span>
+          <span class="footer-byline">3-Year Agentic Digital Strategy &amp; Architecture Blueprint</span>
+        </div>
+        <div class="footer-pills">
+          <button type="button" class="footer-pill" data-jump="0">Top</button>
+          <a href="river-commercial-simulator.html" class="footer-pill">Simulation</a>
+          <a href="river-prioritization-model.html" class="footer-pill">Prioritization</a>
+          <button type="button" class="footer-pill" id="footerA2uiBtn">A2UI Experience</button>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ========================================================================
+       MODAL: INTERACTIVE A2UI MOBILE EXPERIENCE WALKTHROUGH
+       ======================================================================== -->
+  <div class="modal-backdrop" id="a2uiModal" role="dialog" aria-modal="true" aria-labelledby="a2uiModalTitle">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="volt-badge">A2UI Mobile Runtime</span>
+          <strong id="a2uiModalTitle" style="font-size:0.98rem;">River Agent-to-UI Customer Walkthrough</strong>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="pill-btn" id="a2uiPlayPauseBtn" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); color:#fff;">Pause Autoplay</button>
+          <button type="button" class="pill-btn" id="closeA2uiBtn" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); color:#fff;">Close</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="seg-group" style="margin-bottom:14px; background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14);" id="a2uiChapterTabs">
+          <button type="button" class="seg-btn active" data-chap="0" style="color:#fff;">01 Intent Trigger</button>
+          <button type="button" class="seg-btn" data-chap="1" style="color:#C9CCE0;">02 MCP Context Fetch</button>
+          <button type="button" class="seg-btn" data-chap="2" style="color:#C9CCE0;">03 Guardrail &amp; Audit</button>
+          <button type="button" class="seg-btn" data-chap="3" style="color:#C9CCE0;">04 A2UI Mobile Surface</button>
+        </div>
+
+        <div class="modal-two-col">
+          <div class="card-dark">
+            <div class="kicker" id="chapKicker" style="color:var(--pink-kicker);">Chapter 01 // Customer Trigger</div>
+            <h3 id="chapTitle" style="font-size:1.18rem; font-weight:800; margin-bottom:8px;"></h3>
+            <p id="chapDesc" style="font-size:0.86rem; color:var(--dark-secondary); margin-bottom:14px; line-height:1.5;"></p>
+            <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--cyan); padding:9px 11px; background:rgba(0,168,225,0.1); border:1px solid rgba(0,168,225,0.3); border-radius:9px;" id="chapTechNote"></div>
+          </div>
+
+          <div class="phone-stage">
+            <div class="phone-frame" style="max-width:296px;">
+              <div class="phone-screen" style="min-height:368px; max-height:384px;">
+                <div class="phone-status">
+                  <span>09:41</span>
+                  <div class="phone-island"></div>
+                  <span>5G 98%</span>
+                </div>
+                <div class="phone-app-bar">
+                  <strong>River Mobile</strong>
+                  <span id="chapMobBadge">Step 01 / 04</span>
+                </div>
+                <div class="phone-body" id="chapMobBody"></div>
+                <div class="phone-footer">
+                  <div class="phone-safety">
+                    <span>A2UI v1.0 declarative</span>
+                    <strong>Human help &rarr;</strong>
+                  </div>
+                  <div class="phone-home-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
-    // Section 3: Stripped-Down Phase 2 Pilot Switcher
-    const pilotData = {
-      single: {
-        vol: "450,000",
-        desc: "J-01 Bill Explanation & Breakdown",
-        sav: "£1.52M",
-        payback: "< 3 Months",
-        score: "5.00 / 5"
-      },
-      top3: {
-        vol: "1,280,000",
-        desc: "J-01 Bill · J-03 Outage · J-06 Orders",
-        sav: "£3.91M",
-        payback: "< 2 Months",
-        score: "4.87 / 5"
-      },
-      wave1: {
-        vol: "2,485,000",
-        desc: "All 9 Tier 1 Quick-Win Journeys",
-        sav: "£7.58M",
-        payback: "Q2 Break-Even",
-        score: "4.44 / 5"
+    (function () {
+      'use strict';
+
+      /* 1. STAGE NAVIGATION, SCROLL PROGRESS & KEYBOARD PRESENTER CONTROLS */
+      const stages = Array.from(document.querySelectorAll('.stage'));
+      const railDots = Array.from(document.querySelectorAll('.rail-dot'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-sections a'));
+      const topbar = document.getElementById('topbar');
+      const scrollProgress = document.getElementById('scrollProgress');
+      let currentStageIndex = 0;
+
+      function jumpToStage(idx) {
+        const clamped = Math.max(0, Math.min(stages.length - 1, idx));
+        const target = stages[clamped];
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-    };
 
-    document.querySelectorAll('#pilotScopeBtns .scope-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#pilotScopeBtns .scope-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const d = pilotData[btn.dataset.scope];
-        document.getElementById('pmVol').textContent = d.vol;
-        document.getElementById('pmDesc').textContent = d.desc;
-        document.getElementById('pmSav').textContent = d.sav;
-        document.getElementById('pmPayback').textContent = d.payback;
-        document.getElementById('pmScore').textContent = d.score;
-      });
-    });
-
-    // Section 5: Interactive Blue-Sky End-State Product Mockup
-    const channels = {
-      mobile: { label: "CHANNEL: RIVER MOBILE APP (NATIVE A2UI)", surface: "mobile_card_v2", hint: "Touch-optimized native card rendered inside River iOS/Android app" },
-      web: { label: "CHANNEL: RIVER WEB PORTAL (ADAPTIVE CANVAS)", surface: "web_panel_v2", hint: "Responsive inline workspace injected directly into My Account" },
-      voice: { label: "CHANNEL: VOICE + VISUAL COMPANION (MULTIMODAL)", surface: "voice_companion_v1", hint: "Spoken summary synchronized with instant SMS visual card" },
-      whatsapp: { label: "CHANNEL: WHATSAPP / RCS RICH FLOW", surface: "messaging_flow_v2", hint: "Verified business messaging interactive card with 1-tap actions" },
-      ambient: { label: "CHANNEL: AMBIENT SMART HOME DISPLAY", surface: "ambient_glance_v1", hint: "High-contrast voice-first glanceable card with zero clutter" }
-    };
-
-    const intents = {
-      bill: {
-        tool: "mcp.billing.get_variance_breakdown",
-        prompt: "“Why is my December bill £14 higher than usual?”",
-        title: "December Bill Variance: +£14.00",
-        summary: "Your base plan (£38.00) is unchanged. The increase is from two out-of-bundle roaming passes in Spain (£7.00 × 2 on 4 & 5 Dec).",
-        rows: [
-          ["River Fibre & 5G Bundle", "£38.00"],
-          ["EU Roaming Daily Pass (2 days)", "+£14.00"],
-          ["Total Due (Direct Debit · 28 Dec)", "£52.00"]
-        ],
-        cta1: "Add EU Roaming Bolt-On (£5/mo)",
-        cta2: "Download PDF Breakdown",
-        actionResult: "MCP tool executed: Roaming Bolt-On queued for next cycle · Token verified."
-      },
-      roaming: {
-        tool: "mcp.roaming.activate_travel_pass",
-        prompt: "“I’m flying to Morocco tomorrow — sort out my data.”",
-        title: "Morocco Travel Data Pass Ready",
-        summary: "Your device supports instant 5G partner roaming in Agadir & Marrakech with zero SIM swap required.",
-        rows: [
-          ["7-Day World Roaming Pass (15GB)", "£15.00"],
-          ["Spend Cap Guardrail", "£25.00 Active"],
-          ["Activation Trigger", "Auto on Arrival"]
-        ],
-        cta1: "Activate 7-Day Pass Now",
-        cta2: "Compare 14-Day Pass",
-        actionResult: "MCP tool executed: World Roaming Pass provisioned · Confirmation dispatched."
-      },
-      outage: {
-        tool: "mcp.network.check_postcode_status",
-        prompt: "“My broadband just dropped in Kings Heath.”",
-        title: "Localized Cabinet Maintenance Detected",
-        summary: "Engineers are upgrading fibre node B14-08. Estimated restoration is 16:30 today. Your River Mobile SIM has been boosted with unlimited 5G backup.",
-        rows: [
-          ["Line Diagnostics (B14)", "Planned Fibre Work"],
-          ["Est. Restoration", "Today · 16:30 GMT"],
-          ["Auto-Credit Applied", "Unlimited 5G Data"]
-        ],
-        cta1: "Subscribe to SMS Restore Alert",
-        cta2: "Enable 5G Hotspot Guide",
-        actionResult: "MCP tool executed: Proactive SMS alert subscribed · Zero human call needed."
-      }
-    };
-
-    let currentChannel = "mobile";
-    let currentIntent = "bill";
-
-    function renderEndState() {
-      const ch = channels[currentChannel];
-      const it = intents[currentIntent];
-      document.getElementById('stageChannelLabel').textContent = ch.label;
-      document.getElementById('stageConfirmation').textContent = ch.hint;
-
-      const rowsHtml = it.rows.map(r => `
-        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);font-size:13px;">
-          <span style="color:var(--text-secondary);">${r[0]}</span>
-          <strong style="color:#fff;">${r[1]}</strong>
-        </div>
-      `).join('');
-
-      const voiceBanner = currentChannel === 'voice'
-        ? `<div style="margin-bottom:12px;padding:8px 12px;border-radius:8px;background:rgba(255,20,147,0.14);border:1px solid rgba(255,20,147,0.35);font-size:12px;color:#FBCFE8;">🔊 Audio Stream Active: “I’ve pushed a live visual summary straight to your handset...”</div>`
-        : currentChannel === 'ambient'
-        ? `<div style="margin-bottom:12px;padding:8px 12px;border-radius:8px;background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.35);font-size:12px;color:#BFDBFE;">🖥️ Ambient Glance Mode · Voice-verified household profile</div>`
-        : '';
-
-      document.getElementById('a2uiRenderArea').innerHTML = `
-        ${voiceBanner}
-        <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Customer: ${it.prompt}</div>
-        <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px;margin-bottom:6px;">${it.title}</div>
-        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">${it.summary}</p>
-        <div>${rowsHtml}</div>
-        <div class="a2ui-action-row">
-          <button class="a2ui-btn a2ui-btn-primary" id="mockActionBtn">${it.cta1}</button>
-          <button class="a2ui-btn a2ui-btn-sec">${it.cta2}</button>
-        </div>
-      `;
-
-      document.getElementById('mockActionBtn').addEventListener('click', () => {
-        document.getElementById('stageConfirmation').textContent = "✅ " + it.actionResult;
-        document.getElementById('secTelemetry').textContent = "● ACTION AUTHORIZED VIA MCP · 38ms";
+      document.querySelectorAll('[data-jump]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          jumpToStage(Number(el.getAttribute('data-jump')));
+        });
       });
 
-      const payload = {
-        protocol: "river-a2ui/1.0",
-        mcp_tool: it.tool,
-        target_surface: ch.surface,
-        security: {
-          token_scope: "customer:self:read_write",
-          pii_redacted: true,
-          raw_code_allowed: false
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              const idx = Number(entry.target.getAttribute('data-index'));
+              currentStageIndex = idx;
+              const isDark = entry.target.getAttribute('data-theme') === 'dark';
+
+              topbar.classList.toggle('is-dark', isDark);
+              railDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === idx);
+                dot.classList.toggle('dark-mode', isDark);
+              });
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', Number(link.getAttribute('data-jump')) === idx);
+              });
+
+              const pct = (idx / (stages.length - 1)) * 100;
+              scrollProgress.style.width = pct + '%';
+            }
+          });
         },
-        components: [
-          { type: "HeaderMetric", title: it.title },
-          { type: "SummaryTable", rows: it.rows.length },
-          { type: "VerifiedAction", label: it.cta1 }
-        ]
+        { threshold: 0.48 }
+      );
+
+      stages.forEach((s) => observer.observe(s));
+
+      window.addEventListener('keydown', (e) => {
+        if (document.querySelector('.modal-backdrop.open')) {
+          if (e.key === 'Escape') closeA2uiModal();
+          return;
+        }
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+        if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) {
+          e.preventDefault();
+          jumpToStage(currentStageIndex + 1);
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) {
+          e.preventDefault();
+          jumpToStage(currentStageIndex - 1);
+        } else if (e.key >= '0' && e.key <= '5') {
+          jumpToStage(Number(e.key));
+        }
+      });
+
+      /* Hero Mouse Parallax */
+      const orbitalStage = document.getElementById('orbitalStage');
+      const heroVisual = document.getElementById('heroVisual');
+      if (heroVisual && orbitalStage) {
+        heroVisual.addEventListener('mousemove', (e) => {
+          const rect = heroVisual.getBoundingClientRect();
+          const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+          const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
+          orbitalStage.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+        });
+        heroVisual.addEventListener('mouseleave', () => {
+          orbitalStage.style.transform = 'translate3d(0, 0, 0)';
+        });
+      }
+
+      /* 2. SECTION 01: STRATEGIC EVOLUTION MODE SWITCH */
+      const whyContent = {
+        future: {
+          badge: 'Future-Back',
+          intLabel: 'Reuse Over Rebuild',
+          ext: [
+            ['New or Existing Intent', 'Customer or personal assistant checks bills, faults, or tariff switches.'],
+            ['Account-Aware A2UI', 'Brand-owned interactive steps, live pricing, and regulated terms rendered cleanly.'],
+            ['Resolved & Retained', 'Action completed in-channel with 1-tap human handoff always visible.']
+          ],
+          intr: [
+            ['Existing IVR Voice Agents', 'Proven voice orchestration wrapped digitally in Phase 1 rather than rebuilt.'],
+            ['Shared MCP & Telemetry', 'One capability layer and component library spans web, app, TV, and assistants.'],
+            ['Structural Cost Moat', 'Lower cost-to-serve funds sharper pricing and dedicated human specialists.']
+          ]
+        },
+        legacy: {
+          badge: 'Service Gap',
+          intLabel: 'Fragmented Silos',
+          ext: [
+            ['Bot & App Dead Ends', 'Legacy chat lacks account context, vanishes mid-fix, and hides phone access.'],
+            ['Price & Switch Friction', 'Annual price rises and opaque mobile porting fuel cancellation spikes.'],
+            ['Repeat Calls & Churn', 'False deflection triggers next-day voice calls and regulatory complaints.']
+          ],
+          intr: [
+            ['Voice-Only IVR Agents', 'Existing automation sits locked behind phone queues while headcount shrinks.'],
+            ['Duplicated App Builds', 'Lean tech teams maintain separate flows across web and fragmented apps.'],
+            ['Eroded Value', 'Front-loaded cost savings leak back into complaints, returns, and churn.']
+          ]
+        }
       };
-      document.getElementById('schemaBox').textContent = JSON.stringify(payload, null, 2);
-      document.getElementById('secTelemetry').textContent = "● GUARDRAILS VERIFIED · " + (36 + Math.floor(Math.random()*14)) + "ms";
-    }
 
-    document.querySelectorAll('.channel-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.channel-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentChannel = btn.dataset.channel;
-        renderEndState();
-      });
-    });
-    document.querySelectorAll('#intentTabs .intent-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('#intentTabs .intent-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        currentIntent = tab.dataset.intent;
-        renderEndState();
-      });
-    });
+      document.querySelectorAll('[data-why-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-why-mode]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const data = whyContent[btn.getAttribute('data-why-mode')];
+          document.getElementById('whyExtBadge').textContent = data.badge;
+          document.getElementById('whyIntModeLabel').textContent = data.intLabel;
 
-    renderEndState();
+          data.ext.forEach((pair, idx) => {
+            const box = document.getElementById('whyExt' + (idx + 1));
+            box.querySelector('strong').textContent = pair[0];
+            box.querySelector('span').textContent = pair[1];
+          });
+          data.intr.forEach((pair, idx) => {
+            const box = document.getElementById('whyInt' + (idx + 1));
+            box.querySelector('strong').textContent = pair[0];
+            box.querySelector('span').textContent = pair[1];
+          });
+        });
+      });
+
+      /* 3. SECTION 02: ARCHITECTURE INSPECTOR & LIVE TRACE */
+      const consumerDetails = {
+        web: 'Inspector: <strong>River Web</strong> renders brand-owned A2UI components over <strong>mcp://tariff-catalog</strong> with deterministic checkout.',
+        app: 'Inspector: <strong>River Mobile App</strong> hydrates native A2UI cards from <strong>mcp://billing-ledger</strong> and <strong>mcp://network-assurance</strong>.',
+        third: 'Inspector: <strong>Third-Party Sites</strong> embed rate-limited comparison cards with signed Ofcom pre-contract disclosures.',
+        personal: 'Inspector: <strong>Personal Agents</strong> (ChatGPT, Gemini) discover and quote River plans via OAuth + MCP while preserving brand terms.',
+        internal: 'Inspector: <strong>Internal Operational Agents</strong> unify repurposed IVR voice agents and frontline copilots on one canonical state layer.'
+      };
+
+      document.querySelectorAll('[data-consumer]').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('[data-consumer]').forEach((c) => c.classList.remove('active'));
+          card.classList.add('active');
+          const key = card.getAttribute('data-consumer');
+          document.getElementById('archTraceBanner').innerHTML = `
+            <span>${consumerDetails[key]}</span>
+            <span>Latency budget: 240ms</span>
+          `;
+        });
+      });
+
+      document.getElementById('traceArchBtn').addEventListener('click', () => {
+        const tiers = ['tierConsumers', 'tierMcp', 'tierGuard', 'tierBss'];
+        tiers.forEach((id) => document.getElementById(id).classList.remove('lit'));
+        tiers.forEach((id, idx) => {
+          setTimeout(() => document.getElementById(id).classList.add('lit'), idx * 240);
+          setTimeout(() => document.getElementById(id).classList.remove('lit'), idx * 240 + 950);
+        });
+      });
+
+      /* 4. SECTION 03: STRIPPED-DOWN PHASE 2 PILOT SIMULATOR */
+      const pilotScopes = {
+        single: {
+          vol: 450000,
+          capex: 0.25,
+          summary: 'J-01 Bill Explanation & Breakdown:',
+          note: 'Single-step read API (Simplicity 5/5) proves MCP + A2UI payback inside 90 days before committing enterprise capital.'
+        },
+        top3: {
+          vol: 1280000,
+          capex: 0.55,
+          summary: 'Top 3 Quick Wins (J-01 Bill · J-03 Outage · J-06 Orders):',
+          note: '1.28m annual contacts across read-heavy APIs validate multi-journey MCP reuse and unlock self-funding scale.'
+        },
+        wave1: {
+          vol: 2485000,
+          capex: 1.15,
+          summary: 'Full Wave 1 Quick Wins (9 Tier 1 Journeys):',
+          note: '56.8% of evaluated contact volume moves onto governed MCP + A2UI surfaces within Months 1–6.'
+        }
+      };
+      let activePilot = 'single';
+
+      function updatePilotSim() {
+        const sc = pilotScopes[activePilot];
+        const cpc = Number(document.getElementById('pilotCpc').value);
+        const cont = Number(document.getElementById('pilotCont').value) / 100;
+
+        document.getElementById('pilotCpcVal').textContent = '£' + cpc.toFixed(2);
+        document.getElementById('pilotContVal').textContent = Math.round(cont * 100) + '%';
+        document.getElementById('pilotScopeSummary').textContent = sc.summary;
+        document.getElementById('pilotScopeNote').textContent = sc.note;
+
+        const deflected = sc.vol * cont;
+        const annualSavM = (deflected * cpc) / 1e6;
+        const monthlySavM = annualSavM / 12;
+        const paybackMonths = monthlySavM > 0 ? sc.capex / monthlySavM : 12;
+        const paybackText = paybackMonths < 3 ? '< 3 Months' : `${paybackMonths.toFixed(1)} Months`;
+
+        document.getElementById('pKpiVol').textContent = sc.vol.toLocaleString('en-GB');
+        document.getElementById('pKpiSav').textContent = '£' + annualSavM.toFixed(2) + 'm';
+        document.getElementById('pKpiDefl').textContent = Math.round(deflected).toLocaleString('en-GB');
+        document.getElementById('pKpiPay').textContent = paybackText;
+
+        // Draw 6-month cumulative pilot avoided cost vs pilot investment
+        const svg = document.getElementById('pilotCurveSvg');
+        const months = [1, 2, 3, 4, 5, 6];
+        const ramps = [0.25, 0.55, 0.80, 0.95, 1.0, 1.0];
+        let cumGross = 0;
+        let cumNet = -sc.capex;
+        const pts = months.map((m, i) => {
+          const sav = monthlySavM * ramps[i];
+          cumGross += sav;
+          cumNet += sav;
+          return { m, cumGross, cumNet };
+        });
+
+        const allV = pts.flatMap((p) => [p.cumGross, p.cumNet, 0, -sc.capex]);
+        const minV = Math.min(...allV);
+        const maxV = Math.max(0.5, ...allV);
+        const span = Math.max(0.5, maxV - minV);
+        const toX = (i) => 24 + (i / 5) * 472;
+        const toY = (v) => 16 + ((maxV - v) / span) * 70;
+        const zeroY = toY(0);
+
+        const grossLine = pts.map((p, i) => `${toX(i).toFixed(1)},${toY(p.cumGross).toFixed(1)}`).join(' ');
+        const netLine = pts.map((p, i) => `${toX(i).toFixed(1)},${toY(p.cumNet).toFixed(1)}`).join(' ');
+        const areaPts = `${toX(0).toFixed(1)},${zeroY.toFixed(1)} ${netLine} ${toX(5).toFixed(1)},${zeroY.toFixed(1)}`;
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="pilotGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E10A0A" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#0019A5" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <line x1="24" y1="${zeroY.toFixed(1)}" x2="496" y2="${zeroY.toFixed(1)}" stroke="#999999" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+          <polygon points="${areaPts}" fill="url(#pilotGrad)"/>
+          <polyline points="${grossLine}" fill="none" stroke="#0019A5" stroke-width="2" stroke-dasharray="5 4"/>
+          <polyline points="${netLine}" fill="none" stroke="#E10A0A" stroke-width="2.6" stroke-linecap="round"/>
+          ${pts.map((p, i) => `
+            <circle cx="${toX(i).toFixed(1)}" cy="${toY(p.cumNet).toFixed(1)}" r="3.4" fill="#E10A0A"/>
+            <text x="${toX(i).toFixed(1)}" y="103" text-anchor="middle" font-family="RiverMono, monospace" font-size="8.5" fill="#757575">M${p.m}</text>
+          `).join('')}
+          <text x="496" y="13" text-anchor="end" font-family="RiverMono, monospace" font-size="8" fill="#0019A5">Blue: Gross Avoided | Red: Net Pilot Cash</text>
+        `;
+      }
+
+      document.querySelectorAll('[data-pilot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-pilot]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activePilot = btn.getAttribute('data-pilot');
+          updatePilotSim();
+        });
+      });
+      ['pilotCpc', 'pilotCont'].forEach((id) => document.getElementById(id).addEventListener('input', updatePilotSim));
+      updatePilotSim();
+
+      /* 5. SECTION 04: 20-JOURNEY PRIORITIZATION WAVE SWITCHER */
+      const waveDetails = {
+        w1: {
+          title: 'Tier 1 // Quick Wins (0–6 Months · 9 Journeys)',
+          badge: '£7.58m / yr',
+          rationale: '<strong>Tier 1 Strategy (0–6 Months):</strong> Deploy River MCP connectors and A2UI cards on 9 high-volume, API-ready journeys (2.49m annual contacts) to prove rapid containment and self-fund Wave 2.',
+          items: [
+            ['J-01', 'Bill Explanation & Breakdown', '5.00', '£1.52m'],
+            ['J-03', 'Outage & Service Status Check', '4.80', '£1.48m'],
+            ['J-06', 'Order & Delivery Tracking', '4.80', '£0.91m'],
+            ['J-02', 'Roaming Pass Purchase & Activation', '4.75', '£0.88m'],
+            ['J-05', 'Payment Extension / Promise to Pay', '4.20', '£0.75m']
+          ]
+        },
+        w2: {
+          title: 'Tier 2 // Core Scale (6–12 Months · 6 Journeys)',
+          badge: '£4.13m / yr',
+          rationale: '<strong>Tier 2 Strategy (6–12 Months):</strong> Extend MCP orchestration with stateful multi-step workflows and guided Generative UI diagnostics across 6 mid-complexity journeys (1.24m annual contacts).',
+          items: [
+            ['J-11', 'PAC / STAC Code Request', '3.75', '£0.51m'],
+            ['J-09', 'Wi-Fi & Router Diagnostics', '3.65', '£1.41m'],
+            ['J-10', 'SIM Replacement (Lost/Stolen)', '3.55', '£0.49m'],
+            ['J-12', 'Tariff & Plan Comparison', '3.50', '£0.57m'],
+            ['J-14', 'Mid-Contract Device Upgrade', '3.15', '£0.65m']
+          ]
+        },
+        w3: {
+          title: 'Tier 3 // Structural Play (12–18 Months · 5 Journeys)',
+          badge: '£1.74m / yr',
+          rationale: '<strong>Tier 3 Strategy (12–18 Months):</strong> Modernize deep legacy BSS/OSS endpoints while pairing AI advisor co-pilots with human-in-the-loop escalation for high-emotion journeys (650k annual contacts).',
+          items: [
+            ['J-13', 'Home Move (Broadband & TV)', '2.95', '£0.50m'],
+            ['J-18', 'Complex Billing Dispute & Credit', '2.20', '£0.33m'],
+            ['J-15', 'Account Ownership / Bereavement', '2.00', '£0.15m'],
+            ['J-20', 'Multi-Line Family Plan Restructure', '1.95', '£0.28m'],
+            ['J-19', 'Full Cancellation & Retention', '1.90', '£0.49m']
+          ]
+        }
+      };
+
+      function renderWave(key) {
+        const w = waveDetails[key];
+        document.querySelectorAll('[data-wave]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-wave') === key));
+        document.getElementById('waveRationale').innerHTML = w.rationale;
+        document.getElementById('waveListTitle').textContent = w.title;
+        document.getElementById('waveListBadge').textContent = w.badge;
+        document.getElementById('waveJourneyList').innerHTML = w.items
+          .map((it) => `
+            <div class="wave-j-row">
+              <code>${it[0]}</code>
+              <strong>${it[1]}</strong>
+              <span class="wj-score">${it[2]} / 5</span>
+              <span class="wj-sav">${it[3]}</span>
+            </div>
+          `)
+          .join('');
+      }
+
+      document.querySelectorAll('[data-wave]').forEach((btn) => {
+        btn.addEventListener('click', () => renderWave(btn.getAttribute('data-wave')));
+      });
+      renderWave('w1');
+
+      /* 6. SECTION 05: BLUE-SKY END-STATE INTERACTIVE MOCKUP */
+      let esCh = 'mobile';
+      let esIntent = 'bill';
+
+      const esChannels = {
+        mobile: { title: 'River Mobile App', tag: 'Native A2UI', status: '5G · Zero-Trust', note: 'Native iOS/Android A2UI slot' },
+        web: { title: 'River Web Portal', tag: 'Adaptive Canvas', status: 'TLS 1.3 · MCP', note: 'Inline My Account declarative card' },
+        voice: { title: 'Voice + Visual Link', tag: 'Multimodal IVR', status: 'Voice Synced', note: 'Spoken reply + live visual push' },
+        whatsapp: { title: 'WhatsApp / RCS', tag: 'Verified Flow', status: 'E2E · OAuth', note: 'Rich interactive messaging card' },
+        personal: { title: 'Personal AI Agent', tag: 'External MCP', status: 'Signed Ofcom', note: 'Brand-owned A2UI inside assistant' },
+        ambient: { title: 'Ambient Display', tag: 'Smart Home UI', status: 'Voice Auth', note: 'Glanceable high-contrast card' }
+      };
+
+      const esIntents = {
+        bill: {
+          prompt: 'Why is my monthly bill £14 higher than usual?',
+          title: 'Bill Variance Breakdown (J-01)',
+          badge: 'mcp://billing-ledger',
+          stat1: ['Base Fibre + 5G', '£38.00 / mo'],
+          stat2: ['EU Roaming (2d)', '+£14.00'],
+          steps: [
+            ['Variance root cause verified', 'BSS LEDGER'],
+            ['Recommended: EU Bolt-On', '£5.00 / mo']
+          ],
+          cta: 'Add £5/mo Bolt-On (1 Tap)'
+        },
+        roaming: {
+          prompt: 'I am flying abroad tomorrow — sort my travel data.',
+          title: 'Instant Travel Data Pass (J-02)',
+          badge: 'mcp://roaming-esim',
+          stat1: ['7-Day World Pass', '15GB · £15.00'],
+          stat2: ['Spend Cap Guard', '£25.00 Active'],
+          steps: [
+            ['5G partner roaming ready', 'NO SIM SWAP'],
+            ['Auto-activate on arrival', 'VERIFIED']
+          ],
+          cta: 'Activate Travel Pass Now'
+        },
+        outage: {
+          prompt: 'My home broadband just dropped — is there a fault?',
+          title: 'Live Network Status & Backup (J-03)',
+          badge: 'mcp://network-assurance',
+          stat1: ['Local Fibre Node', 'Maintenance'],
+          stat2: ['Est. Restore Time', 'Today · 16:30'],
+          steps: [
+            ['Unlimited 5G SIM boost applied', 'AUTO-CREDIT'],
+            ['Proactive SMS restore alert', 'READY']
+          ],
+          cta: 'Enable SMS Alert & 5G Hotspot'
+        }
+      };
+
+      function renderEndStateProduct() {
+        const ch = esChannels[esCh];
+        const it = esIntents[esIntent];
+
+        document.querySelectorAll('[data-es-ch]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-es-ch') === esCh));
+        document.querySelectorAll('[data-es-intent]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-es-intent') === esIntent));
+
+        document.getElementById('esChannelTitle').textContent = ch.title;
+        document.getElementById('esSurfaceTag').textContent = ch.tag;
+        document.getElementById('esStatusRight').textContent = ch.status;
+        document.getElementById('esAuditNote').textContent = ch.note;
+
+        document.getElementById('esScreenBody').innerHTML = `
+          <div class="chat-bubble-user">${it.prompt}</div>
+          <div class="mob-card" style="border-color:rgba(225,10,10,0.32);">
+            <div class="mob-card-head">
+              <strong>${it.title}</strong>
+              <span class="volt-badge" style="font-size:0.53rem; padding:2px 6px;">${ch.tag}</span>
+            </div>
+            <div class="mob-grid">
+              <div class="mob-stat"><span>${it.stat1[0]}</span><strong>${it.stat1[1]}</strong></div>
+              <div class="mob-stat"><span>${it.stat2[0]}</span><strong style="color:var(--blue);">${it.stat2[1]}</strong></div>
+            </div>
+            <div class="mob-steps">
+              ${it.steps.map((s) => `<div class="mob-step-row"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')}
+            </div>
+            <button type="button" class="mob-cta" id="esMockCta">${it.cta}</button>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:0.58rem; color:var(--muted); text-align:center;">
+            Source: ${it.badge} · Identical schema across all 6 entry points
+          </div>
+        `;
+
+        document.getElementById('esMockCta').addEventListener('click', (e) => {
+          e.target.textContent = '✓ Authorised via Scoped MCP Token';
+          e.target.style.background = '#0019A5';
+        });
+      }
+
+      document.querySelectorAll('[data-es-ch]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          esCh = btn.getAttribute('data-es-ch');
+          renderEndStateProduct();
+        });
+      });
+      document.querySelectorAll('[data-es-intent]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          esIntent = btn.getAttribute('data-es-intent');
+          renderEndStateProduct();
+        });
+      });
+      renderEndStateProduct();
+
+      /* 7. A2UI MOBILE EXPERIENCE MODAL (PRESERVED VERBATIM FROM V5) */
+      const a2uiModal = document.getElementById('a2uiModal');
+      function closeA2uiModal() { a2uiModal.classList.remove('open'); }
+
+      ['openA2uiBtn', 'heroA2uiTrigger', 'footerA2uiBtn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => a2uiModal.classList.add('open'));
+      });
+
+      document.getElementById('closeA2uiBtn').addEventListener('click', closeA2uiModal);
+      a2uiModal.addEventListener('click', (e) => {
+        if (e.target === a2uiModal) closeA2uiModal();
+      });
+
+      const chapters = [
+        {
+          kicker: 'Chapter 01 // Customer or Agent Trigger',
+          title: 'Customer queries an April price rise inside River Mobile',
+          desc: 'Rather than forcing a voice call or dead-end chat, the repurposed digital agent recognises account context and contract end date immediately.',
+          tech: 'Trigger: Authenticated River App session // Intent: billing.price_rise_explain',
+          mobHtml: `
+            <div class="chat-bubble-user">My broadband bill went up by £3 this month. Can I get a better deal?</div>
+            <div class="chat-bubble-agent">Checking your Fibre 150 ledger and contract status now. One moment.</div>
+            <div class="mob-card">
+              <div class="mob-card-head"><strong>Account Context Loaded</strong><span class="mob-chip">Live</span></div>
+              <div class="mob-step-row"><span>Contract window</span><b>48 days left</b></div>
+            </div>
+          `
+        },
+        {
+          kicker: 'Chapter 02 // MCP Context Assembly',
+          title: 'MCP servers fetch billing truth and eligible loyalty tariffs in 140ms',
+          desc: 'River MCP servers query canonical BSS billing and the approved eligibility engine so every figure comes from systems of record.',
+          tech: 'Calls: mcp://billing-ledger + mcp://tariff-catalog // Confidence: 99.8%',
+          mobHtml: `
+            <div class="mob-card">
+              <div class="mob-card-head"><strong>MCP State Verified</strong><span class="mob-chip">140ms</span></div>
+              <div class="mob-steps">
+                <div class="mob-step-row"><span>Previous bill</span><b>£32.00/mo</b></div>
+                <div class="mob-step-row"><span>April adjustment</span><b>+£3.00/mo</b></div>
+                <div class="mob-step-row"><span>Approved save offer</span><b>£29.00/mo</b></div>
+              </div>
+            </div>
+          `
+        },
+        {
+          kicker: 'Chapter 03 // Deterministic Guardrail & Audit',
+          title: 'Policy layer binds Ofcom contract terms before rendering',
+          desc: 'Declarative A2UI selects pre-approved brand components while attaching signed pre-contract disclosures and logging the render for audit.',
+          tech: 'Guardrail: Zero model-invented prices // Audit ID: #RV-A2UI-9021',
+          mobHtml: `
+            <div class="mob-card">
+              <div class="mob-card-head"><strong>Compliance Gate Passed</strong><span class="mob-chip">Signed</span></div>
+              <div class="mob-steps">
+                <div class="mob-step-row"><span>Pricing source</span><b>BSS Rating Engine</b></div>
+                <div class="mob-step-row"><span>Ofcom summary PDF</span><b>Attached</b></div>
+                <div class="mob-step-row"><span>Human handoff</span><b>Visible</b></div>
+              </div>
+            </div>
+          `
+        },
+        {
+          kicker: 'Chapter 04 // A2UI Mobile Surface',
+          title: 'Interactive bill explainer and 1-tap loyalty lock resolves in 24 seconds',
+          desc: 'The subscriber compares the adjusted bill against the matched loyalty rate and confirms cleanly inside a deterministic checkout gate.',
+          tech: 'Outcome: £72/yr saved // £5.00 human call avoided // 7-day resolution logged',
+          mobHtml: `
+            <div class="mob-card" style="border-color:rgba(225,10,10,0.35);">
+              <div class="mob-card-head"><strong>Loyalty Rate Ready</strong><span class="volt-badge" style="font-size:0.54rem; padding:2px 6px;">A2UI</span></div>
+              <div class="mob-grid">
+                <div class="mob-stat"><span>April Bill</span><strong>£35.00/mo</strong></div>
+                <div class="mob-stat"><span>Loyalty Lock</span><strong style="color:var(--blue);">£29.00/mo</strong></div>
+              </div>
+              <button type="button" class="mob-cta">Confirm £29.00/mo Plan</button>
+            </div>
+          `
+        }
+      ];
+
+      let chapIdx = 0;
+      let chapPlaying = true;
+
+      function renderChapter(idx) {
+        chapIdx = idx;
+        const c = chapters[idx];
+        document.querySelectorAll('[data-chap]').forEach((b, i) => {
+          b.classList.toggle('active', i === idx);
+          b.style.color = i === idx ? '#FFFFFF' : '#C9CCE0';
+        });
+        document.getElementById('chapKicker').textContent = c.kicker;
+        document.getElementById('chapTitle').textContent = c.title;
+        document.getElementById('chapDesc').textContent = c.desc;
+        document.getElementById('chapTechNote').textContent = c.tech;
+        document.getElementById('chapMobBadge').textContent = `Step 0${idx + 1} / 04`;
+        document.getElementById('chapMobBody').innerHTML = c.mobHtml;
+      }
+
+      document.querySelectorAll('[data-chap]').forEach((btn) => {
+        btn.addEventListener('click', () => renderChapter(Number(btn.getAttribute('data-chap'))));
+      });
+
+      document.getElementById('a2uiPlayPauseBtn').addEventListener('click', (e) => {
+        chapPlaying = !chapPlaying;
+        e.target.textContent = chapPlaying ? 'Pause Autoplay' : 'Resume Autoplay';
+      });
+
+      setInterval(() => {
+        if (a2uiModal.classList.contains('open') && chapPlaying) {
+          renderChapter((chapIdx + 1) % chapters.length);
+        }
+      }, 4200);
+
+      renderChapter(0);
+    })();
   </script>
 </body>
 </html>
